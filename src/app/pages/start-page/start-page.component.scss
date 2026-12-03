@@ -90,6 +90,7 @@ h3 {
 	position: absolute;
 	aspect-ratio: 400 / 790;
 	filter: drop-shadow(0 24px 40px rgb(var(--dav-color-palette-neutral4-rgb), 0.2));
+	transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .phone img {
@@ -118,6 +119,25 @@ h3 {
 	left: 28%;
 	top: 0;
 	z-index: 1;
+}
+
+/* fan the phones out a little on hover */
+.hero-visual:hover .phone.left {
+	transform: translate(-9%, 3%) rotate(-10deg);
+}
+
+.hero-visual:hover .phone.right {
+	transform: translate(9%, 3%) rotate(10deg);
+}
+
+.hero-visual:hover .phone.center {
+	transform: translateY(-12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.phone {
+		transition: none;
+	}
 }
 
 /* Apps */
