@@ -181,8 +181,7 @@ const enDefaults = {
 	loginPage: {
 		title: "Log in to dav",
 		passwordTitle: "Welcome back",
-		signupTitle: "Create your account",
-		signupHint: "There is no dav Account for this email yet. Create one now.",
+		signupTitle: "Sign up for dav",
 		emailTextfieldLabel: "Email",
 		emailTextfieldPlaceholder: "Your email address",
 		passwordTextfieldLabel: "Password",
@@ -661,9 +660,7 @@ const deDefaults = {
 	loginPage: {
 		title: "Bei dav anmelden",
 		passwordTitle: "Willkommen zurück",
-		signupTitle: "Konto erstellen",
-		signupHint:
-			"Für diese Email-Adresse gibt es noch kein dav-Konto. Erstelle jetzt eins.",
+		signupTitle: "Für dav registrieren",
 		emailTextfieldLabel: "Email",
 		emailTextfieldPlaceholder: "Deine Email-Adresse",
 		passwordTextfieldLabel: "Passwort",

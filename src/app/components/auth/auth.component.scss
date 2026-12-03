@@ -34,6 +34,10 @@
 	gap: 20px;
 }
 
+.auth .form-actions {
+	margin: 0;
+}
+
 .auth-submit {
 	display: flex;
 	align-items: center;
@@ -59,9 +63,4 @@
 	border: 1px solid var(--dav-color-outline-variant);
 	border-radius: 12px;
 	overflow-wrap: anywhere;
-}
-
-.auth-hint {
-	margin: 0 0 20px;
-	color: var(--dav-color-on-surface-variant);
 }

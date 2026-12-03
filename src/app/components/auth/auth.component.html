@@ -20,9 +20,6 @@
 				locale.changeEmail
 			}}</dav-button>
 		</div>
-		@if (step() === "signup") {
-			<p class="auth-hint">{{ locale.signupHint }}</p>
-		}
 	}
 	@if (error()) {
 		<div role="alert">
