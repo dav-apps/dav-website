@@ -4,7 +4,7 @@
 		<h1 id="hero-title">{{ locale.heroTitle }}</h1>
 		<p class="hero-lead">{{ locale.title }}</p>
 		<div class="actions">
-			<dav-button routerLink="/login">{{ locale.signup }}</dav-button>
+			<dav-button routerLink="/login">{{ locale.getStarted }}</dav-button>
 			<dav-button outline (click)="scrollToApps()">
 				{{ locale.discoverApps }}
 				<svg
@@ -104,7 +104,7 @@
 			<span class="overline">{{ locale.accountOverline }}</span>
 			<h2 id="account-title">{{ locale.accountTitle }}</h2>
 			<p>{{ locale.accountLead }}</p>
-			<dav-button routerLink="/login">{{ locale.createAccount }}</dav-button>
+			<dav-button routerLink="/login">{{ locale.startNow }}</dav-button>
 		</div>
 		<ul class="features">
 			@for (feature of features; track feature.key) {
@@ -134,7 +134,7 @@
 			<p>{{ locale.ctaText }}</p>
 		</div>
 		<div class="actions">
-			<dav-button tonal routerLink="/login">{{ locale.signup }}</dav-button>
+			<dav-button tonal routerLink="/login">{{ locale.getStarted }}</dav-button>
 		</div>
 	</div>
 </section>

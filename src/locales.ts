@@ -4,7 +4,7 @@ const enDefaults = {
 	startPage: {
 		title: "dav is a modern platform of connected apps and services",
 		heroTitle: "Apps that work together. On all your devices.",
-		signup: "Sign up for free",
+		getStarted: "Get started",
 		discoverApps: "Discover apps",
 		appsTitle: "Our apps",
 		appsLead:
@@ -21,7 +21,7 @@ const enDefaults = {
 		accountTitle: "One account. All apps. Every device.",
 		accountLead:
 			"Log in once and your library, your feed, your sounds and your appointments are wherever you are.",
-		createAccount: "Create account",
+		startNow: "Start now",
 		syncTitle: "Seamlessly in sync",
 		syncText:
 			"Reading progress, feed and todos are always up to date on your phone, tablet and PC.",
@@ -476,7 +476,7 @@ const deDefaults = {
 	startPage: {
 		title: "dav ist eine moderne Plattform für vernetzte Apps und Dienste",
 		heroTitle: "Apps, die zusammen\u00ADarbeiten. Auf all deinen Geräten.",
-		signup: "Kostenlos registrieren",
+		getStarted: "Jetzt loslegen",
 		discoverApps: "Apps entdecken",
 		appsTitle: "Unsere Apps",
 		appsLead:
@@ -493,7 +493,7 @@ const deDefaults = {
 		accountTitle: "Ein Konto. Alle Apps. Jedes Gerät.",
 		accountLead:
 			"Melde dich einmal an und deine Bibliothek, dein Feed, deine Sounds und deine Termine sind überall dort, wo du bist.",
-		createAccount: "Konto erstellen",
+		startNow: "Jetzt starten",
 		syncTitle: "Nahtlos synchron",
 		syncText:
 			"Lesefortschritt, Feed und Todos sind auf Handy, Tablet und PC immer auf dem gleichen Stand.",
