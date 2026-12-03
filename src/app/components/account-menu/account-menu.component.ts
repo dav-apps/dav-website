@@ -1,8 +1,6 @@
 import {
 	Component,
 	CUSTOM_ELEMENTS_SCHEMA,
-	ElementRef,
-	HostListener,
 	inject,
 	input,
 	signal
@@ -17,7 +15,11 @@ import {
 import { faCircleUser as faCircleUserSolid } from "@fortawesome/pro-solid-svg-icons"
 import { PageStore } from "../../page-data"
 
-/** The profile button at the top right when logged in: account, developer dashboard and log out. */
+/**
+ * The profile button at the top right when logged in. It opens a dav-flyout
+ * with the account page, the developer dashboard and log out; the flyout
+ * dismisses itself on a click outside, a click on an item or Escape.
+ */
 @Component({
 	selector: "app-account-menu",
 	imports: [FaIconComponent],
@@ -28,7 +30,6 @@ import { PageStore } from "../../page-data"
 export class AccountMenuComponent {
 	readonly store = inject(PageStore)
 	readonly router = inject(Router)
-	private readonly elementRef = inject(ElementRef)
 	/** The user object comes either converted (FirstName) or as the raw resource (firstName) */
 	readonly user = input.required<any>()
 	readonly open = signal(false)
@@ -55,21 +56,6 @@ export class AccountMenuComponent {
 
 	get isDev(): boolean {
 		return Boolean(this.user().Dev || this.user().dev)
-	}
-
-	@HostListener("document:click", ["$event"])
-	documentClick(event: MouseEvent) {
-		if (!this.elementRef.nativeElement.contains(event.target))
-			this.open.set(false)
-	}
-
-	@HostListener("document:keydown.escape")
-	escapeKeyDown() {
-		this.open.set(false)
-	}
-
-	toggle() {
-		this.open.update(open => !open)
 	}
 
 	navigate(url: string) {

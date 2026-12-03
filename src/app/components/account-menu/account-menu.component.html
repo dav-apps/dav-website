@@ -1,46 +1,44 @@
-<div class="account-menu">
-	<dav-icon-button
-		[attr.aria-label]="locale.accountMenu"
-		[attr.aria-expanded]="open()"
-		aria-haspopup="menu"
-		[tooltip]="open() ? '' : locale.accountMenu"
-		[selected]="open() || router.url.startsWith('/user')"
-		(click)="toggle()"
-	>
-		@if (profileImage) {
-			<img class="profile-image" [src]="profileImage" alt="" width="28" height="28" />
-		} @else {
-			<fa-icon [icon]="faCircleUserSolid" />
-		}
-	</dav-icon-button>
-
-	@if (open()) {
-		<div class="account-panel" role="menu" animate.leave="closing">
-			<div class="account-panel-header">
-				@if (profileImage) {
-					<img class="profile-image" [src]="profileImage" alt="" width="40" height="40" />
-				}
-				<div class="account-panel-name">
-					<strong>{{ firstName }}</strong>
-					@if (email) {
-						<span>{{ email }}</span>
-					}
-				</div>
-			</div>
-			<button class="account-panel-item" role="menuitem" (click)="navigate('/user')">
-				<fa-icon [icon]="faCircleUser" />
-				{{ locale.account }}
-			</button>
-			@if (isDev) {
-				<button class="account-panel-item" role="menuitem" (click)="navigate('/dev')">
-					<fa-icon [icon]="faCode" />
-					{{ locale.devDashboard }}
-				</button>
-			}
-			<button class="account-panel-item" role="menuitem" (click)="logout()">
-				<fa-icon [icon]="faArrowRightFromBracket" />
-				{{ locale.logout }}
-			</button>
-		</div>
+<dav-icon-button
+	id="account-menu-button"
+	[attr.aria-label]="locale.accountMenu"
+	[attr.aria-expanded]="open()"
+	aria-haspopup="menu"
+	[tooltip]="open() ? '' : locale.accountMenu"
+	[selected]="open() || router.url.startsWith('/user')"
+	(click)="open.set(!open())"
+>
+	@if (profileImage) {
+		<img class="profile-image" [src]="profileImage" alt="" width="28" height="28" />
+	} @else {
+		<fa-icon [icon]="faCircleUserSolid" />
 	}
-</div>
+</dav-icon-button>
+<dav-flyout
+	anchor="account-menu-button"
+	[visible]="open()"
+	[headline]="firstName"
+	[subhead]="email"
+	[imageSrc]="profileImage"
+	(dismiss)="open.set(false)"
+>
+	<dav-flyout-item
+		[selected]="router.url.startsWith('/user')"
+		(click)="navigate('/user')"
+	>
+		<fa-icon slot="icon" [icon]="faCircleUser" />
+		{{ locale.account }}
+	</dav-flyout-item>
+	@if (isDev) {
+		<dav-flyout-item
+			[selected]="router.url.startsWith('/dev')"
+			(click)="navigate('/dev')"
+		>
+			<fa-icon slot="icon" [icon]="faCode" />
+			{{ locale.devDashboard }}
+		</dav-flyout-item>
+	}
+	<dav-flyout-item (click)="logout()">
+		<fa-icon slot="icon" [icon]="faArrowRightFromBracket" />
+		{{ locale.logout }}
+	</dav-flyout-item>
+</dav-flyout>

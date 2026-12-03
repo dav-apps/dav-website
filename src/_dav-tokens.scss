@@ -144,14 +144,6 @@
 		--dav-color-palette-neutral-variant80-rgb
 	);
 	--dav-color-scrim-light-rgb: var(--black-rgb);
-	--dav-color-surface-container-high-light-rgb: var(
-		--dav-color-palette-neutral92-rgb
-	);
-	--dav-color-on-surface-light-rgb: var(--dav-color-palette-neutral10-rgb);
-	--dav-color-outline-light-rgb: var(
-		--dav-color-palette-neutral-variant50-rgb
-	);
-	--dav-color-shadow-light-rgb: var(--black-rgb);
 
 	--dav-color-primary-dark-rgb: var(--dav-color-palette-primary80-rgb);
 	--dav-color-inverse-primary-dark-rgb: var(
@@ -177,14 +169,6 @@
 		--dav-color-palette-neutral-variant30-rgb
 	);
 	--dav-color-scrim-dark-rgb: var(--white-rgb);
-	--dav-color-surface-container-high-dark-rgb: var(
-		--dav-color-palette-neutral17-rgb
-	);
-	--dav-color-on-surface-dark-rgb: var(--dav-color-palette-neutral90-rgb);
-	--dav-color-outline-dark-rgb: var(
-		--dav-color-palette-neutral-variant60-rgb
-	);
-	--dav-color-shadow-dark-rgb: var(--black-rgb);
 
 	--dav-color-primary-rgb: var(--dav-color-primary-light-rgb);
 	--dav-color-inverse-primary-rgb: var(
@@ -208,12 +192,6 @@
 		--dav-color-outline-variant-light-rgb
 	);
 	--dav-color-scrim-rgb: var(--dav-color-scrim-light-rgb);
-	--dav-color-surface-container-high-rgb: var(
-		--dav-color-surface-container-high-light-rgb
-	);
-	--dav-color-on-surface-rgb: var(--dav-color-on-surface-light-rgb);
-	--dav-color-outline-rgb: var(--dav-color-outline-light-rgb);
-	--dav-color-shadow-rgb: var(--dav-color-shadow-light-rgb);
 
 	--dav-color-primary: rgb(var(--dav-color-primary-rgb));
 	--dav-color-inverse-primary: rgb(var(--dav-color-inverse-primary-rgb));
@@ -230,12 +208,6 @@
 	--dav-color-background: rgb(var(--dav-color-background-rgb));
 	--dav-color-on-background: rgb(var(--dav-color-on-background-rgb));
 	--dav-color-outline-variant: rgb(var(--dav-color-outline-variant-rgb));
-	--dav-color-surface-container-high: rgb(
-		var(--dav-color-surface-container-high-rgb)
-	);
-	--dav-color-on-surface: rgb(var(--dav-color-on-surface-rgb));
-	--dav-color-outline: rgb(var(--dav-color-outline-rgb));
-	--dav-color-shadow: rgb(var(--dav-color-shadow-rgb));
 	--dav-font: Inter, "Segoe UI", system-ui, sans-serif;
 	--dav-font-heading: "Space Grotesk", var(--dav-font);
 }
@@ -263,10 +235,4 @@
 		--dav-color-outline-variant-dark-rgb
 	);
 	--dav-color-scrim-rgb: var(--dav-color-scrim-dark-rgb);
-	--dav-color-surface-container-high-rgb: var(
-		--dav-color-surface-container-high-dark-rgb
-	);
-	--dav-color-on-surface-rgb: var(--dav-color-on-surface-dark-rgb);
-	--dav-color-outline-rgb: var(--dav-color-outline-dark-rgb);
-	--dav-color-shadow-rgb: var(--dav-color-shadow-dark-rgb);
 }
