@@ -1,0 +1,46 @@
+<div class="account-menu">
+	<dav-icon-button
+		[attr.aria-label]="locale.accountMenu"
+		[attr.aria-expanded]="open()"
+		aria-haspopup="menu"
+		[tooltip]="open() ? '' : locale.accountMenu"
+		[selected]="open() || router.url.startsWith('/user')"
+		(click)="toggle()"
+	>
+		@if (profileImage) {
+			<img class="profile-image" [src]="profileImage" alt="" width="28" height="28" />
+		} @else {
+			<fa-icon [icon]="faCircleUserSolid" />
+		}
+	</dav-icon-button>
+
+	@if (open()) {
+		<div class="account-panel" role="menu" animate.leave="closing">
+			<div class="account-panel-header">
+				@if (profileImage) {
+					<img class="profile-image" [src]="profileImage" alt="" width="40" height="40" />
+				}
+				<div class="account-panel-name">
+					<strong>{{ firstName }}</strong>
+					@if (email) {
+						<span>{{ email }}</span>
+					}
+				</div>
+			</div>
+			<button class="account-panel-item" role="menuitem" (click)="navigate('/user')">
+				<fa-icon [icon]="faCircleUser" />
+				{{ locale.account }}
+			</button>
+			@if (isDev) {
+				<button class="account-panel-item" role="menuitem" (click)="navigate('/dev')">
+					<fa-icon [icon]="faCode" />
+					{{ locale.devDashboard }}
+				</button>
+			}
+			<button class="account-panel-item" role="menuitem" (click)="logout()">
+				<fa-icon [icon]="faArrowRightFromBracket" />
+				{{ locale.logout }}
+			</button>
+		</div>
+	}
+</div>

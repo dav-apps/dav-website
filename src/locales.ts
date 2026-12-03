@@ -402,6 +402,8 @@ const enDefaults = {
 	navbarComponent: {
 		pricing: "Pricing",
 		devDashboard: "Developer Dashboard",
+		account: "My account",
+		accountMenu: "Account",
 		login: "Log in",
 		logout: "Log out",
 		signup: "Sign up"
@@ -884,6 +886,8 @@ const deDefaults = {
 	navbarComponent: {
 		pricing: "Abos",
 		devDashboard: "Entwickler-Dashboard",
+		account: "Mein Konto",
+		accountMenu: "Konto",
 		login: "Anmelden",
 		logout: "Abmelden",
 		signup: "Registrieren"

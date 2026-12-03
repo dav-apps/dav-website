@@ -9,17 +9,6 @@
 			(click)="section.set('plans')"
 			>{{ locale.sideNav.plans }}</dav-button
 		>
-		<div class="account-navigation-secondary">
-			@if (user().Dev) {
-				<dav-button outline routerLink="/dev">{{
-					store.locale().navbarComponent.devDashboard
-				}}</dav-button>
-			}
-			<dav-button text (click)="logout()">
-				<fa-icon slot="icon-left" [icon]="faRightFromBracket" />
-				{{ store.locale().navbarComponent.logout }}
-			</dav-button>
-		</div>
 	</aside>
 	<div class="account-content">
 		@if (error()) {

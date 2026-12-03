@@ -14,10 +14,11 @@ import { FaIconComponent } from "@fortawesome/angular-fontawesome"
 import { faCircleUser as faCircleUserRegular } from "@fortawesome/pro-regular-svg-icons"
 import { faCircleUser as faCircleUserSolid } from "@fortawesome/pro-solid-svg-icons"
 import { PageStore } from "./page-data"
+import { AccountMenuComponent } from "./components/account-menu/account-menu.component"
 
 @Component({
 	selector: "app-root",
-	imports: [FaIconComponent, RouterLink, RouterOutlet],
+	imports: [AccountMenuComponent, FaIconComponent, RouterLink, RouterOutlet],
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 	templateUrl: "./app.component.html",
 	styleUrl: "./app.component.scss"
@@ -98,11 +99,6 @@ export class AppComponent {
 				media.removeEventListener("change", listener)
 			})
 		})
-	}
-
-	/** The user object comes either converted (ProfileImage) or as the raw resource */
-	profileImage(user: any): string {
-		return user.ProfileImage || user.profileImage?.url || ""
 	}
 
 	private applyTheme() {

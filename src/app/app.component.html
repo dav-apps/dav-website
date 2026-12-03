@@ -14,24 +14,7 @@
 		>
 		<div class="navigation-actions">
 			@if (store.user(); as user) {
-				<dav-icon-button
-					routerLink="/user"
-					[selected]="router.url.startsWith('/user')"
-					[attr.aria-label]="user.FirstName || user.firstName"
-					[tooltip]="user.FirstName || user.firstName"
-				>
-					@if (profileImage(user); as image) {
-						<img
-							class="profile-image"
-							[src]="image"
-							alt=""
-							width="28"
-							height="28"
-						/>
-					} @else {
-						<fa-icon [icon]="faCircleUserSolid" />
-					}
-				</dav-icon-button>
+				<app-account-menu [user]="user" />
 			} @else {
 				<dav-icon-button
 					routerLink="/login"
