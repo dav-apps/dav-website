@@ -4,7 +4,6 @@
 <header
 	class="site-header"
 	[class.background-visible]="navigationBackgroundVisible()"
-	[class.over-landing-page]="store.page()?.name === 'start-page'"
 >
 	<nav class="navigation" aria-label="Main navigation">
 		<a
@@ -20,9 +19,6 @@
 						store.locale().navbarComponent.devDashboard
 					}}</dav-tab-bar-item>
 				}
-				<dav-tab-bar-item routerLink="/apps" [active]="router.url === '/apps'">{{
-					store.locale().navbarComponent.allApps
-				}}</dav-tab-bar-item>
 				<dav-tab-bar-item routerLink="/user" [active]="router.url === '/user'">{{
 					user.FirstName || user.firstName
 				}}</dav-tab-bar-item>

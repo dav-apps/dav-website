@@ -208,7 +208,8 @@
 	--dav-color-background: rgb(var(--dav-color-background-rgb));
 	--dav-color-on-background: rgb(var(--dav-color-on-background-rgb));
 	--dav-color-outline-variant: rgb(var(--dav-color-outline-variant-rgb));
-	--dav-font: "Segoe UI", system-ui, sans-serif;
+	--dav-font: Inter, "Segoe UI", system-ui, sans-serif;
+	--dav-font-heading: "Space Grotesk", var(--dav-font);
 }
 
 @mixin dark-application-colors {

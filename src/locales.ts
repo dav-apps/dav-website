@@ -3,66 +3,45 @@ const enDefaults = {
 	lang: "en",
 	startPage: {
 		title: "dav is a modern platform of connected apps and services",
-		storylineDescription: `
-			Storyline is the one place to get all your news.<br><br>
-
-			🌟 Streamlined News Feed<br>
-			Access news from a multitude of sources, all in one convenient feed.<br><br>
-
-			📌 Personalized Feed<br>
-			Follow your favorite publishers and customize your feed to match your interests. Tailor your news experience to suit your preferences, ensuring you never miss out on what matters most to you.<br><br>
-
-			☁ Seamlessly sync across devices<br>
-			Log in with your dav Account to effortlessly synchronize your feed and preferences across all your devices.
-		`,
-		pocketlibDescription: `
-			PocketLib is a simple and modern ebook reader.<br><br>
-
-			📖 Read any epub file<br>
-			Add any local epub file to your library. PocketLib automatically saves your reading progress, so you can go directly to the last page you read when you open the app.<br><br>
-
-			📚 Discover a wide range of literature<br>
-			The PocketLib Store contains a large collection of literature in the public domain, carefully selected and produced for the true book lover. Just log in to get free access to all these books.<br><br>
-
-			☁ Save your data and read on any device<br>
-			Log in with your dav Account to save your library and reading progress in the cloud. Read on any device, wherever and whenever you want.
-		`,
-		universalSoundboardDescription: `
-			Create your own soundboard with UniversalSoundboard!
-			<br>Add and play your sounds or your music collection. Sort your sounds in categories and set your preferred sounds as favourites to keep track of your collection.
-			<br><br>You can log in with your dav Account to use the same soundboard on all your devices.
-		`,
-		calendoDescription: `
-			Calendo is your all-in-one app for appointments, todos, and timely reminders!<br><br>
-
-			📅 Create Appointments & Todos<br>
-			Easily set up and manage tasks and events in one place.<br><br>
-
-			👁️ Overview at a Glance<br>
-			Quickly view all future events and tasks in a simple, streamlined interface.<br><br>
-
-			🗓️ Calendar View<br>
-			See all your upcoming appointments and todos in a clear, organized calendar.<br><br>
-
-			🏷️ Label Sorting<br>
-			Sort your todos by customizable labels for better organization.<br><br>
-
-			⏰ Reminders<br>
-			Get push notifications to remind you of important appointments and tasks.<br><br>
-
-			☁ Seamlessly sync across devices<br>
-			Log in with your dav Account to synchronize your appointments and todos across all your devices.
-		`
+		heroTitle: "Apps that work together. On all your devices.",
+		signup: "Sign up for free",
+		discoverApps: "Discover apps",
+		appsTitle: "Our apps",
+		appsLead:
+			"Every app stands on its own – your dav Account turns them into one system.",
+		storylineDescription:
+			"All your news in one place – from many sources, in one personal feed.",
+		pocketlibDescription:
+			"A simple, modern ebook reader with a large selection of free literature.",
+		universalSoundboardDescription:
+			"Your own soundboard: sort sounds and music into categories and save your favourites.",
+		calendoDescription:
+			"Appointments, todos and timely reminders – all in one clear app.",
+		accountOverline: "The dav Account",
+		accountTitle: "One account. All apps. Every device.",
+		accountLead:
+			"Log in once and your library, your feed, your sounds and your appointments are wherever you are.",
+		createAccount: "Create account",
+		syncTitle: "Seamlessly in sync",
+		syncText:
+			"Reading progress, feed and todos are always up to date on your phone, tablet and PC.",
+		cloudTitle: "Safe in the cloud",
+		cloudText:
+			"Your data is backed up – a new device is ready to go in minutes.",
+		loginTitle: "One login for everything",
+		loginText: "No password chaos: your dav Account opens every app on the platform.",
+		plansTitle: "More with Plus & Pro",
+		plansText:
+			"With dav Pro you get all books in the PocketLib Store and every feature.",
+		comparePlans: "Compare plans",
+		ctaTitle: "Ready to get started?",
+		ctaText: "Create your free dav Account and use all apps right away."
 	},
 	userStartPage: {
 		title: "Your Apps",
 		welcomeTitle: "Hi, {0}",
 		welcomeMessage:
-			"You're not using any app right now. Check out the All Apps page to find your first app!",
-		welcomeButton: "Find apps"
-	},
-	appsPage: {
-		title: "All Apps"
+			"You're not using any app right now. Log in to one of the dav apps with your dav Account and it will show up here.",
 	},
 	contactPage: {
 		title: "Contact",
@@ -417,7 +396,6 @@ const enDefaults = {
 	},
 	navbarComponent: {
 		pricing: "Pricing",
-		allApps: "All Apps",
 		devDashboard: "Developer Dashboard",
 		login: "Log in",
 		logout: "Log out",
@@ -491,66 +469,46 @@ const deDefaults = {
 	lang: "de",
 	startPage: {
 		title: "dav ist eine moderne Plattform für vernetzte Apps und Dienste",
-		storylineDescription: `
-			Storyline ist der eine Ort, um alle deine Nachrichten zu erhalten.<br><br>
-
-			🌟 Vereinfachter Nachrichten-Feed<br>
-			Zugriff auf Nachrichten aus einer Vielzahl von Quellen, alles in einem praktischen Feed.<br><br>
-
-			📌 Personalisierter Feed<br>
-			Folge deinen Lieblingsseiten und passe deinen Feed an, um deine Interessen zu treffen. Gestalte deine Nachrichtenerfahrung nach deinen Vorlieben, um sicherzustellen, dass du nie das verpasst, was dir am wichtigsten ist.<br><br>
-
-			☁ Nahtlose Synchronisierung über Geräte hinweg<br>
-			Melde dich mit deinem dav-Konto an, um deinen Feed und deine Einstellungen mühelos auf allen deinen Geräten zu synchronisieren.
-		`,
-		pocketlibDescription: `
-			PocketLib ist ein einfacher und moderner Ebook-Reader.<br><br>
-
-			📖 Lese jede epub-Datei<br>
-			Füge jede lokale epub-Datei zu deiner Bibliothek hinzu. PocketLib speichert automatisch deinen Fortschritt beim Lesen, so dass du direkt auf die zuletzt gelesene Seite kommst, wenn du die App öffnest.<br><br>
-
-			📚 Entdecke eine große Auswahl an Literatur<br>
-			Der PocketLib Store enthält eine umfangreiche Sammlung an freier Literatur, sorgfältig ausgewählt und produziert für wahre Buchliebhaber. Melde dich an, um kostenlosen Zugriff auf all diese Bücher zu bekommen.<br><br>
-
-			☁ Sichere deine Daten und lese auf jedem Gerät<br>
-			Melde dich mit deinem dav-Konto an, um deine Bibliothek und deinen Lese-Fortschritt in der Cloud zu speichern. Lese auf jedem Gerät, wann und wo auch immer du willst.
-		`,
-		universalSoundboardDescription: `
-			Erstelle dein eigenes Soundboard mit UniversalSoundboard!
-			<br>Füge deine Sounds oder deine Musiksammlung hinzu. Sortiere deine Sounds in Kategorien und speichere deine Lieblingssounds als Favoriten, um den Überblick über deine Sammlung zu behalten.
-			<br><br>Melde dich mit deinem dav Account an, um dein Soundboard auf mehreren Geräten zu nutzen.
-		`,
-		calendoDescription: `
-			Calendo ist deine All-in-One-App für Termine, Todos und rechtzeitige Erinnerungen!<br><br>
-
-			📅 Termine & Todos erstellen<br>
-			Richte Aufgaben und Ereignisse ganz einfach ein und verwalte sie an einem Ort.<br><br>
-
-			👁️ Übersicht auf einen Blick<br>
-			Sieh alle zukünftigen Ereignisse und Aufgaben schnell in einer einfachen, übersichtlichen Oberfläche.<br><br>
-
-			🗓️ Kalenderansicht<br>
-			Behalte den Überblick über alle bevorstehenden Termine und Todos in einem klaren, organisierten Kalender.<br><br>
-
-			🏷️ Etiketten-Sortierung<br>
-			Sortiere deine Todos nach anpassbaren Labels für eine bessere Organisation.<br><br>
-
-			⏰ Erinnerungen<br>
-			Erhalte Push-Benachrichtigungen, um an wichtige Termine und Aufgaben erinnert zu werden.<br><br>
-
-			☁ Nahtlose Synchronisierung über alle Geräte<br>
-			Melde dich mit deinem dav-Konto an, um deine Termine und Todos auf all deinen Geräten zu synchronisieren.
-		`
+		heroTitle: "Apps, die zusammen\u00ADarbeiten. Auf all deinen Geräten.",
+		signup: "Kostenlos registrieren",
+		discoverApps: "Apps entdecken",
+		appsTitle: "Unsere Apps",
+		appsLead:
+			"Jede App steht für sich – mit deinem dav-Konto werden sie zu einem System.",
+		storylineDescription:
+			"Alle deine Nachrichten an einem Ort – aus vielen Quellen, in einem persönlichen Feed.",
+		pocketlibDescription:
+			"Ein einfacher, moderner Ebook-Reader mit großer Auswahl an freier Literatur.",
+		universalSoundboardDescription:
+			"Dein eigenes Soundboard: Sounds und Musik in Kategorien sortieren und Favoriten speichern.",
+		calendoDescription:
+			"Termine, Todos und rechtzeitige Erinnerungen – alles in einer übersichtlichen App.",
+		accountOverline: "Das dav-Konto",
+		accountTitle: "Ein Konto. Alle Apps. Jedes Gerät.",
+		accountLead:
+			"Melde dich einmal an und deine Bibliothek, dein Feed, deine Sounds und deine Termine sind überall dort, wo du bist.",
+		createAccount: "Konto erstellen",
+		syncTitle: "Nahtlos synchron",
+		syncText:
+			"Lesefortschritt, Feed und Todos sind auf Handy, Tablet und PC immer auf dem gleichen Stand.",
+		cloudTitle: "Sicher in der Cloud",
+		cloudText:
+			"Deine Daten werden gesichert – ein neues Gerät ist in Minuten startklar.",
+		loginTitle: "Ein Login für alles",
+		loginText:
+			"Kein Passwort-Chaos: dein dav-Konto öffnet jede App der Plattform.",
+		plansTitle: "Mehr mit Plus & Pro",
+		plansText:
+			"Mit dav Pro alle Bücher im PocketLib Store und alle Funktionen.",
+		comparePlans: "Abos vergleichen",
+		ctaTitle: "Bereit loszulegen?",
+		ctaText: "Erstelle dein kostenloses dav-Konto und nutze alle Apps sofort."
 	},
 	userStartPage: {
 		title: "Deine Apps",
 		welcomeTitle: "Hi, {0}",
 		welcomeMessage:
-			"Im Moment benutzt du keine App. Sieh dir alle Apps an, um deine erste App zu finden!",
-		welcomeButton: "Apps finden"
-	},
-	appsPage: {
-		title: "Alle Apps"
+			"Im Moment benutzt du keine App. Melde dich in einer der dav-Apps mit deinem dav-Konto an, dann erscheint sie hier.",
 	},
 	contactPage: {
 		title: "Kontakt",
@@ -914,7 +872,6 @@ const deDefaults = {
 	},
 	navbarComponent: {
 		pricing: "Abos",
-		allApps: "Alle Apps",
 		devDashboard: "Entwickler-Dashboard",
 		login: "Anmelden",
 		logout: "Abmelden",

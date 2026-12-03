@@ -33,16 +33,6 @@ main {
 		backdrop-filter 300ms;
 }
 
-.site-header.over-landing-page:not(.background-visible) {
-	--navigation-text-rgb: var(--dav-color-palette-neutral10-rgb);
-}
-
-.site-header.over-landing-page:not(.background-visible) dav-tab-bar-item {
-	--dav-color-on-surface-rgb: var(--navigation-text-rgb) !important;
-	--dav-color-on-surface-variant-rgb: var(--navigation-text-rgb) !important;
-	--dav-color-primary-rgb: var(--navigation-text-rgb) !important;
-}
-
 .site-header.background-visible {
 	background: rgb(var(--dav-color-background-rgb), 0.85);
 	backdrop-filter: blur(14px);

@@ -8,7 +8,6 @@ import { Meta, Title } from "@angular/platform-browser"
 import { PageStore } from "../../page-data"
 import { AppPageComponent } from "../app-page/app-page.component"
 import { AppStatisticsPageComponent } from "../app-statistics-page/app-statistics-page.component"
-import { AppsPageComponent } from "../apps-page/apps-page.component"
 import { ContactPageComponent } from "../contact-page/contact-page.component"
 import { DevPageComponent } from "../dev-page/dev-page.component"
 import { ForgotPasswordPageComponent } from "../forgot-password-page/forgot-password-page.component"
@@ -30,7 +29,6 @@ import { UserStartPageComponent } from "../user-start-page/user-start-page.compo
 	imports: [
 		AppPageComponent,
 		AppStatisticsPageComponent,
-		AppsPageComponent,
 		ContactPageComponent,
 		DevPageComponent,
 		ForgotPasswordPageComponent,
@@ -71,7 +69,6 @@ export class PageComponent {
 				content: [
 					"start-page",
 					"pricing-page",
-					"apps-page",
 					"contact-page",
 					"privacy-page",
 					"pocketlib-terms-page"

@@ -443,48 +443,6 @@ export class WebsiteBackend {
 			res.redirect("/?message=error")
 		})
 
-		router.get("/apps", async (req, res, next) => {
-			// Get the apps
-			let response = await AppsController.listApps(
-				`
-					items {
-						id
-						name
-						description
-						webLink
-						googlePlayLink
-						microsoftStoreLink
-						published
-					}
-				`,
-				{
-					published: true
-				}
-			).catch(() => null)
-
-			let locale = getLocale(req.acceptsLanguages(supportedLocales))
-			let userResponse = await this.getUser(
-				this.getRequestCookies(req)["accessToken"]
-			)
-
-			if (userResponse.accessToken) {
-				this.setAccessTokenCookie(res, userResponse.accessToken)
-			}
-
-			const unavailable = response == null || Array.isArray(response)
-			if (unavailable) res.status(503)
-			this.renderPage(req, res, next, "apps-page/apps-page", {
-				lang: locale.lang,
-				locale: locale.appsPage,
-				navbarLocale: locale.navbarComponent,
-				user: convertUserResourceToUser(userResponse.user),
-				apps: unavailable ? [] : response.items,
-				errorMessageText: unavailable
-					? locale.misc.messages.errorMessage
-					: null
-			})
-		})
-
 		router.get("/contact", async (req, res, next) => {
 			let locale = getLocale(req.acceptsLanguages(supportedLocales))
 			let userResponse = await this.getUser(

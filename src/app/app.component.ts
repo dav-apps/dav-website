@@ -29,7 +29,6 @@ export class AppComponent {
 		[
 			"start-page",
 			"pricing-page",
-			"apps-page",
 			"contact-page",
 			"privacy-page"
 		].includes(

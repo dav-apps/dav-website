@@ -7,6 +7,23 @@
 	font-display: swap;
 }
 
+/* Inter & Space Grotesk (SIL Open Font License 1.1), self-hosted, latin subset */
+@font-face {
+	font-family: Inter;
+	src: url("/assets/fonts/inter.woff2") format("woff2");
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Space Grotesk";
+	src: url("/assets/fonts/space-grotesk.woff2") format("woff2");
+	font-weight: 300 700;
+	font-style: normal;
+	font-display: swap;
+}
+
 :root {
 	color-scheme: light;
 }

@@ -1,73 +1,143 @@
-<section class="hero">
-	<h1>{{ store.locale().startPage.title }}</h1>
-</section>
-@for (app of apps; track app.name; let index = $index) {
-	<section
-		class="showcase"
-		[class.reverse]="index % 2 === 1"
-		[class.wide-image]="index === 2"
-		[attr.aria-labelledby]="'app-' + index"
-	>
-		<div class="showcase-image">
-			<img
-				[src]="'/assets/images/' + app.image"
-				[alt]="'Screenshot: ' + app.name"
-				loading="lazy"
-				[width]="app.width"
-				[height]="app.height"
-			/>
+@let locale = store.locale().startPage;
+<section class="hero" aria-labelledby="hero-title">
+	<div class="hero-copy">
+		<h1 id="hero-title">{{ locale.heroTitle }}</h1>
+		<p class="hero-lead">{{ locale.title }}</p>
+		<div class="actions">
+			<dav-button routerLink="/signup">{{ locale.signup }}</dav-button>
+			<dav-button outline (click)="scrollToApps()">
+				{{ locale.discoverApps }}
+				<svg
+					slot="icon-right"
+					aria-hidden="true"
+					width="18"
+					height="18"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				>
+					<path d="M12 5v14M5 12l7 7 7-7" />
+				</svg>
+			</dav-button>
 		</div>
-		<div class="showcase-copy">
-			<h2 [id]="'app-' + index">{{ app.name }}</h2>
-			<p [innerHTML]="description(app.description)"></p>
-			<div class="store-links">
-				@if (app.web) {
-					<a
-						[href]="app.web"
-						target="_blank"
-						rel="noopener noreferrer"
-						[attr.aria-label]="'Open ' + app.name + ' as a web app'"
-					>
-						<img
-							class="pwa-badge"
-							src="/assets/svgs/PWA-white-en.svg"
-							[alt]="'Open ' + app.name + ' as a web app'"
-							width="162"
-							height="48"
-						/>
-					</a>
-				}
-				@if (app.microsoft) {
-					<ms-store-badge
-						[attr.productid]="app.microsoft"
-						window-mode="pop up"
-						theme="dark"
-						[attr.language]="store.locale().lang"
-						animation="off"
-					>
-					</ms-store-badge>
-				}
-				@if (app.google) {
-					<a
-						class="google-play-link"
-						[href]="
-							'https://play.google.com/store/apps/details?id=' +
-							app.google +
-							'&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1'
-						"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						<img
-							class="google-play-badge"
-							[alt]="'Get ' + app.name + ' on Google Play'"
-							src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png"
-							width="180"
-							height="70"
-						/>
-					</a>
-				}
+	</div>
+	<div class="hero-visual" aria-hidden="true">
+		<div class="phone left">
+			<img src="/assets/images/StorylineScreenshot.png" alt="" width="400" height="790" />
+		</div>
+		<div class="phone right">
+			<img src="/assets/images/CalendoScreenshot.png" alt="" width="400" height="790" />
+		</div>
+		<div class="phone center">
+			<img src="/assets/images/PocketLibScreenshot.png" alt="" width="400" height="790" />
+		</div>
+	</div>
+</section>
+
+<section id="apps" class="apps" aria-labelledby="apps-title">
+	<div class="container">
+		<div class="section-head">
+			<div>
+				<h2 id="apps-title">{{ locale.appsTitle }}</h2>
+				<p>{{ locale.appsLead }}</p>
 			</div>
 		</div>
-	</section>
-}
+		<div class="app-grid">
+			@for (app of apps; track app.name) {
+				<dav-card [class.wide-card]="app.wide">
+					<div class="app-card">
+						<div class="app-image" [class]="app.tint" [class.wide]="app.wide">
+							<div class="app-frame" [class.wide]="app.wide">
+								<img
+									[src]="'/assets/images/' + app.image"
+									[alt]="'Screenshot: ' + app.name"
+									loading="lazy"
+									[width]="app.width"
+									[height]="app.height"
+								/>
+							</div>
+						</div>
+						<div class="app-body">
+							<h3>{{ app.name }}</h3>
+							<p>{{ description(app.description) }}</p>
+							<div class="badges">
+								@if (app.web) {
+									<dav-badge size="sm" tonal>Web</dav-badge>
+								}
+								@if (app.microsoft) {
+									<dav-badge size="sm" tonal>Windows</dav-badge>
+								}
+								@if (app.google) {
+									<dav-badge size="sm" tonal>Android</dav-badge>
+								}
+							</div>
+							<dav-link-button class="app-link" [url]="app.link" target="_blank">
+								{{ app.linkLabel }}
+								<svg
+									aria-hidden="true"
+									width="16"
+									height="16"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<path d="M7 17 17 7M8 7h9v9" />
+								</svg>
+							</dav-link-button>
+						</div>
+					</div>
+				</dav-card>
+			}
+		</div>
+	</div>
+</section>
+
+<section class="account" aria-labelledby="account-title">
+	<div class="container account-layout">
+		<div class="account-copy">
+			<span class="overline">{{ locale.accountOverline }}</span>
+			<h2 id="account-title">{{ locale.accountTitle }}</h2>
+			<p>{{ locale.accountLead }}</p>
+			<dav-button routerLink="/signup">{{ locale.createAccount }}</dav-button>
+		</div>
+		<ul class="features">
+			@for (feature of features; track feature.key) {
+				<li>
+					<svg aria-hidden="true" viewBox="0 0 24 24">
+						@for (d of feature.paths; track d) {
+							<path [attr.d]="d" />
+						}
+					</svg>
+					<h3>{{ description(feature.key + "Title") }}</h3>
+					<p>{{ description(feature.key + "Text") }}</p>
+					@if (feature.key === "plans") {
+						<dav-link-button url="/pricing" target="_self">{{
+							locale.comparePlans
+						}}</dav-link-button>
+					}
+				</li>
+			}
+		</ul>
+	</div>
+</section>
+
+<section class="cta" aria-labelledby="cta-title">
+	<div class="cta-box">
+		<div>
+			<h2 id="cta-title">{{ locale.ctaTitle }}</h2>
+			<p>{{ locale.ctaText }}</p>
+		</div>
+		<div class="actions">
+			<dav-button tonal routerLink="/signup">{{ locale.signup }}</dav-button>
+			<dav-button outline routerLink="/login">{{
+				store.locale().navbarComponent.login
+			}}</dav-button>
+		</div>
+	</div>
+</section>
