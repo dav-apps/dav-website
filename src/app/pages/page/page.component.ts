@@ -17,7 +17,6 @@ import { PasswordResetPageComponent } from "../password-reset-page/password-rese
 import { PocketlibTermsPageComponent } from "../pocketlib-terms-page/pocketlib-terms-page.component"
 import { PricingPageComponent } from "../pricing-page/pricing-page.component"
 import { PrivacyPageComponent } from "../privacy-page/privacy-page.component"
-import { SignupPageComponent } from "../signup-page/signup-page.component"
 import { StartPageComponent } from "../start-page/start-page.component"
 import { StatisticsPageComponent } from "../statistics-page/statistics-page.component"
 import { UnavailablePageComponent } from "../unavailable-page/unavailable-page.component"
@@ -38,7 +37,6 @@ import { UserStartPageComponent } from "../user-start-page/user-start-page.compo
 		PocketlibTermsPageComponent,
 		PricingPageComponent,
 		PrivacyPageComponent,
-		SignupPageComponent,
 		StartPageComponent,
 		StatisticsPageComponent,
 		UnavailablePageComponent,

@@ -30,6 +30,6 @@ export class PricingComponent {
 	}
 
 	signup() {
-		void this.router.navigateByUrl("/signup")
+		void this.router.navigateByUrl("/login")
 	}
 }

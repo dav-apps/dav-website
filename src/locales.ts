@@ -180,10 +180,15 @@ const enDefaults = {
 	},
 	loginPage: {
 		title: "Log in to dav",
+		passwordTitle: "Welcome back",
+		signupTitle: "Create your account",
+		signupHint: "There is no dav Account for this email yet. Create one now.",
 		emailTextfieldLabel: "Email",
 		emailTextfieldPlaceholder: "Your email address",
 		passwordTextfieldLabel: "Password",
 		passwordTextfieldPlaceholder: "Your password",
+		continue: "Continue",
+		changeEmail: "Change",
 		login: "Log in",
 		signup: "Sign up",
 		loginAs: "Log in as {0}",
@@ -191,6 +196,7 @@ const enDefaults = {
 		forgotPassword: "Forgot password?",
 		errors: {
 			loginFailed: "Login failed",
+			tooManyRequests: "Too many attempts. Please wait a minute and try again.",
 			emailMissing: "Please enter your email",
 			passwordMissing: "Please enter your password",
 			unexpectedErrorShort: "Unexpected error ({0})",
@@ -654,10 +660,16 @@ const deDefaults = {
 	},
 	loginPage: {
 		title: "Bei dav anmelden",
+		passwordTitle: "Willkommen zurück",
+		signupTitle: "Konto erstellen",
+		signupHint:
+			"Für diese Email-Adresse gibt es noch kein dav-Konto. Erstelle jetzt eins.",
 		emailTextfieldLabel: "Email",
 		emailTextfieldPlaceholder: "Deine Email-Adresse",
 		passwordTextfieldLabel: "Passwort",
 		passwordTextfieldPlaceholder: "Dein Passwort",
+		continue: "Weiter",
+		changeEmail: "Ändern",
 		login: "Anmelden",
 		signup: "Registrieren",
 		loginAs: "Als {0} anmelden",
@@ -665,6 +677,8 @@ const deDefaults = {
 		forgotPassword: "Passwort vergessen?",
 		errors: {
 			loginFailed: "Anmeldung fehlgeschlagen",
+			tooManyRequests:
+				"Zu viele Versuche. Bitte warte eine Minute und versuche es dann erneut.",
 			emailMissing: "Bitte gib deine Email-Adresse ein",
 			passwordMissing: "Bitte gib dein Passwort ein",
 			unexpectedErrorShort: "Unerwarteter Fehler ({0})",

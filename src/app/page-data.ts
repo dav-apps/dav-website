@@ -102,6 +102,7 @@ export function fieldValue(event: Event): string {
 export function errorText(error: any, locale: any): string {
 	if (error.status === 401 || error.status === 403)
 		return locale.misc.expiredSessionDialog.description
+	if (error.status === 429) return locale.loginPage.errors.tooManyRequests
 	const codes = error.error?.errors
 	if (
 		codes?.includes("PASSWORD_INCORRECT") ||

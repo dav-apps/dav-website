@@ -2,10 +2,11 @@ import {
 	Component,
 	CUSTOM_ELEMENTS_SCHEMA,
 	inject,
+	OnInit,
 	input,
 	signal
 } from "@angular/core"
-import { ActivatedRoute, Router, RouterLink } from "@angular/router"
+import { ActivatedRoute, RouterLink } from "@angular/router"
 import { errorText, fieldValue, PageStore } from "../../page-data"
 
 @Component({
@@ -15,11 +16,12 @@ import { errorText, fieldValue, PageStore } from "../../page-data"
 	templateUrl: "./auth.component.html",
 	styleUrl: "./auth.component.scss"
 })
-export class AuthComponent {
+export class AuthComponent implements OnInit {
 	readonly store = inject(PageStore)
 	readonly route = inject(ActivatedRoute)
-	private readonly router = inject(Router)
-	readonly mode = input<"login" | "signup" | "forgot" | "reset">("login")
+	readonly mode = input<"login" | "forgot" | "reset">("login")
+	/** login mode: ask for the email first, then show the password or the signup form */
+	readonly step = signal<"email" | "password" | "signup" | null>(null)
 	readonly busy = signal(false)
 	readonly error = signal("")
 	readonly value = fieldValue
@@ -27,49 +29,85 @@ export class AuthComponent {
 	email = ""
 	password = ""
 	confirmation = ""
+	ngOnInit() {
+		if (this.mode() === "login") this.step.set("email")
+	}
+
 	get locale(): any {
 		const l = this.store.locale()
 		return this.mode() === "login"
 			? l.loginPage
-			: this.mode() === "signup"
-				? l.signupPage
-				: this.mode() === "forgot"
-					? l.forgotPasswordPage
-					: l.passwordResetPage
+			: this.mode() === "forgot"
+				? l.forgotPasswordPage
+				: l.passwordResetPage
+	}
+	get signupLocale(): any {
+		return this.store.locale().signupPage
+	}
+	get title() {
+		return this.step() === "password"
+			? this.locale.passwordTitle
+			: this.step() === "signup"
+				? this.locale.signupTitle
+				: this.locale.title
 	}
 	get actionLabel() {
-		return this.mode() === "login"
-			? this.locale.login
-			: this.mode() === "signup"
-				? this.locale.signup
-				: this.mode() === "forgot"
-					? this.locale.send
-					: this.locale.save
+		return this.step() === "email"
+			? this.locale.continue
+			: this.step() === "password"
+				? this.locale.login
+				: this.step() === "signup"
+					? this.signupLocale.signup
+					: this.mode() === "forgot"
+						? this.locale.send
+						: this.locale.save
 	}
 
-	get loginUrl() {
-		return this.router.serializeUrl(
-			this.router.createUrlTree(["/login"], {
-				queryParams: this.route.snapshot.queryParams
-			})
-		)
+	changeEmail() {
+		this.password = ""
+		this.confirmation = ""
+		this.error.set("")
+		this.step.set("email")
+	}
+
+	/** Checks whether the email belongs to an account and shows the next step */
+	private async checkEmail() {
+		const l = this.store.locale()
+		this.busy.set(true)
+		this.error.set("")
+		try {
+			const result = await this.store.request<{ inUse: boolean }>(
+				"POST",
+				"/api/check_email",
+				{ email: this.email.trim() }
+			)
+			this.step.set(result.inUse ? "password" : "signup")
+		} catch (error) {
+			this.error.set(errorText(error, l))
+		} finally {
+			this.busy.set(false)
+		}
 	}
 
 	async submit(existing = false) {
 		if (this.busy()) return
 		const l = this.store.locale()
+		const step = this.step()
 		if (!existing) {
-			if (this.mode() === "signup" && !this.firstName.trim())
-				return this.error.set(l.signupPage.errors.firstNameMissing)
 			if (
 				this.mode() !== "reset" &&
+				step !== "password" &&
+				step !== "signup" &&
 				!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.email.trim())
 			)
 				return this.error.set(l.signupPage.errors.emailInvalid)
+			if (step === "email") return this.checkEmail()
+			if (step === "signup" && !this.firstName.trim())
+				return this.error.set(l.signupPage.errors.firstNameMissing)
 			if (this.mode() !== "forgot" && !this.password)
 				return this.error.set(l.signupPage.errors.passwordMissing)
 			if (
-				(this.mode() === "signup" || this.mode() === "reset") &&
+				(step === "signup" || this.mode() === "reset") &&
 				this.password !== this.confirmation
 			)
 				return this.error.set(
@@ -85,7 +123,9 @@ export class AuthComponent {
 				? "send_password_reset_email"
 				: this.mode() === "reset"
 					? "set_password"
-					: this.mode()
+					: step === "signup"
+						? "signup"
+						: "login"
 		try {
 			const result = await this.store.request("POST", "/api/" + endpoint, {
 				firstName: this.firstName.trim(),

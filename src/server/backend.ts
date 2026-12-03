@@ -46,6 +46,8 @@ export class WebsiteBackend {
 	private csrfTokenStore: {
 		[key: string]: CsrfToken
 	} = {}
+	// Requests per client for /api/check_email, to slow down email enumeration
+	private emailCheckRequests = new Map<string, number[]>()
 
 	constructor() {
 		this.express = express()
@@ -95,6 +97,7 @@ export class WebsiteBackend {
 			const anonymous = [
 				"/api/login",
 				"/api/signup",
+				"/api/check_email",
 				"/api/send_password_reset_email",
 				"/api/set_password"
 			]
@@ -217,52 +220,12 @@ export class WebsiteBackend {
 			})
 		})
 
-		router.get("/signup", async (req, res, next) => {
-			let locale = getLocale(req.acceptsLanguages(supportedLocales))
-			let userResponse = await this.getUser(
-				this.getRequestCookies(req)["accessToken"]
-			)
-			let csrfToken = this.addCsrfToken(CsrfTokenContext.SignupPage)
-
-			if (userResponse.accessToken) {
-				this.setAccessTokenCookie(res, userResponse.accessToken)
-			}
-
-			let appId = Number(req.query.appId)
-			let apiKey = req.query.apiKey as string
-			let redirectUrl = req.query.redirectUrl as string
-
-			if (redirectUrl) redirectUrl = decodeURIComponent(redirectUrl).trim()
-
-			let websiteSignup =
-				isNaN(appId) && apiKey == null && redirectUrl == null
-
-			if (websiteSignup && userResponse.user != null) {
-				res.redirect("/")
-				return
-			} else if (!websiteSignup) {
-				if (
-					isNaN(appId) ||
-					appId <= 0 ||
-					apiKey == null ||
-					apiKey.length < 2 ||
-					redirectUrl == null ||
-					redirectUrl.length < 2
-				) {
-					res.redirect("/?message=error")
-					return
-				}
-			}
-
-			this.renderPage(req, res, next, "signup-page/signup-page", {
-				lang: locale.lang,
-				locale: locale.signupPage,
-				navbarLocale: locale.navbarComponent,
-				sessionExpiredDialogLocale: locale.misc.expiredSessionDialog,
-				user: userResponse.user,
-				csrfToken,
-				websiteSignup
-			})
+		// Login and signup share one page: /login asks for the email first
+		router.get("/signup", (req, res) => {
+			const query = req.url.includes("?")
+				? req.url.slice(req.url.indexOf("?"))
+				: ""
+			res.redirect(301, "/login" + query)
 		})
 
 		router.get("/logout", (req, res) => {
@@ -902,12 +865,49 @@ export class WebsiteBackend {
 			}
 		)
 
+		router.post("/api/check_email", async (req, res, next) => {
+			if (
+				!this.checkReferer(req, res) ||
+				!this.checkCsrfToken(
+					req.headers["x-csrf-token"] as string,
+					CsrfTokenContext.LoginPage
+				)
+			) {
+				res.status(403).end()
+				return
+			}
+
+			if (!this.allowEmailCheck(req.ip ?? "")) {
+				res.status(429).send({ errors: ["TOO_MANY_REQUESTS"] })
+				return
+			}
+
+			let email =
+				typeof req.body.email == "string" ? req.body.email.trim() : ""
+
+			if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+				res.status(400).send({ errors: ["EMAIL_INVALID"] })
+				return
+			}
+
+			let response = await UsersController.isEmailInUse({
+				auth: this.auth,
+				email
+			})
+
+			if (Array.isArray(response)) {
+				res.status(500).send({ errors: response })
+			} else {
+				res.send({ inUse: response })
+			}
+		})
+
 		router.post("/api/signup", async (req, res, next) => {
 			if (
 				!this.checkReferer(req, res) ||
 				!this.checkCsrfToken(
 					req.headers["x-csrf-token"] as string,
-					CsrfTokenContext.SignupPage
+					CsrfTokenContext.LoginPage
 				)
 			) {
 				res.status(403).end()
@@ -2004,6 +2004,29 @@ export class WebsiteBackend {
 			sameSite: "lax",
 			maxAge: 1000 * 60 * 60 * 24 * 365
 		})
+	}
+
+	/**
+	 * Allows 10 email checks per client and minute.
+	 * Behind a reverse proxy, "trust proxy" must be set so req.ip is the client.
+	 */
+	private allowEmailCheck(client: string): boolean {
+		const now = Date.now()
+		const windowStart = now - 60_000
+
+		for (const [key, times] of this.emailCheckRequests) {
+			if (times[times.length - 1] < windowStart)
+				this.emailCheckRequests.delete(key)
+		}
+
+		const times = (this.emailCheckRequests.get(client) ?? []).filter(
+			time => time >= windowStart
+		)
+		if (times.length >= 10) return false
+
+		times.push(now)
+		this.emailCheckRequests.set(client, times)
+		return true
 	}
 
 	private addCsrfToken(context: CsrfTokenContext): string {

@@ -47,3 +47,21 @@
 .auth-account-actions dav-link-button {
 	margin-left: auto;
 }
+
+/* email from the first step, shown above the password or signup form */
+.auth-email {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 20px;
+	padding: 8px 8px 8px 16px;
+	border: 1px solid var(--dav-color-outline-variant);
+	border-radius: 12px;
+	overflow-wrap: anywhere;
+}
+
+.auth-hint {
+	margin: 0 0 20px;
+	color: var(--dav-color-on-surface-variant);
+}
