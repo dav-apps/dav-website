@@ -70,14 +70,6 @@ h3 {
 	color: var(--dav-color-on-surface-variant);
 }
 
-.features svg {
-	fill: none;
-	stroke: currentColor;
-	stroke-width: 2;
-	stroke-linecap: round;
-	stroke-linejoin: round;
-}
-
 .hero-visual {
 	flex: 1 1 420px;
 	position: relative;
@@ -326,9 +318,9 @@ h3 {
 	font-weight: 600;
 }
 
-.app-link svg {
-	vertical-align: -2px;
-	margin-left: 2px;
+.app-link fa-icon {
+	margin-left: 4px;
+	font-size: 0.85em;
 }
 
 /* dav account */
@@ -401,11 +393,9 @@ h3 {
 	background: rgb(var(--dav-color-inverse-on-surface-rgb), 0.05);
 }
 
-.features svg {
-	width: 28px;
-	height: 28px;
-	stroke: var(--dav-color-inverse-primary);
-	stroke-width: 1.8;
+.feature-icon {
+	font-size: 26px;
+	color: var(--dav-color-inverse-primary);
 }
 
 .features h3 {

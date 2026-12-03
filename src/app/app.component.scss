@@ -58,10 +58,18 @@ main {
 	transition: color 300ms;
 }
 
-.navigation-links {
+.navigation-actions {
 	display: flex;
 	align-items: center;
-	color: rgb(var(--navigation-text-rgb));
+	gap: 6px;
+}
+
+.profile-image {
+	display: block;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	object-fit: cover;
 }
 
 .site-footer {

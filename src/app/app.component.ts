@@ -10,11 +10,14 @@ import {
 } from "@angular/core"
 import { Router, RouterLink, RouterOutlet } from "@angular/router"
 import { setTheme, setLocale, Theme } from "dav-ui-components"
+import { FaIconComponent } from "@fortawesome/angular-fontawesome"
+import { faCircleUser as faCircleUserRegular } from "@fortawesome/pro-regular-svg-icons"
+import { faCircleUser as faCircleUserSolid } from "@fortawesome/pro-solid-svg-icons"
 import { PageStore } from "./page-data"
 
 @Component({
 	selector: "app-root",
-	imports: [RouterLink, RouterOutlet],
+	imports: [FaIconComponent, RouterLink, RouterOutlet],
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 	templateUrl: "./app.component.html",
 	styleUrl: "./app.component.scss"
@@ -22,6 +25,8 @@ import { PageStore } from "./page-data"
 export class AppComponent {
 	readonly store = inject(PageStore)
 	readonly router = inject(Router)
+	readonly faCircleUserRegular = faCircleUserRegular
+	readonly faCircleUserSolid = faCircleUserSolid
 	readonly navigationBackgroundVisible = signal(false)
 	readonly theme = signal("system")
 	readonly year = new Date().getFullYear()
@@ -95,8 +100,9 @@ export class AppComponent {
 		})
 	}
 
-	logout() {
-		window.location.assign("/logout")
+	/** The user object comes either converted (ProfileImage) or as the raw resource */
+	profileImage(user: any): string {
+		return user.ProfileImage || user.profileImage?.url || ""
 	}
 
 	private applyTheme() {

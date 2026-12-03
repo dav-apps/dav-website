@@ -9,14 +9,16 @@ import {
 	signal,
 	viewChild
 } from "@angular/core"
-import { ActivatedRoute } from "@angular/router"
+import { ActivatedRoute, RouterLink } from "@angular/router"
+import { FaIconComponent } from "@fortawesome/angular-fontawesome"
+import { faRightFromBracket } from "@fortawesome/pro-regular-svg-icons"
 import { PricingComponent } from "../../components/pricing/pricing.component"
 import { errorText, fieldValue, PageStore } from "../../page-data"
 import type Cropper from "cropperjs"
 
 @Component({
 	selector: "app-user-page",
-	imports: [PricingComponent],
+	imports: [FaIconComponent, PricingComponent, RouterLink],
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 	templateUrl: "./user-page.component.html",
 	styleUrl: "./user-page.component.scss"
@@ -33,6 +35,7 @@ export class UserPageComponent {
 	readonly cropContainer =
 		viewChild<ElementRef<HTMLDivElement>>("cropContainer")
 	readonly value = fieldValue
+	readonly faRightFromBracket = faRightFromBracket
 	readonly user = signal<any>({ ...this.store.page().data.user })
 	private cropper: Cropper
 	private imageUrl = ""
@@ -40,6 +43,10 @@ export class UserPageComponent {
 	email = ""
 	password = ""
 	confirmation = ""
+	logout() {
+		window.location.assign("/logout")
+	}
+
 	get locale() {
 		return this.store.locale().userPage
 	}

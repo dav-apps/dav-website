@@ -12,28 +12,43 @@
 			aria-label="dav – Home"
 			>dav</a
 		>
-		<dav-tab-bar class="navigation-links">
+		<div class="navigation-actions">
 			@if (store.user(); as user) {
-				@if (user.Dev || user.dev) {
-					<dav-tab-bar-item routerLink="/dev" [active]="router.url === '/dev'">{{
-						store.locale().navbarComponent.devDashboard
-					}}</dav-tab-bar-item>
-				}
-				<dav-tab-bar-item routerLink="/user" [active]="router.url === '/user'">{{
-					user.FirstName || user.firstName
-				}}</dav-tab-bar-item>
-				<dav-tab-bar-item (click)="logout()">{{
-					store.locale().navbarComponent.logout
-				}}</dav-tab-bar-item>
+				<dav-icon-button
+					routerLink="/user"
+					[selected]="router.url.startsWith('/user')"
+					[attr.aria-label]="user.FirstName || user.firstName"
+					[tooltip]="user.FirstName || user.firstName"
+				>
+					@if (profileImage(user); as image) {
+						<img
+							class="profile-image"
+							[src]="image"
+							alt=""
+							width="28"
+							height="28"
+						/>
+					} @else {
+						<fa-icon [icon]="faCircleUserSolid" />
+					}
+				</dav-icon-button>
 			} @else {
-				<dav-tab-bar-item routerLink="/pricing" [active]="router.url === '/pricing'">{{
-					store.locale().navbarComponent.pricing
-				}}</dav-tab-bar-item>
-				<dav-tab-bar-item routerLink="/login" [active]="router.url === '/login'">{{
-					store.locale().navbarComponent.login
-				}}</dav-tab-bar-item>
+				<dav-icon-button
+					routerLink="/login"
+					[selected]="router.url.startsWith('/login')"
+					[attr.aria-label]="store.locale().navbarComponent.login"
+					[tooltip]="store.locale().navbarComponent.login"
+				>
+					<fa-icon
+						[icon]="
+							router.url.startsWith('/login')
+								? faCircleUserSolid
+								: faCircleUserRegular
+						"
+					/>
+				</dav-icon-button>
 			}
-		</dav-tab-bar>
+		</div>
 	</nav>
 </header>
 <main id="main" tabindex="-1"><router-outlet /></main>
