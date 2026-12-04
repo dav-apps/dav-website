@@ -1,149 +1,326 @@
-<section class="page account">
-	<aside class="account-navigation" aria-label="Account settings">
-		<dav-button
-			[outline]="section() !== 'general'"
-			(click)="section.set('general')"
-			>{{ locale.sideNav.general }}</dav-button
-		><dav-button
-			[outline]="section() !== 'plans'"
-			(click)="section.set('plans')"
-			>{{ locale.sideNav.plans }}</dav-button
+@let account = user();
+<section class="account">
+	<header class="account-head">
+		<div class="avatar-wrap">
+			@if (account.ProfileImage) {
+				<img
+					class="avatar"
+					[src]="account.ProfileImage"
+					[alt]="locale.general.profileImageAlt"
+					width="112"
+					height="112"
+				/>
+			} @else {
+				<span class="avatar avatar-placeholder" aria-hidden="true">
+					<fa-icon [icon]="faUser" />
+				</span>
+			}
+			<dav-icon-button
+				class="avatar-edit"
+				size="sm"
+				[attr.aria-label]="locale.general.uploadProfileImage"
+				[tooltip]="locale.general.uploadProfileImage"
+				[disabled]="busy()"
+				(click)="file.click()"
+			>
+				<fa-icon [icon]="faCamera" />
+			</dav-icon-button>
+			<input
+				#file
+				type="file"
+				accept="image/png,image/jpeg,image/webp"
+				hidden
+				(change)="selectImage($event)"
+			/>
+		</div>
+		<div class="account-identity">
+			<span class="overline">{{ locale.overline }}</span>
+			<h1>{{ account.FirstName }}</h1>
+			<div class="identity-meta">
+				<span>{{ account.Email }}</span>
+				<dav-badge size="sm" tonal>{{ planName }}</dav-badge>
+			</div>
+		</div>
+	</header>
+
+	<dav-tab-bar class="account-tabs">
+		<dav-tab-bar-item
+			[active]="section() === 'general'"
+			(click)="openSection('general')"
+			>{{ locale.sideNav.general }}</dav-tab-bar-item
 		>
-	</aside>
-	<div class="account-content">
-		@if (error()) {
-			<div role="alert">
-				<dav-message-bar type="error" color="error">{{
-					error()
-				}}</dav-message-bar>
-			</div>
-		}
-		@if (success()) {
-			<div role="status">
-				<dav-message-bar type="success">{{ success() }}</dav-message-bar>
-			</div>
-		}
-		@if (busy()) {
-			<dav-progress-ring aria-label="Loading" />
-		}
-		@if (section() === "general") {
-			<h1>{{ locale.general.title }}</h1>
-			@if (!user().Confirmed) {
-				<dav-message-bar>{{
-					locale.general.emailNotConfirmed
-				}}</dav-message-bar
-				><dav-button
-					outline
-					[disabled]="busy()"
-					(click)="sendConfirmation()"
-					>{{ locale.general.sendConfirmationEmail }}</dav-button
-				>
+		<dav-tab-bar-item
+			[active]="section() === 'plans'"
+			(click)="openSection('plans')"
+			>{{ locale.sideNav.plans }}</dav-tab-bar-item
+		>
+	</dav-tab-bar>
+
+	@if (error()) {
+		<div class="message" role="alert">
+			<dav-message-bar type="error" color="error">{{
+				error()
+			}}</dav-message-bar>
+		</div>
+	}
+
+	@if (section() === "general") {
+		<div class="account-content">
+			@if (!account.Confirmed) {
+				<div class="notice">
+					<dav-message-bar type="info">{{
+						locale.general.emailNotConfirmed
+					}}</dav-message-bar>
+					<dav-button
+						size="sm"
+						tonal
+						[disabled]="busy()"
+						(click)="sendConfirmation()"
+						>{{ locale.general.sendConfirmationEmail }}</dav-button
+					>
+				</div>
 			}
-			<div class="profile-row">
-				@if (user().ProfileImage) {
-					<img
-						class="avatar"
-						[src]="user().ProfileImage"
-						[alt]="locale.general.profileImageAlt"
-						width="100"
-						height="100"
-					/>
-				}
-				<input
-					#file
-					type="file"
-					accept="image/png,image/jpeg,image/webp"
-					hidden
-					(change)="selectImage($event)"
-				/><dav-button outline [disabled]="busy()" (click)="file.click()">{{
-					locale.general.uploadProfileImage
-				}}</dav-button>
+
+			<dav-card class="settings-card">
+				<div class="card-body">
+					<div class="card-head">
+						<span class="card-icon"><fa-icon [icon]="faIdCard" /></span>
+						<div>
+							<h2>{{ locale.general.title }}</h2>
+							<p>{{ locale.general.lead }}</p>
+						</div>
+					</div>
+
+					<dav-setting
+						expandable
+						[header]="
+							locale.general.firstNameSettingHeader +
+							': ' +
+							account.FirstName
+						"
+					>
+						<div class="setting-form">
+							<dav-textfield
+								[label]="locale.general.firstNameTextfieldLabel"
+								[placeholder]="
+									locale.general.firstNameTextfieldPlaceholder
+								"
+								[value]="firstName"
+								autocomplete="given-name"
+								[disabled]="busy()"
+								(change)="firstName = value($event)"
+								(enter)="save('firstName')"
+							/>
+							<div class="save-row">
+								<dav-button
+									[disabled]="busy()"
+									(click)="save('firstName')"
+									>{{ locale.save }}</dav-button
+								>
+								@if (saving() === "firstName") {
+									<dav-progress-ring aria-label="Loading" />
+								}
+							</div>
+						</div>
+					</dav-setting>
+
+					<dav-setting
+						expandable
+						[header]="
+							locale.general.emailTextfieldLabel + ': ' + account.Email
+						"
+					>
+						<div class="setting-form">
+							<dav-textfield
+								[label]="locale.general.emailTextfieldLabel"
+								[placeholder]="locale.general.emailTextfieldPlaceholder"
+								[value]="email"
+								autocomplete="email"
+								type="email"
+								[disabled]="busy()"
+								(change)="email = value($event)"
+								(enter)="save('email')"
+							/>
+							<div class="save-row">
+								<dav-button
+									[disabled]="busy()"
+									(click)="save('email')"
+									>{{ locale.save }}</dav-button
+								>
+								@if (saving() === "email") {
+									<dav-progress-ring aria-label="Loading" />
+								}
+							</div>
+						</div>
+					</dav-setting>
+
+					<dav-setting
+						expandable
+						[header]="locale.general.passwordSettingHeader"
+					>
+						<div class="setting-form">
+							<dav-textfield
+								[label]="locale.general.passwordTextfieldLabel"
+								[placeholder]="
+									locale.general.passwordTextfieldPlaceholder
+								"
+								[value]="password"
+								type="password"
+								autocomplete="new-password"
+								[disabled]="busy()"
+								(change)="password = value($event)"
+							/>
+							<dav-textfield
+								[label]="
+									locale.general.passwordConfirmationTextfieldLabel
+								"
+								[placeholder]="
+									locale.general
+										.passwordConfirmationTextfieldPlaceholder
+								"
+								[value]="confirmation"
+								type="password"
+								autocomplete="new-password"
+								[disabled]="busy()"
+								(change)="confirmation = value($event)"
+								(enter)="save('password')"
+							/>
+							<div class="save-row">
+								<dav-button
+									[disabled]="busy()"
+									(click)="save('password')"
+									>{{ locale.save }}</dav-button
+								>
+								@if (saving() === "password") {
+									<dav-progress-ring aria-label="Loading" />
+								}
+							</div>
+						</div>
+					</dav-setting>
+				</div>
+			</dav-card>
+
+			<dav-card class="settings-card">
+				<div class="card-body">
+					<div class="card-head">
+						<span class="card-icon"
+							><fa-icon [icon]="faArrowRightFromBracket"
+						/></span>
+						<div>
+							<h2>{{ locale.general.sessionTitle }}</h2>
+							<p>{{ locale.general.sessionText }}</p>
+						</div>
+					</div>
+					<div class="card-actions">
+						<dav-button outline (click)="logout()">{{
+							locale.general.logout
+						}}</dav-button>
+					</div>
+				</div>
+			</dav-card>
+		</div>
+	} @else {
+		<div class="account-content">
+			<div class="plan-grid">
+				<dav-card class="settings-card">
+					<div class="card-body">
+						<div class="card-head">
+							<span class="card-icon"><fa-icon [icon]="faStar" /></span>
+							<div>
+								<h2>{{ locale.plans.currentPlan }}</h2>
+								<p>{{ locale.plans.currentPlanLead }}</p>
+							</div>
+						</div>
+						<dav-list class="facts">
+							<dav-list-item
+								size="sm"
+								[headline]="'dav ' + planName"
+								[subhead]="planStatus"
+							/>
+							@if (data.periodEndDate && account.Plan !== "FREE") {
+								<dav-list-item
+									size="sm"
+									[headline]="data.periodEndDate"
+									[subhead]="
+										account.SubscriptionStatus === 'ENDING'
+											? locale.plans.subscriptionEnd
+											: locale.plans.nextPayment
+									"
+								/>
+							}
+						</dav-list>
+						@if (account.Plan !== "FREE") {
+							<div class="card-actions">
+								<dav-button
+									size="sm"
+									[outline]="account.SubscriptionStatus !== 'ENDING'"
+									[disabled]="busy()"
+									(click)="cancelSubscription()"
+									>{{
+										account.SubscriptionStatus === "ENDING"
+											? locale.plans.continueSubscription
+											: locale.plans.cancelSubscription
+									}}</dav-button
+								>
+							</div>
+						}
+					</div>
+				</dav-card>
+
+				<dav-card class="settings-card">
+					<div class="card-body">
+						<div class="card-head">
+							<span class="card-icon"
+								><fa-icon [icon]="faCreditCard"
+							/></span>
+							<div>
+								<h2>{{ locale.plans.paymentMethodCardHeader }}</h2>
+								<p>{{ locale.plans.paymentMethodLead }}</p>
+							</div>
+						</div>
+						@if (data.card) {
+							<dav-list class="facts">
+								<dav-list-item
+									size="sm"
+									[headline]="cardBrand + ' •••• ' + data.card.last4"
+									[subhead]="
+										locale.plans.cardExpires +
+										' ' +
+										data.card.exp_month +
+										'/' +
+										data.card.exp_year
+									"
+								/>
+							</dav-list>
+							<div class="card-actions">
+								<dav-button
+									size="sm"
+									tonal
+									[disabled]="busy()"
+									(click)="portal()"
+									>{{ locale.plans.edit }}</dav-button
+								>
+							</div>
+						} @else {
+							<p class="empty">{{ locale.plans.noPaymentMethod }}</p>
+						}
+					</div>
+				</dav-card>
 			</div>
-			<div class="settings-form">
-				<dav-textfield
-					[label]="locale.general.firstNameTextfieldLabel"
-					[value]="firstName"
-					autocomplete="given-name"
-					[disabled]="busy()"
-					(change)="firstName = value($event)"
-					(enter)="save('firstName')"
-				/><dav-button [disabled]="busy()" (click)="save('firstName')">{{
-					locale.save
-				}}</dav-button>
+
+			<div class="pricing-head">
+				<h2>{{ locale.plans.choosePlanTitle }}</h2>
+				<p>{{ locale.plans.choosePlanLead }}</p>
 			</div>
-			<div class="settings-form">
-				<dav-textfield
-					[label]="locale.general.emailTextfieldLabel"
-					[value]="email"
-					[placeholder]="user().Email"
-					autocomplete="email"
-					type="email"
-					[disabled]="busy()"
-					(change)="email = value($event)"
-					(enter)="save('email')"
-				/><dav-button [disabled]="busy()" (click)="save('email')">{{
-					locale.save
-				}}</dav-button>
-			</div>
-			<div class="settings-form">
-				<dav-textfield
-					[label]="locale.general.passwordTextfieldLabel"
-					[value]="password"
-					type="password"
-					autocomplete="new-password"
-					[disabled]="busy()"
-					(change)="password = value($event)"
-				/><dav-textfield
-					[label]="locale.general.passwordConfirmationTextfieldLabel"
-					[value]="confirmation"
-					type="password"
-					autocomplete="new-password"
-					[disabled]="busy()"
-					(change)="confirmation = value($event)"
-					(enter)="save('password')"
-				/><dav-button [disabled]="busy()" (click)="save('password')">{{
-					locale.save
-				}}</dav-button>
-			</div>
-		} @else {
-			<h1>{{ locale.plans.title }}</h1>
-			<p>{{ locale.plans.currentPlan }}: {{ user().Plan }}</p>
-			@if (data.periodEndDate) {
-				<p>{{ locale.plans.nextPayment }}: {{ data.periodEndDate }}</p>
-			}
-			@if (data.card) {
-				<dav-card [headline]="locale.plans.paymentMethodCardHeader"
-					><p>{{ data.card.brand }} •••• {{ data.card.last4 }}</p>
-					<p>
-						{{ locale.plans.cardExpires }} {{ data.card.exp_month }}/{{
-							data.card.exp_year
-						}}
-					</p>
-					<dav-button outline [disabled]="busy()" (click)="portal()">{{
-						locale.plans.edit
-					}}</dav-button></dav-card
-				>
-			}
-			@if (user().Plan !== "FREE") {
-				<dav-button
-					outline
-					[disabled]="busy()"
-					(click)="cancelSubscription()"
-					>{{
-						user().SubscriptionStatus === "ENDING"
-							? locale.plans.continueSubscription
-							: locale.plans.cancelSubscription
-					}}</dav-button
-				>
-			}
 			<app-pricing
 				[selectable]="true"
-				[currentPlan]="user().Plan"
+				[currentPlan]="account.Plan"
 				(choose)="pendingPlan.set($event)"
 			/>
-		}
-	</div>
+		</div>
+	}
 </section>
+
 <dav-dialog
 	[visible]="pendingPlan() !== null"
 	[headline]="locale.plans.edit"

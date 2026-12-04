@@ -4,7 +4,8 @@ import {
 	makeStateKey,
 	REQUEST_CONTEXT,
 	signal,
-	TransferState
+	TransferState,
+	WritableSignal
 } from "@angular/core"
 import { DOCUMENT } from "@angular/common"
 import { HttpClient, HttpErrorResponse } from "@angular/common/http"
@@ -93,6 +94,35 @@ export const pageResolver: ResolveFn<PageData> = async (_route, state) => {
 		return new RedirectCommand(router.parseUrl(result.redirect))
 	}
 	return result
+}
+
+/**
+ * Loads the given URL while busy stays true, so buttons remain disabled until
+ * the browser has left the page. When the page is restored from the
+ * back/forward cache, busy is reset. A URL that only differs in the hash
+ * reloads the page, because assigning it would not load anything.
+ */
+export function leavePage(url: string, busy: WritableSignal<boolean>) {
+	busy.set(true)
+	window.addEventListener(
+		"pageshow",
+		event => {
+			if (event.persisted) busy.set(false)
+		},
+		{ once: true }
+	)
+
+	const target = new URL(url, location.href)
+	if (
+		target.origin === location.origin &&
+		target.pathname === location.pathname &&
+		target.search === location.search
+	) {
+		history.replaceState(history.state, "", target.href)
+		location.reload()
+	} else {
+		location.assign(target.href)
+	}
 }
 
 export function fieldValue(event: Event): string {

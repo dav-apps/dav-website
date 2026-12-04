@@ -3,6 +3,7 @@ import {
 	Component,
 	CUSTOM_ELEMENTS_SCHEMA,
 	DestroyRef,
+	effect,
 	ElementRef,
 	inject,
 	Injector,
@@ -10,22 +11,39 @@ import {
 	viewChild
 } from "@angular/core"
 import { ActivatedRoute } from "@angular/router"
+import { FaIconComponent } from "@fortawesome/angular-fontawesome"
+import {
+	faArrowRightFromBracket,
+	faCamera,
+	faCreditCard,
+	faIdCard,
+	faStar,
+	faUser
+} from "@fortawesome/pro-regular-svg-icons"
 import { PricingComponent } from "../../components/pricing/pricing.component"
-import { errorText, fieldValue, PageStore } from "../../page-data"
+import { errorText, fieldValue, leavePage, PageStore } from "../../page-data"
 import type Cropper from "cropperjs"
 
 @Component({
 	selector: "app-user-page",
-	imports: [PricingComponent],
+	imports: [PricingComponent, FaIconComponent],
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 	templateUrl: "./user-page.component.html",
 	styleUrl: "./user-page.component.scss"
 })
 export class UserPageComponent {
 	readonly store = inject(PageStore)
+	readonly faArrowRightFromBracket = faArrowRightFromBracket
+	readonly faCamera = faCamera
+	readonly faCreditCard = faCreditCard
+	readonly faIdCard = faIdCard
+	readonly faStar = faStar
+	readonly faUser = faUser
 	private readonly injector = inject(Injector)
 	readonly section = signal("general")
 	readonly busy = signal(false)
+	/** The setting that is being saved, its button shows a progress ring */
+	readonly saving = signal<"firstName" | "email" | "password">(null)
 	readonly error = signal("")
 	readonly success = signal("")
 	readonly pendingPlan = signal<string>(null)
@@ -46,6 +64,47 @@ export class UserPageComponent {
 	get data() {
 		return this.store.page().data
 	}
+	get planName(): string {
+		const plan = (this.user().Plan ?? "FREE") as string
+		return plan.charAt(0) + plan.slice(1).toLowerCase()
+	}
+	get planStatus(): string {
+		if (this.user().Plan === "FREE") return this.locale.plans.statusFree
+		return this.user().SubscriptionStatus === "ENDING"
+			? this.locale.plans.statusEnding
+			: this.locale.plans.statusActive
+	}
+	get cardBrand(): string {
+		const brand: string = this.data.card?.brand ?? ""
+		return brand.charAt(0).toUpperCase() + brand.slice(1)
+	}
+
+	/** Switches the tab and keeps the section in the URL */
+	openSection(section: "general" | "plans") {
+		this.section.set(section)
+		history.replaceState(
+			history.state,
+			"",
+			location.pathname + (section === "plans" ? "#plans" : "")
+		)
+	}
+
+	private showToast(text: string) {
+		const Toast = customElements.get("dav-toast") as any
+		if (Toast == null) return
+
+		const toast = document.createElement("dav-toast") as any
+		toast.text = text
+		toast.paddingBottom = 16
+		Toast.show(toast)
+		// show() positions the toast absolutely; keep it in the viewport while scrolling
+		toast.style.position = "fixed"
+		toast.style.zIndex = "1000"
+	}
+
+	logout() {
+		window.location.assign("/logout")
+	}
 
 	constructor() {
 		const route = inject(ActivatedRoute)
@@ -57,22 +116,30 @@ export class UserPageComponent {
 			sub.unsubscribe()
 			this.clearCrop()
 		})
+		// success messages are shown as a toast at the bottom of the window
+		effect(() => {
+			const text = this.success()
+			if (text && typeof document !== "undefined") this.showToast(text)
+		})
 		afterNextRender(() => {
 			if (this.data.showUpgradeSuccessMessage)
 				this.success.set(this.locale.plans.changePlanSuccessMessage)
 		})
 	}
 
-	async action(work: () => Promise<void>) {
+	/**
+	 * Runs the work while busy is true. Work that leaves the page returns
+	 * "leaving", then busy stays true until the browser has left the page.
+	 */
+	async action(work: () => Promise<void | "leaving">) {
 		if (this.busy()) return
 		this.busy.set(true)
 		this.error.set("")
 		this.success.set("")
 		try {
-			await work()
+			if ((await work()) !== "leaving") this.busy.set(false)
 		} catch (error) {
 			this.error.set(errorText(error, this.store.locale()))
-		} finally {
 			this.busy.set(false)
 		}
 	}
@@ -89,6 +156,7 @@ export class UserPageComponent {
 			return this.error.set(
 				this.locale.errors.passwordConfirmationNotMatching
 			)
+		this.saving.set(field)
 		await this.action(async () => {
 			await this.store.request("PUT", "/api/user", { [field]: this[field] })
 			this.success.set(this.locale.messages[field + "UpdateMessage"])
@@ -98,6 +166,7 @@ export class UserPageComponent {
 			}
 			if (field === "password") this.password = this.confirmation = ""
 		})
+		this.saving.set(null)
 	}
 
 	sendConfirmation() {
@@ -112,7 +181,8 @@ export class UserPageComponent {
 				"POST",
 				"/api/customer_portal_session"
 			)
-			location.assign(result.url)
+			leavePage(result.url, this.busy)
+			return "leaving"
 		})
 	}
 	cancelSubscription() {
@@ -147,12 +217,12 @@ export class UserPageComponent {
 						cancelUrl: `${location.origin}/user#plans`
 					}
 				)
-				location.assign(result.url)
+				leavePage(result.url, this.busy)
 			} else {
 				await this.store.request("PUT", "/api/subscription", { plan })
-				location.assign("/user#plans")
+				leavePage("/user#plans", this.busy)
 			}
-			this.pendingPlan.set(null)
+			return "leaving"
 		})
 	}
 

@@ -429,11 +429,18 @@ const enDefaults = {
 		}
 	},
 	userPage: {
+		overline: "Your account",
 		sideNav: {
 			general: "General",
 			plans: "Plans"
 		},
 		general: {
+			lead: "Your name, your email address and your password.",
+			firstNameSettingHeader: "First name",
+			passwordSettingHeader: "Change password",
+			sessionTitle: "Log out",
+			sessionText: "Log out of your dav Account on this device.",
+			logout: "Log out",
 			title: "General Settings",
 			emailNotConfirmed: "Your email address is not confirmed.",
 			sendConfirmationEmail: "Send confirmation email",
@@ -452,6 +459,14 @@ const enDefaults = {
 			}
 		},
 		plans: {
+			currentPlanLead: "Your subscription for all dav apps.",
+			statusFree: "Free forever",
+			statusActive: "Active, renews automatically",
+			statusEnding: "Cancelled, ends with the current period",
+			paymentMethodLead: "Used for your subscription payments.",
+			noPaymentMethod: "You have not added a payment method yet. It is added when you choose a paid plan.",
+			choosePlanTitle: "Change your plan",
+			choosePlanLead: "Upgrade or downgrade at any time.",
 			title: "Plans",
 			currentPlan: "Current plan",
 			upgrade: "Upgrade",
@@ -1082,11 +1097,18 @@ const deDefaults = {
 		}
 	},
 	userPage: {
+		overline: "Dein Konto",
 		sideNav: {
 			general: "Allgemein",
 			plans: "Abos"
 		},
 		general: {
+			lead: "Dein Name, deine Email-Adresse und dein Passwort.",
+			firstNameSettingHeader: "Vorname",
+			passwordSettingHeader: "Passwort ändern",
+			sessionTitle: "Abmelden",
+			sessionText: "Melde dich auf diesem Gerät von deinem dav-Konto ab.",
+			logout: "Abmelden",
 			title: "Allgemeine Einstellungen",
 			emailNotConfirmed: "Deine Email-Adresse ist nicht bestätigt.",
 			sendConfirmationEmail: "Bestätigungsemail senden",
@@ -1105,6 +1127,14 @@ const deDefaults = {
 			}
 		},
 		plans: {
+			currentPlanLead: "Dein Abo für alle dav-Apps.",
+			statusFree: "Dauerhaft kostenlos",
+			statusActive: "Aktiv, verlängert sich automatisch",
+			statusEnding: "Gekündigt, endet mit dem aktuellen Zeitraum",
+			paymentMethodLead: "Wird für die Zahlung deines Abos verwendet.",
+			noPaymentMethod: "Du hast noch keine Zahlungsmethode hinterlegt. Sie wird hinzugefügt, wenn du ein kostenpflichtiges Abo wählst.",
+			choosePlanTitle: "Abo wechseln",
+			choosePlanLead: "Wechsle jederzeit zu einem höheren oder niedrigeren Abo.",
 			title: "Abos",
 			currentPlan: "Aktuelles Abo",
 			upgrade: "Upgrade",

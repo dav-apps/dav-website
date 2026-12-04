@@ -7,7 +7,7 @@ import {
 	signal
 } from "@angular/core"
 import { ActivatedRoute, RouterLink } from "@angular/router"
-import { errorText, fieldValue, PageStore } from "../../page-data"
+import { errorText, fieldValue, leavePage, PageStore } from "../../page-data"
 
 @Component({
 	selector: "app-auth",
@@ -139,11 +139,11 @@ export class AuthComponent implements OnInit {
 				deviceOs: navigator.userAgent
 			})
 			if (this.mode() === "forgot") {
-				location.assign("/?message=passwordReset")
+				leavePage("/?message=passwordReset", this.busy)
 				return
 			}
 			if (this.mode() === "reset") {
-				location.assign("/?message=changePassword")
+				leavePage("/?message=changePassword", this.busy)
 				return
 			}
 			const callback = query.get("redirectUrl")
@@ -160,18 +160,19 @@ export class AuthComponent implements OnInit {
 				)
 					throw new Error("Invalid redirect URL")
 				url.searchParams.set("accessToken", result.accessToken)
-				location.assign(url.href)
+				leavePage(url.href, this.busy)
 			} else {
 				const url = new URL(query.get("redirect") || "/", location.origin)
-				location.assign(
+				leavePage(
 					url.origin === location.origin
 						? url.pathname + url.search + location.hash
-						: "/"
+						: "/",
+					this.busy
 				)
 			}
+			// every successful request leaves the page, so busy stays true
 		} catch (error) {
 			this.error.set(errorText(error, l))
-		} finally {
 			this.busy.set(false)
 		}
 	}
