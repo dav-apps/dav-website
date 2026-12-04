@@ -1,20 +1,100 @@
-<section class="page">
-	<h1>{{ store.locale().userStartPage.title }}</h1>
-	@if (store.page().data.user?.Apps?.length) {
-		<app-cards [apps]="store.page().data.user.Apps" />
-	} @else {
-		<div class="empty-state">
-			<h2>
-				{{
-					store
-						.locale()
-						.userStartPage.welcomeTitle.replace(
-							"{0}",
-							store.page().data.user?.FirstName || ""
-						)
-				}}
-			</h2>
-			<p>{{ store.locale().userStartPage.welcomeMessage }}</p>
+<section class="dashboard">
+	<header class="dashboard-head">
+		<div class="greeting">
+			<span class="overline">{{ locale.title }}</span>
+			<h1>{{ locale.welcomeTitle.replace("{0}", user.FirstName || "") }}</h1>
+			<p class="lead">{{ apps.length ? locale.lead : locale.welcomeMessage }}</p>
+		</div>
+		<dav-card class="account-summary">
+			<div class="summary">
+				<div class="summary-row">
+					<fa-icon [icon]="faStar" />
+					<span class="summary-label">{{ locale.plan }}</span>
+					<dav-badge size="sm" tonal>{{ planName }}</dav-badge>
+				</div>
+				<div class="summary-row">
+					<fa-icon [icon]="faCloud" />
+					<span class="summary-label">{{ locale.storage }}</span>
+					<span class="summary-value">{{ storageText }}</span>
+				</div>
+				<dav-progress-bar [value]="storagePercent" />
+				<dav-link-button url="/user#plans" target="_self">{{
+					locale.managePlan
+				}}</dav-link-button>
+			</div>
+		</dav-card>
+	</header>
+
+	@if (apps.length) {
+		<div class="app-grid">
+			@for (app of apps; track app.key) {
+				<ng-container
+					*ngTemplateOutlet="card; context: { $implicit: app, used: true }"
+				/>
+			}
+		</div>
+	}
+
+	@if (moreApps.length) {
+		<div class="section-head">
+			<h2>{{ locale.moreAppsTitle }}</h2>
+			<p>{{ locale.moreAppsLead }}</p>
+		</div>
+		<div class="app-grid">
+			@for (app of moreApps; track app.key) {
+				<ng-container
+					*ngTemplateOutlet="card; context: { $implicit: app, used: false }"
+				/>
+			}
 		</div>
 	}
 </section>
+
+<ng-template #card let-app let-used="used">
+	<dav-card>
+		<div class="app-card">
+			<div class="app-image" [class]="app.tint" [class.wide]="app.known?.wide">
+				@if (app.known) {
+					<div class="app-frame" [class.wide]="app.known.wide">
+						<img
+							[src]="'/assets/images/' + app.known.image"
+							[alt]="'Screenshot: ' + app.name"
+							loading="lazy"
+							[width]="app.known.width"
+							[height]="app.known.height"
+						/>
+					</div>
+				} @else {
+					<span class="app-initial" aria-hidden="true">{{ app.initial }}</span>
+				}
+			</div>
+			<div class="app-body">
+				<h3>{{ app.name }}</h3>
+				@if (app.description) {
+					<p>{{ app.description }}</p>
+				}
+				<div class="app-actions">
+					@if (app.web) {
+						<dav-button size="sm" [tonal]="!used" (click)="open(app.web)">
+							{{ used ? locale.openApp : locale.tryApp }}
+						</dav-button>
+					}
+					<div class="app-stores">
+						@if (app.microsoft) {
+							<dav-link-button [url]="app.microsoft" target="_blank">
+								Microsoft Store
+								<fa-icon [icon]="faArrowUpRight" />
+							</dav-link-button>
+						}
+						@if (app.google) {
+							<dav-link-button [url]="app.google" target="_blank">
+								Google Play
+								<fa-icon [icon]="faArrowUpRight" />
+							</dav-link-button>
+						}
+					</div>
+				</div>
+			</div>
+		</div>
+	</dav-card>
+</ng-template>

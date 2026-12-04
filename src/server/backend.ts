@@ -444,6 +444,25 @@ export class WebsiteBackend {
 			})
 		})
 
+		router.get("/pocketlib", async (req, res, next) => {
+			let locale = getLocale(req.acceptsLanguages(supportedLocales))
+			let userResponse = await this.getUser(
+				this.getRequestCookies(req)["accessToken"]
+			)
+
+			if (userResponse.accessToken) {
+				this.setAccessTokenCookie(res, userResponse.accessToken)
+			}
+
+			this.renderPage(req, res, next, "pocketlib-page/pocketlib-page", {
+				lang: locale.lang,
+				locale: locale.pocketlibPage,
+				navbarLocale: locale.navbarComponent,
+				footerLocale: locale.footerComponent,
+				user: userResponse.user
+			})
+		})
+
 		router.get("/pocketlib/terms", async (req, res, next) => {
 			let locale = getLocale(req.acceptsLanguages(supportedLocales))
 			let userResponse = await this.getUser(

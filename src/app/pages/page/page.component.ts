@@ -14,6 +14,7 @@ import { ForgotPasswordPageComponent } from "../forgot-password-page/forgot-pass
 import { LoginPageComponent } from "../login-page/login-page.component"
 import { NotFoundPageComponent } from "../not-found-page/not-found-page.component"
 import { PasswordResetPageComponent } from "../password-reset-page/password-reset-page.component"
+import { PocketlibPageComponent } from "../pocketlib-page/pocketlib-page.component"
 import { PocketlibTermsPageComponent } from "../pocketlib-terms-page/pocketlib-terms-page.component"
 import { PricingPageComponent } from "../pricing-page/pricing-page.component"
 import { PrivacyPageComponent } from "../privacy-page/privacy-page.component"
@@ -34,6 +35,7 @@ import { UserStartPageComponent } from "../user-start-page/user-start-page.compo
 		LoginPageComponent,
 		NotFoundPageComponent,
 		PasswordResetPageComponent,
+		PocketlibPageComponent,
 		PocketlibTermsPageComponent,
 		PricingPageComponent,
 		PrivacyPageComponent,
@@ -69,6 +71,7 @@ export class PageComponent {
 					"pricing-page",
 					"contact-page",
 					"privacy-page",
+					"pocketlib-page",
 					"pocketlib-terms-page"
 				].includes(page?.name)
 					? "index, follow"

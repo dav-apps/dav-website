@@ -50,21 +50,17 @@
 						<div class="app-body">
 							<h3>{{ app.name }}</h3>
 							<p>{{ description(app.description) }}</p>
-							<div class="badges">
-								@if (app.web) {
-									<dav-badge size="sm" tonal>Web</dav-badge>
-								}
-								@if (app.microsoft) {
-									<dav-badge size="sm" tonal>Windows</dav-badge>
-								}
-								@if (app.google) {
-									<dav-badge size="sm" tonal>Android</dav-badge>
-								}
-							</div>
-							<dav-link-button class="app-link" [url]="app.link" target="_blank">
-								{{ app.linkLabel }}
-								<fa-icon [icon]="faArrowUpRight" />
-							</dav-link-button>
+							@if (app.page) {
+								<dav-link-button class="app-link" [url]="app.page" target="_self">
+									{{ locale.learnMore }}
+									<fa-icon [icon]="faArrowRight" />
+								</dav-link-button>
+							} @else {
+								<dav-link-button class="app-link" [url]="app.link" target="_blank">
+									{{ app.linkLabel }}
+									<fa-icon [icon]="faArrowUpRight" />
+								</dav-link-button>
+							}
 						</div>
 					</div>
 				</dav-card>

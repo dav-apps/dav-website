@@ -1,0 +1,125 @@
+@let locale = store.locale().pocketlibPage;
+<section class="hero" aria-labelledby="pocketlib-title">
+	<div class="hero-copy">
+		<div class="app-name">
+			<img
+				class="app-icon"
+				src="/assets/images/pocketlib/icon.png"
+				alt=""
+				width="56"
+				height="56"
+			/>
+			<span id="pocketlib-title">PocketLib</span>
+		</div>
+		<h1>{{ locale.heroTitle }}</h1>
+		<p class="hero-lead">{{ locale.heroLead }}</p>
+		<ng-container *ngTemplateOutlet="badges" />
+	</div>
+	<div class="hero-visual" aria-hidden="true">
+		<div class="hero-glow"></div>
+		<img
+			class="hero-phone"
+			src="/assets/images/PocketLibScreenshot.png"
+			alt=""
+			width="400"
+			height="790"
+		/>
+	</div>
+</section>
+
+<section class="features-section" aria-labelledby="features-title">
+	<div class="container">
+		<span class="overline">{{ locale.featuresOverline }}</span>
+		<h2 id="features-title">{{ locale.featuresTitle }}</h2>
+		<ul class="features">
+			@for (feature of features; track feature.key) {
+				<li>
+					<span class="feature-icon"><fa-icon [icon]="feature.icon" /></span>
+					<h3>{{ text(feature.key + "Title") }}</h3>
+					<p>{{ text(feature.key + "Text") }}</p>
+				</li>
+			}
+		</ul>
+	</div>
+</section>
+
+<section class="gallery-section" aria-labelledby="gallery-title">
+	<div class="container gallery-head">
+		<div>
+			<h2 id="gallery-title">{{ locale.galleryTitle }}</h2>
+			<p>{{ locale.galleryLead }}</p>
+		</div>
+		<div class="gallery-controls">
+			<dav-icon-button
+				[attr.aria-label]="locale.galleryPrevious"
+				(click)="scrollGallery(-1)"
+			>
+				<fa-icon [icon]="faChevronLeft" />
+			</dav-icon-button>
+			<dav-icon-button
+				[attr.aria-label]="locale.galleryNext"
+				(click)="scrollGallery(1)"
+			>
+				<fa-icon [icon]="faChevronRight" />
+			</dav-icon-button>
+		</div>
+	</div>
+	<div class="gallery" #gallery tabindex="0" [attr.aria-label]="locale.galleryTitle">
+		@for (n of screenshots; track n; let i = $index) {
+			<figure>
+				<img
+					[src]="'/assets/images/pocketlib/screenshot' + n + '.webp'"
+					[alt]="locale.screenshotAlts[i]"
+					width="720"
+					height="1280"
+					loading="lazy"
+				/>
+			</figure>
+		}
+	</div>
+</section>
+
+<section class="cta">
+	<div class="cta-box">
+		<div>
+			<h2>{{ locale.ctaTitle }}</h2>
+			<p>{{ locale.ctaText }}</p>
+		</div>
+		<ng-container *ngTemplateOutlet="badges" />
+	</div>
+</section>
+
+<ng-template #badges>
+	<div class="store-badges">
+		<a [href]="app.web" target="_blank" rel="noopener noreferrer">
+			<img
+				class="pwa-badge"
+				src="/assets/svgs/PWA-white-en.svg"
+				[alt]="locale.openWebApp"
+				width="162"
+				height="48"
+			/>
+		</a>
+		<ms-store-badge
+			[attr.productid]="app.microsoft"
+			window-mode="pop up"
+			theme="dark"
+			[attr.language]="store.locale().lang"
+			animation="off"
+		></ms-store-badge>
+		<a
+			class="google-play-link"
+			[href]="googlePlayLink"
+			target="_blank"
+			rel="noopener noreferrer"
+		>
+			<img
+				class="google-play-badge"
+				[alt]="locale.getOnGooglePlay"
+				src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png"
+				width="180"
+				height="70"
+			/>
+		</a>
+	</div>
+</ng-template>

@@ -34,14 +34,24 @@ const enDefaults = {
 		plansText:
 			"With dav Pro you get all books in the PocketLib Store and every feature.",
 		comparePlans: "Compare plans",
+		learnMore: "Learn more",
 		ctaTitle: "Ready to get started?",
 		ctaText: "Create your free dav Account and use all apps right away."
 	},
 	userStartPage: {
 		title: "Your Apps",
-		welcomeTitle: "Hi, {0}",
+		welcomeTitle: "Hi {0}!",
 		welcomeMessage:
 			"You're not using any app right now. Log in to one of the dav apps with your dav Account and it will show up here.",
+		lead: "All apps you use with your dav Account – on every device.",
+		plan: "Plan",
+		storage: "Storage",
+		storageUsed: "{0} of {1} used",
+		managePlan: "Manage plan",
+		openApp: "Open",
+		tryApp: "Try it",
+		moreAppsTitle: "More apps",
+		moreAppsLead: "Your dav Account works here as well – just log in.",
 	},
 	contactPage: {
 		title: "Contact",
@@ -99,6 +109,45 @@ const enDefaults = {
 		endText2:
 			"We reserve the right to update this privacy policy in the future.",
 		endText3: "Last update: September 26, 2026"
+	},
+	pocketlibPage: {
+		title: "PocketLib",
+		description: "A simple and modern ebook reader",
+		heroTitle: "Your ebook reader. With a whole library on board.",
+		heroLead:
+			"PocketLib is a simple, modern ebook reader with a large selection of free literature – whenever and wherever you want.",
+		openWebApp: "Open PocketLib as a web app",
+		getOnGooglePlay: "Get PocketLib on Google Play",
+		featuresOverline: "Features",
+		featuresTitle: "Everything you need for reading",
+		epubTitle: "Read any EPUB file",
+		epubText:
+			"Add your own EPUB files to your library. PocketLib saves your reading progress, so you continue right where you left off.",
+		storeTitle: "A wide range of literature",
+		storeText:
+			"The PocketLib Store contains a large collection of public domain literature, carefully selected and produced. Log in to read these books for free.",
+		syncTitle: "Read on any device",
+		syncText:
+			"Log in with your dav Account to save your library and reading progress in the cloud – on your phone, tablet and PC.",
+		nightTitle: "…even at night",
+		nightText:
+			"A dark design for reading in the evening, so you can keep going after the lights go out.",
+		discoverTitle: "Discover new books",
+		discoverText:
+			"Get recommendations of the day, browse categories and follow book series and authors in the store.",
+		galleryTitle: "A look inside",
+		galleryLead: "From your library to the store – this is what PocketLib looks like.",
+		galleryPrevious: "Previous screenshot",
+		galleryNext: "Next screenshot",
+		screenshotAlts: [
+			"Create your library",
+			"Read wherever and whenever you want",
+			"Reading at night",
+			"Discover a large selection of books",
+			"Save your library and read on any device"
+		],
+		ctaTitle: "Start reading now",
+		ctaText: "Open PocketLib in your browser or install it on your device."
 	},
 	pocketlibTermsPage: {
 		title: "Terms of Service for authors",
@@ -508,14 +557,24 @@ const deDefaults = {
 		plansText:
 			"Mit dav Pro alle Bücher im PocketLib Store und alle Funktionen.",
 		comparePlans: "Abos vergleichen",
+		learnMore: "Mehr erfahren",
 		ctaTitle: "Bereit loszulegen?",
 		ctaText: "Erstelle dein kostenloses dav-Konto und nutze alle Apps sofort."
 	},
 	userStartPage: {
 		title: "Deine Apps",
-		welcomeTitle: "Hi, {0}",
+		welcomeTitle: "Hi {0}!",
 		welcomeMessage:
 			"Im Moment benutzt du keine App. Melde dich in einer der dav-Apps mit deinem dav-Konto an, dann erscheint sie hier.",
+		lead: "Alle Apps, die du mit deinem dav-Konto nutzt – auf jedem Gerät.",
+		plan: "Abo",
+		storage: "Speicher",
+		storageUsed: "{0} von {1} belegt",
+		managePlan: "Abo verwalten",
+		openApp: "Öffnen",
+		tryApp: "Ausprobieren",
+		moreAppsTitle: "Weitere Apps",
+		moreAppsLead: "Dein dav-Konto funktioniert auch hier – einfach anmelden.",
 	},
 	contactPage: {
 		title: "Kontakt",
@@ -573,6 +632,45 @@ const deDefaults = {
 		endText2:
 			"Wir behalten uns das Recht vor, diese Datenschutzerklärung in Zukunft zu aktualisieren.",
 		endText3: "Letzte Aktualisierung: 26. September 2026"
+	},
+	pocketlibPage: {
+		title: "PocketLib",
+		description: "Ein einfacher und moderner Ebook-Reader",
+		heroTitle: "Dein Ebook-Reader. Mit einer ganzen Bibliothek an Bord.",
+		heroLead:
+			"PocketLib ist ein einfacher, moderner Ebook-Reader mit großer Auswahl an freier Literatur – wann und wo du willst.",
+		openWebApp: "PocketLib als Web-App öffnen",
+		getOnGooglePlay: "PocketLib bei Google Play herunterladen",
+		featuresOverline: "Funktionen",
+		featuresTitle: "Alles, was du zum Lesen brauchst",
+		epubTitle: "Lies jede EPUB-Datei",
+		epubText:
+			"Füge deine eigenen EPUB-Dateien zu deiner Bibliothek hinzu. PocketLib merkt sich deinen Lesefortschritt, so liest du genau dort weiter, wo du aufgehört hast.",
+		storeTitle: "Eine große Auswahl an Literatur",
+		storeText:
+			"Der PocketLib Store enthält eine große Sammlung gemeinfreier Literatur, sorgfältig ausgewählt und aufbereitet. Melde dich an und lies diese Bücher kostenlos.",
+		syncTitle: "Auf jedem Gerät weiterlesen",
+		syncText:
+			"Melde dich mit deinem dav-Konto an, dann werden deine Bibliothek und dein Lesefortschritt in der Cloud gespeichert – auf Handy, Tablet und PC.",
+		nightTitle: "…auch nachts",
+		nightText:
+			"Ein dunkles Design für das Lesen am Abend, damit du auch nach dem Lichtausmachen weiterlesen kannst.",
+		discoverTitle: "Neue Bücher entdecken",
+		discoverText:
+			"Hol dir Empfehlungen des Tages, stöbere in Kategorien und folge Buchreihen und Autoren im Store.",
+		galleryTitle: "Ein Blick hinein",
+		galleryLead: "Von deiner Bibliothek bis zum Store – so sieht PocketLib aus.",
+		galleryPrevious: "Vorheriger Screenshot",
+		galleryNext: "Nächster Screenshot",
+		screenshotAlts: [
+			"Erstelle deine Bibliothek",
+			"Lies, wo und wann du willst",
+			"Lesen in der Nacht",
+			"Entdecke eine große Auswahl an Büchern",
+			"Speichere deine Bibliothek und lies auf jedem Gerät"
+		],
+		ctaTitle: "Jetzt mit dem Lesen beginnen",
+		ctaText: "Öffne PocketLib im Browser oder installiere die App auf deinem Gerät."
 	},
 	pocketlibTermsPage: {
 		title: "Allgemeine Geschäftsbedingungen für Autoren",

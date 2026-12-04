@@ -168,6 +168,40 @@ dav-progress-ring {
 	line-height: 0;
 }
 
+/* soft two-tone gradients behind the app screenshots (start page and user
+   start page); translucent, so they also work in dark mode */
+.tint-primary {
+	background: linear-gradient(
+		150deg,
+		rgb(var(--dav-color-palette-primary80-rgb), 0.7),
+		rgb(var(--dav-color-palette-tertiary80-rgb), 0.35)
+	);
+}
+
+.tint-secondary {
+	background: linear-gradient(
+		150deg,
+		rgb(var(--dav-color-palette-secondary80-rgb), 0.55),
+		rgb(var(--dav-color-palette-primary80-rgb), 0.4)
+	);
+}
+
+.tint-tertiary {
+	background: linear-gradient(
+		150deg,
+		rgb(var(--dav-color-palette-tertiary80-rgb), 0.7),
+		rgb(var(--dav-color-palette-primary90-rgb), 0.3)
+	);
+}
+
+.tint-neutral {
+	background: linear-gradient(
+		150deg,
+		rgb(var(--dav-color-palette-neutral-variant80-rgb), 0.7),
+		rgb(var(--dav-color-palette-primary80-rgb), 0.35)
+	);
+}
+
 .empty-state {
 	text-align: center;
 	padding: 70px 0;

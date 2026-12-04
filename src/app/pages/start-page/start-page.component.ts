@@ -3,6 +3,7 @@ import { RouterLink } from "@angular/router"
 import { FaIconComponent } from "@fortawesome/angular-fontawesome"
 import {
 	faArrowDown,
+	faArrowRight,
 	faArrowsRotate,
 	faArrowUpRight,
 	faCircleUser,
@@ -10,6 +11,7 @@ import {
 	faStar
 } from "@fortawesome/pro-regular-svg-icons"
 import { PageStore } from "../../page-data"
+import { davApps, microsoftStoreLink } from "../../dav-apps"
 
 @Component({
 	selector: "app-start-page",
@@ -20,63 +22,16 @@ import { PageStore } from "../../page-data"
 })
 export class StartPageComponent {
 	readonly store = inject(PageStore)
-	readonly apps = [
-		{
-			name: "PocketLib",
-			image: "PocketLibScreenshot.png",
-			description: "pocketlibDescription",
-			tint: "tint-primary",
-			wide: false,
-			web: "https://pocketlib.app",
-			microsoft: "9PGMTP14CLJW",
-			google: "app.dav.pocketlib",
-			width: 400,
-			height: 790
-		},
-		{
-			name: "Calendo",
-			image: "CalendoScreenshot.png",
-			description: "calendoDescription",
-			tint: "tint-neutral",
-			wide: false,
-			web: "https://calendo.dav-apps.tech",
-			microsoft: "9MVL99JVT1SS",
-			google: "app.dav.calendo",
-			width: 400,
-			height: 790
-		},
-		{
-			name: "Storyline",
-			image: "StorylineScreenshot.png",
-			description: "storylineDescription",
-			tint: "tint-tertiary",
-			wide: false,
-			web: "https://storyline.press/",
-			microsoft: "",
-			google: "",
-			width: 400,
-			height: 790
-		},
-		{
-			name: "UniversalSoundboard",
-			image: "UniversalSoundboardScreenshot.jpg",
-			description: "universalSoundboardDescription",
-			tint: "tint-secondary",
-			wide: true,
-			web: "",
-			microsoft: "9NBLGGH51005",
-			google: "",
-			width: 800,
-			height: 570
-		}
-	].map(app => ({
+	// Apps with a product page link there, the others directly to the app
+	readonly apps = davApps.map(app => ({
 		...app,
-		link: app.web || `https://apps.microsoft.com/detail/${app.microsoft}`,
+		link: app.page || app.web || microsoftStoreLink(app.microsoft),
 		linkLabel: app.web
 			? new URL(app.web).host.replace(/^www\./, "")
 			: "Microsoft Store"
 	}))
 	readonly faArrowDown = faArrowDown
+	readonly faArrowRight = faArrowRight
 	readonly faArrowUpRight = faArrowUpRight
 	readonly features = [
 		{ key: "sync", icon: faArrowsRotate },

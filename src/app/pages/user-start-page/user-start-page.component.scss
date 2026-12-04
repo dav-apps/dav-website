@@ -1,0 +1,295 @@
+:host {
+	display: block;
+}
+
+.dashboard {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: calc(64px + 48px) 24px 96px;
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--dav-font-heading);
+	text-align: left;
+	letter-spacing: -0.015em;
+	margin: 0;
+}
+
+/* Greeting left, account summary right; stacked below 860px */
+.dashboard-head {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+	align-items: end;
+	gap: 32px;
+	margin-bottom: 48px;
+}
+
+@media (max-width: 860px) {
+	.dashboard-head {
+		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
+	}
+}
+
+.greeting {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.overline {
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--dav-color-primary);
+}
+
+.greeting h1 {
+	font-size: clamp(2.4rem, 4.6vw, 3.5rem);
+	font-weight: 700;
+	line-height: 1.05;
+}
+
+.lead {
+	margin: 0;
+	max-width: 52ch;
+	font-size: 18px;
+	color: var(--dav-color-on-surface-variant);
+}
+
+.account-summary {
+	display: block;
+	width: 100%;
+}
+
+.summary {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding: 8px;
+}
+
+.summary-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 15px;
+}
+
+.summary-row fa-icon {
+	width: 18px;
+	color: var(--dav-color-primary);
+}
+
+.summary-label {
+	flex: 1;
+	font-weight: 600;
+}
+
+.summary-value {
+	color: var(--dav-color-on-surface-variant);
+	white-space: nowrap;
+}
+
+.summary dav-link-button {
+	align-self: flex-start;
+	margin-left: -6px;
+}
+
+.section-head {
+	margin: 72px 0 32px;
+}
+
+.section-head h2 {
+	font-size: clamp(1.75rem, 3vw, 2.25rem);
+	font-weight: 700;
+}
+
+.section-head p {
+	margin: 10px 0 0;
+	font-size: 17px;
+	color: var(--dav-color-on-surface-variant);
+}
+
+/* Cards like on the start page, with all links of the app */
+.app-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: 24px;
+	margin: 0;
+}
+
+.app-grid dav-card {
+	/* flex instead of block: the card's inline-flex container would otherwise
+	   sit on a text line and get a few px of line-height above it */
+	display: flex;
+	width: 100%;
+	height: 100%;
+}
+
+/* lift the card a little on hover and move the screenshot up, like the
+   hover of clickable dav-cards but more subtle */
+.app-grid dav-card {
+	border-radius: 12px;
+	transition:
+		transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-grid dav-card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 8px 20px rgb(var(--dav-color-palette-neutral4-rgb), 0.08);
+}
+
+.app-frame img {
+	transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* reaches below the tile, so moving the phone up shows more of it instead
+   of a gap at the bottom */
+.app-frame:not(.wide) {
+	flex-shrink: 0;
+	height: calc(100% + 12px) !important;
+}
+
+.app-grid dav-card:hover .app-frame:not(.wide) img {
+	transform: translateY(-8px);
+}
+
+.app-grid dav-card:hover .app-frame.wide img {
+	transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.app-grid dav-card,
+	.app-frame img {
+		transition: none;
+	}
+
+	.app-grid dav-card:hover,
+	.app-grid dav-card:hover .app-frame img {
+		transform: none;
+	}
+}
+
+.app-card {
+	/* fill the card completely, incl. the negative margins below */
+	flex: 0 0 calc(100% + 24px);
+	display: flex;
+	flex-direction: column;
+	/* full-bleed image tile; !important beats dav-card's ::slotted(div) margin */
+	margin: -12px !important;
+}
+
+.app-image {
+	flex-shrink: 0;
+	height: 240px;
+	padding: 24px 16px 0;
+	display: flex;
+	justify-content: center;
+	overflow: hidden;
+}
+
+.app-frame {
+	width: min(80%, 200px);
+	height: 100%;
+}
+
+.app-frame img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: top center;
+}
+
+/* desktop screenshot: shown completely, centered in the tile */
+.app-image.wide {
+	padding: 24px;
+	align-items: center;
+}
+
+.app-frame.wide {
+	width: auto;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.app-frame.wide img {
+	width: auto;
+	height: auto;
+	max-width: 100%;
+	max-height: 100%;
+	border-radius: 8px;
+	box-shadow: 0 12px 32px rgb(var(--dav-color-palette-neutral4-rgb), 0.16);
+}
+
+/* apps without a screenshot get their initial on the gradient */
+.app-initial {
+	align-self: center;
+	margin-bottom: 24px;
+	font-family: var(--dav-font-heading);
+	font-size: 96px;
+	font-weight: 700;
+	line-height: 1;
+	color: rgb(var(--dav-color-on-background-rgb), 0.75);
+}
+
+.app-body {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 24px;
+}
+
+.app-body h3 {
+	font-size: 20px;
+	font-weight: 600;
+	/* the global overflow-wrap: anywhere would split "UniversalSoundboard" */
+	overflow-wrap: normal;
+}
+
+.app-body p {
+	flex: 1;
+	margin: 0;
+	font-size: 15px;
+	color: var(--dav-color-on-surface-variant);
+}
+
+/* "Open" first, then the store links; they wrap below in narrow cards */
+.app-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+	margin-top: 4px;
+}
+
+.app-stores {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 8px;
+	/* the link buttons have inner padding, line the text up with the card */
+	margin-left: -6px;
+}
+
+.app-stores dav-link-button {
+	white-space: nowrap;
+	font-weight: 600;
+}
+
+.app-stores fa-icon {
+	margin-left: 4px;
+	font-size: 0.85em;
+}
+
+@media (max-width: 700px) {
+	.dashboard {
+		padding: calc(64px + 24px) 16px 64px;
+	}
+}
