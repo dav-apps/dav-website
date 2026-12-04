@@ -110,6 +110,125 @@ const enDefaults = {
 			"We reserve the right to update this privacy policy in the future.",
 		endText3: "Last update: September 26, 2026"
 	},
+	storylinePage: {
+		title: "Storyline",
+		description: "All your news in one place",
+		heroTitle: "Your news. From all sources, in one feed.",
+		heroLead:
+			"Storyline is the one place to get all your news – from the publishers you follow, in one personal feed.",
+		openWebApp: "Open Storyline as a web app",
+		getOnGooglePlay: "",
+		featuresOverline: "Features",
+		featuresTitle: "Everything you need to stay informed",
+		feedTitle: "One feed for everything",
+		feedText:
+			"Read news from a multitude of sources, all in one streamlined feed instead of many websites.",
+		followTitle: "Follow your favourite sites",
+		followText:
+			"Follow the publishers you care about and tailor your feed to your interests.",
+		discoverTitle: "Discover new content",
+		discoverText:
+			"Find publishers in the spotlight and the latest news when you want to look beyond your feed.",
+		notificationsTitle: "Notifications",
+		notificationsText:
+			"Turn on notifications for a publisher and never miss a new article from them.",
+		bookmarksTitle: "Bookmarks",
+		bookmarksText: "Save articles for later and read them whenever you have time.",
+		syncTitle: "Synced on every device",
+		syncText:
+			"Log in with your dav Account to sync your feed and preferences across all your devices.",
+		galleryTitle: "A look inside",
+		galleryLead: "From your feed to your favourite sites – this is what Storyline looks like.",
+		galleryPrevious: "Previous screenshot",
+		galleryNext: "Next screenshot",
+		screenshotAlts: [
+			"Create your news feed",
+			"Discover new content",
+			"Follow your favourite sites"
+		],
+		ctaTitle: "Start reading now",
+		ctaText: "Open Storyline in your browser and install it on your device."
+	},
+	universalsoundboardPage: {
+		title: "UniversalSoundboard",
+		description: "Your own soundboard for Windows",
+		heroTitle: "Your sounds. Your soundboard.",
+		heroLead:
+			"Create your own soundboard with UniversalSoundboard – add your sounds and your music and play them with one click.",
+		openWebApp: "",
+		getOnGooglePlay: "",
+		featuresOverline: "Features",
+		featuresTitle: "Everything you need for your sounds",
+		soundsTitle: "Sounds and music",
+		soundsText:
+			"Add your own sounds or your whole music collection and play them with a single click.",
+		categoriesTitle: "Categories",
+		categoriesText:
+			"Sort your sounds into categories to keep track of even a large collection.",
+		favouritesTitle: "Favourites",
+		favouritesText: "Mark your favourite sounds to always have them at hand.",
+		hotkeysTitle: "Hotkeys",
+		hotkeysText:
+			"Assign hotkeys to your sounds and play them at the push of a button, even when the app is in the background.",
+		outputTitle: "Output device",
+		outputText:
+			"Choose on which device your sounds are played, for example your headphones or your speakers.",
+		syncTitle: "Synced on every device",
+		syncText:
+			"Log in with your dav Account to use the same soundboard on all your devices.",
+		galleryTitle: "A look inside",
+		galleryLead: "From all your sounds to your own categories – this is what UniversalSoundboard looks like.",
+		galleryPrevious: "Previous screenshot",
+		galleryNext: "Next screenshot",
+		screenshotAlts: [
+			"All your sounds at a glance",
+			"A category with its sounds",
+			"UniversalSoundboard in dark mode",
+			"Log in with your dav Account"
+		],
+		ctaTitle: "Create your own soundboard now",
+		ctaText: "Get UniversalSoundboard for free from the Microsoft Store."
+	},
+	calendoPage: {
+		title: "Calendo",
+		description: "Your app for appointments, todos and reminders",
+		heroTitle: "Your appointments and todos. All in one place.",
+		heroLead:
+			"Calendo is your all-in-one app for appointments, todos and timely reminders – clear, simple and on every device.",
+		openWebApp: "Open Calendo as a web app",
+		getOnGooglePlay: "Get Calendo on Google Play",
+		featuresOverline: "Features",
+		featuresTitle: "Everything you need to stay organized",
+		createTitle: "Appointments & todos",
+		createText:
+			"Create appointments and todos in seconds and manage all your plans in one place.",
+		overviewTitle: "Your day at a glance",
+		overviewText:
+			"See all upcoming appointments and open todos in a simple, streamlined overview.",
+		calendarTitle: "Calendar view",
+		calendarText:
+			"Your appointments and todos in a clear calendar, so you always know what's next.",
+		labelsTitle: "Sort with labels",
+		labelsText:
+			"Group your todos with your own labels – for home, work, errands or anything else.",
+		remindersTitle: "Reminders",
+		remindersText:
+			"Push notifications remind you of important appointments and tasks right on time.",
+		syncTitle: "Synced on every device",
+		syncText:
+			"Log in with your dav Account to sync your appointments and todos across all your devices.",
+		galleryTitle: "A look inside",
+		galleryLead: "From your day to your todo list – this is what Calendo looks like.",
+		galleryPrevious: "Previous screenshot",
+		galleryNext: "Next screenshot",
+		screenshotAlts: [
+			"Your day at a glance",
+			"Stay on top of your schedule",
+			"Keep your tasks in check"
+		],
+		ctaTitle: "Get organized now",
+		ctaText: "Open Calendo in your browser or install it on your device."
+	},
 	pocketlibPage: {
 		title: "PocketLib",
 		description: "A simple and modern ebook reader",
@@ -632,6 +751,127 @@ const deDefaults = {
 		endText2:
 			"Wir behalten uns das Recht vor, diese Datenschutzerklärung in Zukunft zu aktualisieren.",
 		endText3: "Letzte Aktualisierung: 26. September 2026"
+	},
+	storylinePage: {
+		title: "Storyline",
+		description: "Alle deine Nachrichten an einem Ort",
+		heroTitle: "Deine Nachrichten. Aus allen Quellen, in einem Feed.",
+		heroLead:
+			"Storyline ist der eine Ort für all deine Nachrichten – von den Seiten, denen du folgst, in einem persönlichen Feed.",
+		openWebApp: "Storyline als Web-App öffnen",
+		getOnGooglePlay: "",
+		featuresOverline: "Funktionen",
+		featuresTitle: "Alles, was du brauchst, um informiert zu bleiben",
+		feedTitle: "Ein Feed für alles",
+		feedText:
+			"Lies Nachrichten aus vielen verschiedenen Quellen in einem übersichtlichen Feed statt auf vielen Websites.",
+		followTitle: "Folge deinen Lieblingsseiten",
+		followText:
+			"Folge den Seiten, die dich interessieren, und passe deinen Feed an deine Interessen an.",
+		discoverTitle: "Neues entdecken",
+		discoverText:
+			"Finde Seiten im Rampenlicht und die neuesten Nachrichten, wenn du über deinen Feed hinausschauen willst.",
+		notificationsTitle: "Benachrichtigungen",
+		notificationsText:
+			"Aktiviere Benachrichtigungen für eine Seite und verpasse keinen neuen Artikel mehr.",
+		bookmarksTitle: "Lesezeichen",
+		bookmarksText:
+			"Speichere Artikel für später und lies sie, wann immer du Zeit hast.",
+		syncTitle: "Auf allen Geräten synchron",
+		syncText:
+			"Melde dich mit deinem dav-Konto an, um deinen Feed und deine Einstellungen auf all deinen Geräten zu synchronisieren.",
+		galleryTitle: "Ein Blick hinein",
+		galleryLead: "Von deinem Feed bis zu deinen Lieblingsseiten – so sieht Storyline aus.",
+		galleryPrevious: "Vorheriger Screenshot",
+		galleryNext: "Nächster Screenshot",
+		screenshotAlts: [
+			"Erstelle deinen Nachrichten-Feed",
+			"Entdecke neue Inhalte",
+			"Folge deinen Lieblingsseiten"
+		],
+		ctaTitle: "Jetzt loslesen",
+		ctaText: "Öffne Storyline im Browser und installiere es auf deinem Gerät."
+	},
+	universalsoundboardPage: {
+		title: "UniversalSoundboard",
+		description: "Dein eigenes Soundboard für Windows",
+		heroTitle: "Deine Sounds. Dein Soundboard.",
+		heroLead:
+			"Erstelle dein eigenes Soundboard mit UniversalSoundboard – füge deine Sounds und deine Musik hinzu und spiele sie mit einem Klick ab.",
+		openWebApp: "",
+		getOnGooglePlay: "",
+		featuresOverline: "Funktionen",
+		featuresTitle: "Alles, was du für deine Sounds brauchst",
+		soundsTitle: "Sounds und Musik",
+		soundsText:
+			"Füge deine eigenen Sounds oder deine ganze Musiksammlung hinzu und spiele sie mit einem Klick ab.",
+		categoriesTitle: "Kategorien",
+		categoriesText:
+			"Sortiere deine Sounds in Kategorien, um auch bei einer großen Sammlung den Überblick zu behalten.",
+		favouritesTitle: "Favoriten",
+		favouritesText:
+			"Markiere deine Lieblingssounds, damit du sie immer griffbereit hast.",
+		hotkeysTitle: "Hotkeys",
+		hotkeysText:
+			"Weise deinen Sounds Hotkeys zu und spiele sie auf Knopfdruck ab, auch wenn die App im Hintergrund ist.",
+		outputTitle: "Ausgabegerät",
+		outputText:
+			"Wähle, auf welchem Gerät deine Sounds abgespielt werden, zum Beispiel über deine Kopfhörer oder deine Lautsprecher.",
+		syncTitle: "Auf allen Geräten synchron",
+		syncText:
+			"Melde dich mit deinem dav-Konto an, um dasselbe Soundboard auf all deinen Geräten zu nutzen.",
+		galleryTitle: "Ein Blick hinein",
+		galleryLead: "Von allen Sounds bis zu deinen eigenen Kategorien – so sieht UniversalSoundboard aus.",
+		galleryPrevious: "Vorheriger Screenshot",
+		galleryNext: "Nächster Screenshot",
+		screenshotAlts: [
+			"Alle deine Sounds auf einen Blick",
+			"Eine Kategorie mit ihren Sounds",
+			"UniversalSoundboard im dunklen Design",
+			"Mit dem dav-Konto anmelden"
+		],
+		ctaTitle: "Jetzt dein Soundboard erstellen",
+		ctaText: "Hol dir UniversalSoundboard kostenlos im Microsoft Store."
+	},
+	calendoPage: {
+		title: "Calendo",
+		description: "Deine App für Termine, Todos und Erinnerungen",
+		heroTitle: "Deine Termine und Todos. Alles an einem Ort.",
+		heroLead:
+			"Calendo ist deine All-in-One-App für Termine, Todos und rechtzeitige Erinnerungen – übersichtlich, einfach und auf jedem Gerät.",
+		openWebApp: "Calendo als Web-App öffnen",
+		getOnGooglePlay: "Calendo bei Google Play herunterladen",
+		featuresOverline: "Funktionen",
+		featuresTitle: "Alles, was du für deine Planung brauchst",
+		createTitle: "Termine & Todos",
+		createText:
+			"Erstelle Termine und Todos in Sekunden und verwalte alle deine Pläne an einem Ort.",
+		overviewTitle: "Dein Tag auf einen Blick",
+		overviewText:
+			"Sieh alle anstehenden Termine und offenen Todos in einer einfachen, übersichtlichen Ansicht.",
+		calendarTitle: "Kalenderansicht",
+		calendarText:
+			"Deine Termine und Todos in einem übersichtlichen Kalender, damit du immer weißt, was als Nächstes ansteht.",
+		labelsTitle: "Sortieren mit Labels",
+		labelsText:
+			"Gruppiere deine Todos mit eigenen Labels – für Zuhause, Arbeit, Erledigungen oder alles andere.",
+		remindersTitle: "Erinnerungen",
+		remindersText:
+			"Push-Benachrichtigungen erinnern dich rechtzeitig an wichtige Termine und Aufgaben.",
+		syncTitle: "Auf allen Geräten synchron",
+		syncText:
+			"Melde dich mit deinem dav-Konto an, um deine Termine und Todos auf all deinen Geräten zu synchronisieren.",
+		galleryTitle: "Ein Blick hinein",
+		galleryLead: "Von deinem Tag bis zur Todo-Liste – so sieht Calendo aus.",
+		galleryPrevious: "Vorheriger Screenshot",
+		galleryNext: "Nächster Screenshot",
+		screenshotAlts: [
+			"Dein Tag auf einen Blick",
+			"Behalte deine Termine im Griff",
+			"Behalte deine Aufgaben im Blick"
+		],
+		ctaTitle: "Jetzt loslegen",
+		ctaText: "Öffne Calendo im Browser oder installiere es auf deinem Gerät."
 	},
 	pocketlibPage: {
 		title: "PocketLib",

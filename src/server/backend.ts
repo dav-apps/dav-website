@@ -444,6 +444,63 @@ export class WebsiteBackend {
 			})
 		})
 
+		router.get("/calendo", async (req, res, next) => {
+			let locale = getLocale(req.acceptsLanguages(supportedLocales))
+			let userResponse = await this.getUser(
+				this.getRequestCookies(req)["accessToken"]
+			)
+
+			if (userResponse.accessToken) {
+				this.setAccessTokenCookie(res, userResponse.accessToken)
+			}
+
+			this.renderPage(req, res, next, "calendo-page/calendo-page", {
+				lang: locale.lang,
+				locale: locale.calendoPage,
+				navbarLocale: locale.navbarComponent,
+				footerLocale: locale.footerComponent,
+				user: userResponse.user
+			})
+		})
+
+		router.get("/storyline", async (req, res, next) => {
+			let locale = getLocale(req.acceptsLanguages(supportedLocales))
+			let userResponse = await this.getUser(
+				this.getRequestCookies(req)["accessToken"]
+			)
+
+			if (userResponse.accessToken) {
+				this.setAccessTokenCookie(res, userResponse.accessToken)
+			}
+
+			this.renderPage(req, res, next, "storyline-page/storyline-page", {
+				lang: locale.lang,
+				locale: locale.storylinePage,
+				navbarLocale: locale.navbarComponent,
+				footerLocale: locale.footerComponent,
+				user: userResponse.user
+			})
+		})
+
+		router.get("/universalsoundboard", async (req, res, next) => {
+			let locale = getLocale(req.acceptsLanguages(supportedLocales))
+			let userResponse = await this.getUser(
+				this.getRequestCookies(req)["accessToken"]
+			)
+
+			if (userResponse.accessToken) {
+				this.setAccessTokenCookie(res, userResponse.accessToken)
+			}
+
+			this.renderPage(req, res, next, "universalsoundboard-page/universalsoundboard-page", {
+				lang: locale.lang,
+				locale: locale.universalsoundboardPage,
+				navbarLocale: locale.navbarComponent,
+				footerLocale: locale.footerComponent,
+				user: userResponse.user
+			})
+		})
+
 		router.get("/pocketlib", async (req, res, next) => {
 			let locale = getLocale(req.acceptsLanguages(supportedLocales))
 			let userResponse = await this.getUser(

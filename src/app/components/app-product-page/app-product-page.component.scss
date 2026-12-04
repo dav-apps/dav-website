@@ -63,6 +63,16 @@ h2 {
 	font-weight: 700;
 }
 
+.app-initial {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	color: var(--dav-color-on-primary);
+	background: var(--dav-color-primary);
+}
+
 .app-icon {
 	border-radius: 14px;
 	box-shadow: 0 6px 16px rgb(var(--dav-color-palette-primary30-rgb), 0.25);
@@ -103,6 +113,21 @@ h2 {
 		transparent 70%
 	);
 	filter: blur(24px);
+}
+
+/* desktop screenshot, e.g. of a Windows app */
+.hero-visual.wide {
+	flex-basis: 520px;
+	max-width: 620px;
+}
+
+.hero-visual.wide .hero-glow {
+	inset: 0 -5%;
+}
+
+.hero-visual.wide .hero-phone {
+	width: 100%;
+	border-radius: 16px;
 }
 
 .hero-phone {
@@ -162,7 +187,7 @@ ms-store-badge::part(img) {
 	background: var(--dav-color-surface-container-low);
 }
 
-/* 5 features: three in the first row, the last two share the second row */
+/* three features per row */
 .features {
 	display: grid;
 	grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -176,7 +201,9 @@ ms-store-badge::part(img) {
 	grid-column: span 2;
 }
 
-.features li:nth-child(n + 4) {
+/* exactly 5 features: the last two share the second row */
+.features li:nth-child(4):nth-last-child(2),
+.features li:nth-child(5):nth-last-child(1) {
 	grid-column: span 3;
 }
 
@@ -187,11 +214,12 @@ ms-store-badge::part(img) {
 	}
 
 	.features li,
-	.features li:nth-child(n + 4) {
+	.features li:nth-child(n) {
 		grid-column: auto;
 	}
 
-	.features li:last-child {
+	/* an odd last feature takes the full width */
+	.features li:last-child:nth-child(odd) {
 		grid-column: span 2;
 	}
 }
@@ -201,7 +229,7 @@ ms-store-badge::part(img) {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
-	.features li:last-child {
+	.features li:last-child:nth-child(odd) {
 		grid-column: auto;
 	}
 }
@@ -289,6 +317,18 @@ ms-store-badge::part(img) {
 	scroll-snap-align: start;
 }
 
+.gallery.wide figure {
+	width: clamp(260px, 30vw, 360px);
+}
+
+.gallery.landscape figure {
+	width: clamp(300px, 62vw, 720px);
+}
+
+.gallery.landscape img {
+	border-radius: 16px;
+}
+
 .gallery img {
 	display: block;
 	width: 100%;
@@ -328,7 +368,7 @@ ms-store-badge::part(img) {
 	color: rgb(var(--dav-color-palette-primary99-rgb));
 }
 
-.cta-box > div {
+.cta-box > div:first-child {
 	flex: 1 1 360px;
 	min-width: 0;
 }

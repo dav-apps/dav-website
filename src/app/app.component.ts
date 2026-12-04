@@ -37,7 +37,10 @@ export class AppComponent {
 			"pricing-page",
 			"contact-page",
 			"privacy-page",
-			"pocketlib-page"
+			"pocketlib-page",
+			"calendo-page",
+			"storyline-page",
+			"universalsoundboard-page"
 		].includes(
 			this.store.page()?.name ?? ""
 		)

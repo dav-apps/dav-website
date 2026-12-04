@@ -14,6 +14,9 @@ import { ForgotPasswordPageComponent } from "../forgot-password-page/forgot-pass
 import { LoginPageComponent } from "../login-page/login-page.component"
 import { NotFoundPageComponent } from "../not-found-page/not-found-page.component"
 import { PasswordResetPageComponent } from "../password-reset-page/password-reset-page.component"
+import { StorylinePageComponent } from "../storyline-page/storyline-page.component"
+import { UniversalsoundboardPageComponent } from "../universalsoundboard-page/universalsoundboard-page.component"
+import { CalendoPageComponent } from "../calendo-page/calendo-page.component"
 import { PocketlibPageComponent } from "../pocketlib-page/pocketlib-page.component"
 import { PocketlibTermsPageComponent } from "../pocketlib-terms-page/pocketlib-terms-page.component"
 import { PricingPageComponent } from "../pricing-page/pricing-page.component"
@@ -35,6 +38,9 @@ import { UserStartPageComponent } from "../user-start-page/user-start-page.compo
 		LoginPageComponent,
 		NotFoundPageComponent,
 		PasswordResetPageComponent,
+		CalendoPageComponent,
+		StorylinePageComponent,
+		UniversalsoundboardPageComponent,
 		PocketlibPageComponent,
 		PocketlibTermsPageComponent,
 		PricingPageComponent,
@@ -71,6 +77,9 @@ export class PageComponent {
 					"pricing-page",
 					"contact-page",
 					"privacy-page",
+					"calendo-page",
+					"storyline-page",
+					"universalsoundboard-page",
 					"pocketlib-page",
 					"pocketlib-terms-page"
 				].includes(page?.name)

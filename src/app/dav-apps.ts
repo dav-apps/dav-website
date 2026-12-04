@@ -44,7 +44,8 @@ export const davApps: DavApp[] = [
 		microsoft: "9MVL99JVT1SS",
 		google: "app.dav.calendo",
 		width: 400,
-		height: 790
+		height: 790,
+		page: "/calendo"
 	},
 	{
 		name: "Storyline",
@@ -56,7 +57,8 @@ export const davApps: DavApp[] = [
 		microsoft: "",
 		google: "",
 		width: 400,
-		height: 790
+		height: 790,
+		page: "/storyline"
 	},
 	{
 		name: "UniversalSoundboard",
@@ -68,7 +70,8 @@ export const davApps: DavApp[] = [
 		microsoft: "9NBLGGH51005",
 		google: "",
 		width: 800,
-		height: 570
+		height: 570,
+		page: "/universalsoundboard"
 	}
 ]
 
