@@ -36,6 +36,7 @@ export class AppComponent {
 			"start-page",
 			"user-start-page",
 			"user-page",
+			"dev-page",
 			"pricing-page",
 			"contact-page",
 			"privacy-page",

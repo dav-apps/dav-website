@@ -592,7 +592,17 @@ const enDefaults = {
 		monthly: "Monthly",
 		yearly: "Yearly",
 		month: "month",
-		months: "months"
+		months: "months",
+		overline: "Statistics",
+		period: "Period",
+		monthlyActiveUsers: "Monthly active users",
+		payingUsers: "Paying users",
+		shareOfUsers: "{0} of all users",
+		confirmedOf: "{0} confirmed email addresses",
+		inPeriod: "{0} in this period",
+		numberOfUsersLead: "Users by plan, stacked; the top edge is the total.",
+		activeUsersLead: "Users who were active in the last day, week, month or year.",
+		noData: "No data is available for this period."
 	},
 	navbarComponent: {
 		pricing: "Pricing",
@@ -1285,7 +1295,17 @@ const deDefaults = {
 		monthly: "Monatlich",
 		yearly: "Jährlich",
 		month: "Monat",
-		months: "Monate"
+		months: "Monate",
+		overline: "Statistiken",
+		period: "Zeitraum",
+		monthlyActiveUsers: "Monatlich aktive Nutzer",
+		payingUsers: "Zahlende Nutzer",
+		shareOfUsers: "{0} aller Nutzer",
+		confirmedOf: "{0} bestätigte Email-Adressen",
+		inPeriod: "{0} im Zeitraum",
+		numberOfUsersLead: "Nutzer nach Abo, gestapelt; die obere Kante ist die Gesamtzahl.",
+		activeUsersLead: "Nutzer, die im letzten Tag, in der letzten Woche, im letzten Monat oder im letzten Jahr aktiv waren.",
+		noData: "Für diesen Zeitraum liegen keine Daten vor."
 	},
 	navbarComponent: {
 		pricing: "Abos",

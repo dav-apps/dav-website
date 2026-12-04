@@ -100,7 +100,7 @@
 		}
 	</section>
 }
-@if (mode() !== "dashboard") {
+@if (mode() === "app") {
 	<section class="page">
 		@if (error()) {
 			<div role="alert">
@@ -137,83 +137,188 @@
 				}
 			</dav-list>
 		}
-		@if (statistics) {
-			<h1>
-				{{
-					app()
-						? locale.statisticsPage.appTitle.replace("{0}", app().Name)
-						: locale.statisticsPage.title
-				}}
-			</h1>
-			<div class="form-actions">
-				@for (count of [1, 3, 6, 12]; track count) {
-					<dav-button
-						[outline]="months() !== count"
-						[disabled]="busy()"
-						(click)="months.set(count); load()"
-						>{{ count }}
-						{{
-							count === 1
-								? locale.statisticsPage.month
-								: locale.statisticsPage.months
-						}}</dav-button
-					>
-				}
+	</section>
+}
+@if (statistics) {
+	@let t = locale.statisticsPage;
+	<section class="dashboard statistics">
+		<header class="stats-head">
+			<dav-link-button
+				class="back-link"
+				[url]="app() ? '/dev/' + appId : '/dev'"
+				target="_self"
+				><fa-icon [icon]="faArrowLeft" />
+				{{ app() ? app().Name : locale.devPage.title }}</dav-link-button
+			>
+			<div class="stats-title">
+				<div class="dashboard-intro">
+					<span class="overline">{{ t.overline }}</span>
+					<h1>
+						{{ app() ? t.appTitle.replace("{0}", app().Name) : t.title }}
+					</h1>
+					@if (rangeText) {
+						<p class="lead">{{ rangeText }}</p>
+					}
+				</div>
+				<div class="period" role="group" [attr.aria-label]="t.period">
+					@for (count of [1, 3, 6, 12]; track count) {
+						<dav-button
+							size="sm"
+							[tonal]="months() !== count"
+							[disabled]="busy()"
+							(click)="months.set(count); load()"
+							>{{ count }}
+							{{ count === 1 ? t.month : t.months }}</dav-button
+						>
+					}
+					@if (busy()) {
+						<dav-progress-ring aria-label="Loading" />
+					}
+				</div>
 			</div>
-			<div class="chart-grid">
-				<section>
-					<h2>{{ locale.statisticsPage.numberOfUsers }}</h2>
+		</header>
+
+		@if (error()) {
+			<div class="message" role="alert">
+				<dav-message-bar type="error" color="error">{{
+					error()
+				}}</dav-message-bar>
+			</div>
+		}
+
+		@if (kpis; as k) {
+			<div class="kpis">
+				<div class="kpi">
+					<span class="kpi-label">{{ t.numberOfUsers }}</span>
+					<span class="kpi-value">{{ format(k.users) }}</span>
+					<span class="kpi-note">{{ deltaText(k.usersDelta) }}</span>
+				</div>
+				<div class="kpi">
+					<span class="kpi-label">{{ t.monthlyActiveUsers }}</span>
+					<span class="kpi-value">{{ format(k.monthlyActive) }}</span>
+					<span class="kpi-note">{{
+						deltaText(k.monthlyActiveDelta)
+					}}</span>
+				</div>
+				<div class="kpi">
+					<span class="kpi-label">{{ t.payingUsers }}</span>
+					<span class="kpi-value">{{ format(k.paying) }}</span>
+					<span class="kpi-note">{{
+						t.shareOfUsers.replace("{0}", percent(k.payingShare))
+					}}</span>
+				</div>
+				<div class="kpi">
+					<span class="kpi-label">{{ t.confirmations }}</span>
+					<span class="kpi-value">{{ percent(k.confirmedShare) }}</span>
+					<span class="kpi-note">{{
+						t.confirmedOf.replace("{0}", format(k.confirmed))
+					}}</span>
+				</div>
+			</div>
+		} @else if (!busy() && !error()) {
+			<p class="empty">{{ t.noData }}</p>
+		}
+
+		<div class="chart-grid" [class.hidden]="!snapshots().length">
+			<dav-card class="chart-card wide">
+				<div class="chart-body">
+					<h2>{{ t.numberOfUsers }}</h2>
+					<p class="chart-lead">{{ t.numberOfUsersLead }}</p>
+					<ng-container
+						*ngTemplateOutlet="legend; context: { $implicit: userLegend }"
+					/>
 					<div class="chart">
 						<canvas
 							#usersCanvas
 							role="img"
-							[attr.aria-label]="locale.statisticsPage.numberOfUsers"
+							[attr.aria-label]="t.numberOfUsers"
 						></canvas>
 					</div>
-				</section>
-				<section>
-					<h2>{{ locale.statisticsPage.activeUsers }}</h2>
+				</div>
+			</dav-card>
+			<dav-card class="chart-card wide">
+				<div class="chart-body">
+					<h2>{{ t.activeUsers }}</h2>
+					<p class="chart-lead">{{ t.activeUsersLead }}</p>
+					<ng-container
+						*ngTemplateOutlet="
+							legend;
+							context: { $implicit: activeLegend }
+						"
+					/>
 					<div class="chart">
 						<canvas
 							#activeCanvas
 							role="img"
-							[attr.aria-label]="locale.statisticsPage.activeUsers"
+							[attr.aria-label]="t.activeUsers"
 						></canvas>
 					</div>
-				</section>
-				<section>
-					<h2>{{ locale.statisticsPage.plans }}</h2>
-					<div class="chart">
-						<canvas
-							#plansCanvas
-							role="img"
-							[attr.aria-label]="locale.statisticsPage.plans"
-						></canvas>
+				</div>
+			</dav-card>
+			<dav-card class="chart-card">
+				<div class="chart-body">
+					<h2>{{ t.plans }}</h2>
+					<div class="donut-row">
+						<div class="chart donut">
+							<canvas
+								#plansCanvas
+								role="img"
+								[attr.aria-label]="t.plans"
+							></canvas>
+						</div>
+						<ng-container
+							*ngTemplateOutlet="
+								legend;
+								context: { $implicit: planLegend, share: true }
+							"
+						/>
 					</div>
-				</section>
-				<section>
-					<h2>{{ locale.statisticsPage.confirmations }}</h2>
-					<div class="chart">
-						<canvas
-							#confirmationsCanvas
-							role="img"
-							[attr.aria-label]="locale.statisticsPage.confirmations"
-						></canvas>
+				</div>
+			</dav-card>
+			<dav-card class="chart-card">
+				<div class="chart-body">
+					<h2>{{ t.confirmations }}</h2>
+					<div class="donut-row">
+						<div class="chart donut">
+							<canvas
+								#confirmationsCanvas
+								role="img"
+								[attr.aria-label]="t.confirmations"
+							></canvas>
+						</div>
+						<ng-container
+							*ngTemplateOutlet="
+								legend;
+								context: { $implicit: confirmationLegend, share: true }
+							"
+						/>
 					</div>
-				</section>
-			</div>
-			@if (!busy() && !snapshots().length && !error()) {
-				<p>
-					{{
-						locale.lang.startsWith("de")
-							? "Für diesen Zeitraum liegen keine Daten vor."
-							: "No data is available for this period."
-					}}
-				</p>
-			}
-		}
+				</div>
+			</dav-card>
+		</div>
 	</section>
 }
+
+<!-- legend with the latest value of each series, so no value depends on color alone -->
+<ng-template #legend let-items let-share="share">
+	<ul class="legend">
+		@for (item of items; track item.label) {
+			<li>
+				<span
+					class="swatch"
+					[style.background]="'var(--series-' + item.slot + ')'"
+				></span>
+				<span class="legend-label">{{ item.label }}</span>
+				<span class="legend-value"
+					>{{ format(item.value) }}
+					@if (share) {
+						<span class="legend-share">{{ percent(item.share) }}</span>
+					}
+				</span>
+			</li>
+		}
+	</ul>
+</ng-template>
 <dav-dialog
 	[visible]="editing()"
 	[headline]="locale.appPage.editAppDialog.header"

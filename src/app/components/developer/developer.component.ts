@@ -9,8 +9,10 @@ import {
 	signal,
 	viewChild
 } from "@angular/core"
+import { NgTemplateOutlet } from "@angular/common"
 import { FaIconComponent } from "@fortawesome/angular-fontawesome"
 import {
+	faArrowLeft,
 	faArrowRight,
 	faChartLine,
 	faDesktop,
@@ -21,9 +23,22 @@ import { errorText, fieldValue, PageStore } from "../../page-data"
 import { findDavApp } from "../../dav-apps"
 import type { Chart } from "chart.js"
 
+interface LegendItem {
+	label: string
+	value: number
+	/** Share of the sum of all items */
+	share: number
+	/** Categorical color slot, --series-1 to --series-4 */
+	slot: number
+}
+
+const planKeys = ["freePlan", "plusPlan", "proPlan"]
+const planNames = ["Free", "Plus", "Pro"]
+const activeKeys = ["daily", "weekly", "monthly", "yearly"]
+
 @Component({
 	selector: "app-developer",
-	imports: [FaIconComponent],
+	imports: [FaIconComponent, NgTemplateOutlet],
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 	templateUrl: "./developer.component.html",
 	styleUrl: "./developer.component.scss"
@@ -39,7 +54,9 @@ export class DeveloperComponent {
 	readonly snapshots = signal<any[]>([])
 	readonly months = signal(1)
 	readonly value = fieldValue
+	readonly faArrowLeft = faArrowLeft
 	readonly faArrowRight = faArrowRight
+	private readonly host = inject(ElementRef)
 	readonly faChartLine = faChartLine
 	readonly faDesktop = faDesktop
 	readonly faGlobe = faGlobe
@@ -180,33 +197,151 @@ export class DeveloperComponent {
 		}
 	}
 
+	/** Key figures of the latest snapshot, compared with the first one of the period */
+	get kpis() {
+		const data = this.snapshots()
+		const first = data[0]
+		const last = data.at(-1)
+		if (last == null) return null
+
+		const users = (s: any) => s.freePlan + s.plusPlan + s.proPlan
+		const paying = last.plusPlan + last.proPlan
+		const emails = last.emailConfirmed + last.emailUnconfirmed
+		return {
+			users: users(last),
+			usersDelta: users(last) - users(first),
+			monthlyActive: last.monthlyActive,
+			monthlyActiveDelta: last.monthlyActive - first.monthlyActive,
+			paying,
+			payingShare: users(last) ? paying / users(last) : 0,
+			confirmed: last.emailConfirmed,
+			confirmedShare: emails ? last.emailConfirmed / emails : 0
+		}
+	}
+
+	/** The period of the snapshots, like "1. Nov. 2026 – 4. Dez. 2026" */
+	get rangeText(): string {
+		const data = this.snapshots()
+		if (data.length == 0) return ""
+		const date = (s: any) =>
+			new Date(s.time).toLocaleDateString(this.locale.lang, {
+				day: "numeric",
+				month: "short",
+				year: "numeric"
+			})
+		return `${date(data[0])} – ${date(data.at(-1))}`
+	}
+
+	private legendItems(
+		entries: { label: string; value: number }[]
+	): LegendItem[] {
+		const total = entries.reduce((sum, entry) => sum + entry.value, 0)
+		return entries.map((entry, index) => ({
+			...entry,
+			slot: index + 1,
+			share: total ? entry.value / total : 0
+		}))
+	}
+
+	get userLegend(): LegendItem[] {
+		const last = this.snapshots().at(-1) ?? {}
+		return this.legendItems(
+			planKeys.map((key, i) => ({
+				label: planNames[i],
+				value: last[key] ?? 0
+			}))
+		)
+	}
+
+	get activeLegend(): LegendItem[] {
+		const last = this.snapshots().at(-1) ?? {}
+		return this.legendItems(
+			activeKeys.map(key => ({
+				label: this.locale.statisticsPage[key],
+				value: last[key + "Active"] ?? 0
+			}))
+		)
+	}
+
+	get planLegend(): LegendItem[] {
+		return this.userLegend
+	}
+
+	get confirmationLegend(): LegendItem[] {
+		const last = this.snapshots().at(-1) ?? {}
+		const t = this.locale.statisticsPage
+		return this.legendItems([
+			{ label: t.confirmed, value: last.emailConfirmed ?? 0 },
+			{ label: t.unconfirmed, value: last.emailUnconfirmed ?? 0 }
+		])
+	}
+
+	format(value: number): string {
+		return (value ?? 0).toLocaleString(this.locale.lang)
+	}
+
+	percent(value: number): string {
+		return (value ?? 0).toLocaleString(this.locale.lang, {
+			style: "percent",
+			maximumFractionDigits: 1
+		})
+	}
+
+	/** Change in the period, like "+12 im Zeitraum" */
+	deltaText(delta: number): string {
+		const sign = delta > 0 ? "+" : delta < 0 ? "−" : "±"
+		return this.locale.statisticsPage.inPeriod.replace(
+			"{0}",
+			sign + this.format(Math.abs(delta))
+		)
+	}
+
 	async drawCharts() {
 		const { Chart } = await import("chart.js/auto")
 		if (this.destroyed) return
 		this.charts.forEach(chart => chart.destroy())
 		this.charts = []
 		const data = this.snapshots()
+		if (data.length == 0) return
+
+		// colors come from the CSS variables, which switch with the theme
+		const style = getComputedStyle(this.host.nativeElement)
+		const color = (name: string) => style.getPropertyValue(name).trim()
+		const series = [1, 2, 3, 4].map(slot => color(`--series-${slot}`))
+		const text = color("--chart-text")
+		const grid = color("--chart-grid")
+		const surface = color("--chart-surface")
+		const font = {
+			family: getComputedStyle(document.body).fontFamily,
+			size: 12
+		}
+
 		const labels = data.map(item =>
-			new Date(item.time).toLocaleDateString(this.locale.lang)
+			new Date(item.time).toLocaleDateString(this.locale.lang, {
+				day: "numeric",
+				month: "short"
+			})
 		)
-		const colors = ["#5284df", "#2dba85", "#d99a33", "#bd7beb"]
-		const text = getComputedStyle(document.body).color
-		const options = {
-			responsive: true,
-			maintainAspectRatio: false,
-			plugins: { legend: { labels: { color: text } } },
-			scales: {
-				x: { ticks: { color: text }, grid: { color: "#88888822" } },
-				y: {
-					beginAtZero: true,
-					ticks: { color: text },
-					grid: { color: "#88888822" }
-				}
+		const tooltip = {
+			backgroundColor: color("--chart-tooltip"),
+			titleColor: color("--chart-tooltip-text"),
+			bodyColor: color("--chart-tooltip-text"),
+			titleFont: { ...font, weight: 600 },
+			bodyFont: font,
+			padding: 10,
+			cornerRadius: 8,
+			boxPadding: 4,
+			usePointStyle: true,
+			callbacks: {
+				label: (context: any) =>
+					` ${context.dataset.label ?? context.label}: ${this.format(context.parsed.y ?? context.parsed)}`
 			}
 		}
-		const draw = (
+
+		const line = (
 			element: ElementRef<HTMLCanvasElement>,
-			entries: { label: string; values: number[] }[]
+			entries: { label: string; values: number[] }[],
+			stacked: boolean
 		) => {
 			this.charts.push(
 				new Chart(element.nativeElement, {
@@ -216,65 +351,104 @@ export class DeveloperComponent {
 						datasets: entries.map((entry, i) => ({
 							label: entry.label,
 							data: entry.values,
-							borderColor: colors[i],
-							backgroundColor: colors[i],
+							borderColor: series[i],
+							backgroundColor: stacked ? series[i] + "33" : series[i],
+							pointBackgroundColor: series[i],
+							pointBorderColor: surface,
+							borderWidth: 2,
+							fill: stacked ? (i == 0 ? "origin" : "-1") : false,
 							pointRadius: 0,
-							tension: 0.2
+							pointHoverRadius: 5,
+							pointHoverBorderWidth: 2,
+							tension: 0.25
 						}))
 					},
-					options
+					options: {
+						responsive: true,
+						maintainAspectRatio: false,
+						interaction: { mode: "index", intersect: false },
+						plugins: { legend: { display: false }, tooltip },
+						scales: {
+							x: {
+								ticks: {
+									color: text,
+									font,
+									maxTicksLimit: 7,
+									maxRotation: 0,
+									// leaves out labels that would touch on small screens
+									autoSkipPadding: 16
+								},
+								grid: { display: false },
+								border: { color: grid }
+							},
+							y: {
+								stacked,
+								beginAtZero: true,
+								ticks: {
+									color: text,
+									font,
+									maxTicksLimit: 5,
+									precision: 0,
+									callback: (value: string | number) =>
+										this.format(Number(value))
+								},
+								grid: { color: grid },
+								border: { display: false }
+							}
+						}
+					}
 				})
 			)
 		}
-		draw(this.usersCanvas(), [
-			{
-				label: this.locale.statisticsPage.numberOfUsers,
-				values: data.map(s => s.freePlan + s.plusPlan + s.proPlan)
-			},
-			...["freePlan", "plusPlan", "proPlan"].map((key, i) => ({
-				label: ["Free", "Plus", "Pro"][i],
+
+		// stacked by plan, the top line is the total number of users
+		line(
+			this.usersCanvas(),
+			planKeys.map((key, i) => ({
+				label: planNames[i],
 				values: data.map(s => s[key])
-			}))
-		])
-		draw(
+			})),
+			true
+		)
+		line(
 			this.activeCanvas(),
-			["daily", "weekly", "monthly", "yearly"].map(key => ({
+			activeKeys.map(key => ({
 				label: this.locale.statisticsPage[key],
 				values: data.map(s => s[key + "Active"])
-			}))
+			})),
+			false
 		)
-		const last = data.at(-1)
-		const pie = (
+
+		const donut = (
 			element: ElementRef<HTMLCanvasElement>,
-			names: string[],
-			values: number[]
+			items: LegendItem[]
 		) =>
 			this.charts.push(
 				new Chart(element.nativeElement, {
 					type: "doughnut",
 					data: {
-						labels: names,
-						datasets: [{ data: values, backgroundColor: colors }]
+						labels: items.map(item => item.label),
+						datasets: [
+							{
+								data: items.map(item => item.value),
+								backgroundColor: items.map((_, i) => series[i]),
+								// 2px gap in the surface color between the segments
+								borderColor: surface,
+								borderWidth: 2,
+								borderRadius: 4,
+								hoverOffset: 4
+							}
+						]
 					},
 					options: {
 						responsive: true,
 						maintainAspectRatio: false,
-						plugins: { legend: { labels: { color: text } } }
+						cutout: "68%",
+						plugins: { legend: { display: false }, tooltip }
 					}
 				})
 			)
-		pie(
-			this.plansCanvas(),
-			["Free", "Plus", "Pro"],
-			last ? [last.freePlan, last.plusPlan, last.proPlan] : []
-		)
-		pie(
-			this.confirmationsCanvas(),
-			[
-				this.locale.statisticsPage.confirmed,
-				this.locale.statisticsPage.unconfirmed
-			],
-			last ? [last.emailConfirmed, last.emailUnconfirmed] : []
-		)
+		donut(this.plansCanvas(), this.planLegend)
+		donut(this.confirmationsCanvas(), this.confirmationLegend)
 	}
 }
