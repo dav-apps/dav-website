@@ -14,6 +14,11 @@ import { FaIconComponent } from "@fortawesome/angular-fontawesome"
 import {
 	faArrowLeft,
 	faArrowRight,
+	faArrowUpRight,
+	faLink,
+	faPen,
+	faRocket,
+	faTable,
 	faChartLine,
 	faDesktop,
 	faGlobe,
@@ -56,6 +61,11 @@ export class DeveloperComponent {
 	readonly value = fieldValue
 	readonly faArrowLeft = faArrowLeft
 	readonly faArrowRight = faArrowRight
+	readonly faArrowUpRight = faArrowUpRight
+	readonly faLink = faLink
+	readonly faPen = faPen
+	readonly faRocket = faRocket
+	readonly faTable = faTable
 	private readonly host = inject(ElementRef)
 	readonly faChartLine = faChartLine
 	readonly faDesktop = faDesktop
@@ -97,6 +107,31 @@ export class DeveloperComponent {
 	appIcon(name: string): string {
 		const app = findDavApp(name)
 		return app ? `/assets/images/${app.name.toLowerCase()}/icon.png` : null
+	}
+	/** The links of the app on the app page, with the platform icons of the dashboard */
+	get appLinks() {
+		const app = this.app() ?? {}
+		const a = this.locale.appPage.editAppDialog
+		return [
+			{
+				key: "web",
+				label: a.webLinkTextfieldLabel,
+				url: app.WebLink,
+				icon: faGlobe
+			},
+			{
+				key: "microsoft",
+				label: a.microsoftStoreLinkTextfieldLabel,
+				url: app.MicrosoftStoreLink,
+				icon: faDesktop
+			},
+			{
+				key: "google",
+				label: a.googlePlayLinkTextfieldLabel,
+				url: app.GooglePlayLink,
+				icon: faMobile
+			}
+		]
 	}
 	get statistics() {
 		return this.mode().includes("statistics")

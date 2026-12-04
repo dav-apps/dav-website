@@ -101,41 +101,183 @@
 	</section>
 }
 @if (mode() === "app") {
-	<section class="page">
+	@let a = locale.appPage;
+	@let current = app();
+	<section class="dashboard app-detail">
+		<dav-link-button class="back-link" url="/dev" target="_self"
+			><fa-icon [icon]="faArrowLeft" />
+			{{ locale.devPage.title }}</dav-link-button
+		>
+
 		@if (error()) {
-			<div role="alert">
+			<div class="message" role="alert">
 				<dav-message-bar type="error" color="error">{{
 					error()
 				}}</dav-message-bar>
 			</div>
 		}
-		@if (busy()) {
-			<dav-progress-ring aria-label="Loading" />
-		}
-		@if (mode() === "app" && app()) {
-			<h1>{{ app().Name }}</h1>
-			<p>{{ app().Description }}</p>
-			<div class="form-actions">
-				<dav-link-button
-					[url]="'/dev/' + appId + '/statistics'"
-					target="_self"
-					>{{ locale.appPage.statistics }}</dav-link-button><dav-button
-					(click)="openEdit()"
-					>{{ locale.appPage.edit }}</dav-button
-				>
-			</div>
-			<dav-toggle
-				[label]="locale.appPage.published"
-				[checked]="app().Published"
-				[disabled]="busy()"
-				(change)="requestPublish($event)"
-			/>
-			<h2>{{ locale.appPage.tables }}</h2>
-			<dav-list>
-				@for (table of app().Tables || []; track table.Id) {
-					<dav-list-item>{{ table.Name }}</dav-list-item>
+
+		@if (current) {
+			<header class="app-head">
+				@if (appIcon(current.Name); as icon) {
+					<img
+						class="app-head-icon"
+						[src]="icon"
+						alt=""
+						width="80"
+						height="80"
+					/>
+				} @else {
+					<span class="app-head-icon dev-app-initial" aria-hidden="true">{{
+						current.Name?.[0]
+					}}</span>
 				}
-			</dav-list>
+				<div class="app-head-text">
+					<span class="overline">{{ a.overline }}</span>
+					<h1>{{ current.Name }}</h1>
+					<div class="app-meta">
+						<dav-badge size="sm" [tonal]="!current.Published">{{
+							current.Published
+								? a.published
+								: locale.devPage.notPublished
+						}}</dav-badge>
+						<span>{{ a.appId.replace("{0}", current.Id) }}</span>
+					</div>
+				</div>
+				<div class="app-actions">
+					<dav-button tonal (click)="openEdit()"
+						><fa-icon [icon]="faPen" /> {{ a.edit }}</dav-button
+					>
+				</div>
+			</header>
+
+			@if (current.Description) {
+				<p class="app-description">{{ current.Description }}</p>
+			}
+
+			<div class="detail-grid">
+				<dav-card class="detail-card">
+					<div class="detail-body">
+						<div class="card-head">
+							<span class="card-icon"
+								><fa-icon [icon]="faRocket"
+							/></span>
+							<div>
+								<h2>{{ a.publishTitle }}</h2>
+								<p>
+									{{
+										current.Published
+											? a.publishedText
+											: a.notPublishedText
+									}}
+								</p>
+							</div>
+						</div>
+						<dav-toggle
+							[label]="a.published"
+							[checked]="current.Published"
+							[disabled]="busy()"
+							(change)="requestPublish($event)"
+						/>
+					</div>
+				</dav-card>
+
+				<dav-card class="detail-card">
+					<div class="detail-body">
+						<div class="card-head">
+							<span class="card-icon"
+								><fa-icon [icon]="faChartLine"
+							/></span>
+							<div>
+								<h2>{{ a.statistics }}</h2>
+								<p>{{ a.statisticsText }}</p>
+							</div>
+						</div>
+						<div class="card-actions">
+							<dav-link-button
+								[url]="'/dev/' + appId + '/statistics'"
+								target="_self"
+								>{{ a.showStatistics }} <fa-icon [icon]="faArrowRight"
+							/></dav-link-button>
+						</div>
+					</div>
+				</dav-card>
+
+				<dav-card class="detail-card">
+					<div class="detail-body">
+						<div class="card-head">
+							<span class="card-icon"><fa-icon [icon]="faLink" /></span>
+							<div>
+								<h2>{{ a.linksTitle }}</h2>
+								<p>{{ a.linksText }}</p>
+							</div>
+						</div>
+						<ul class="link-list">
+							@for (link of appLinks; track link.key) {
+								<li>
+									<span class="link-icon"
+										><fa-icon [icon]="link.icon"
+									/></span>
+									<span class="link-label">{{ link.label }}</span>
+									@if (link.url) {
+										<dav-link-button [url]="link.url" target="_blank"
+											>{{ a.open }} <fa-icon [icon]="faArrowUpRight"
+										/></dav-link-button>
+									} @else {
+										<span class="link-missing">{{ a.notSet }}</span>
+									}
+								</li>
+							}
+						</ul>
+					</div>
+				</dav-card>
+
+				<dav-card class="detail-card">
+					<div class="detail-body">
+						<div class="card-head">
+							<span class="card-icon"><fa-icon [icon]="faTable" /></span>
+							<div>
+								<h2>{{ a.tables }}</h2>
+								<p>
+									{{
+										a.tablesCount.replace(
+											"{0}",
+											current.Tables?.length ?? 0
+										)
+									}}
+								</p>
+							</div>
+						</div>
+						@if (current.Tables?.length) {
+							<ul class="table-list">
+								@for (table of current.Tables; track table.Id) {
+									<li>
+										<span class="table-name">{{ table.Name }}</span>
+										<span class="table-id">{{
+											a.tableId.replace("{0}", table.Id)
+										}}</span>
+									</li>
+								}
+							</ul>
+						}
+					</div>
+				</dav-card>
+			</div>
+		} @else if (busy()) {
+			<!-- placeholders while the app is loaded -->
+			<div class="app-head" aria-hidden="true">
+				<dav-skeleton class="skeleton-icon" />
+				<div class="app-head-text skeleton-text">
+					<dav-skeleton class="skeleton-line short" />
+					<dav-skeleton class="skeleton-line title" />
+					<dav-skeleton class="skeleton-line short" />
+				</div>
+			</div>
+			<div class="detail-grid" aria-hidden="true">
+				@for (n of [1, 2, 3, 4]; track n) {
+					<dav-skeleton class="skeleton-card" />
+				}
+			</div>
 		}
 	</section>
 }
