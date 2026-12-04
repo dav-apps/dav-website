@@ -19,3 +19,246 @@
 		grid-template-columns: 1fr;
 	}
 }
+
+/* Dashboard */
+
+.dashboard {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: calc(64px + 48px) 24px 96px;
+}
+
+.dashboard h1,
+.dashboard h2,
+.dashboard h3 {
+	font-family: var(--dav-font-heading);
+	text-align: left;
+	letter-spacing: -0.015em;
+	margin: 0;
+}
+
+/* intro left, key figures right; stacked below 900px */
+.dashboard-head {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: end;
+	gap: 32px;
+	margin-bottom: 56px;
+}
+
+@media (max-width: 900px) {
+	.dashboard-head {
+		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
+	}
+}
+
+.dashboard-intro {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.overline {
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--dav-color-primary);
+}
+
+.dashboard h1 {
+	font-size: clamp(2.4rem, 4.6vw, 3.5rem);
+	font-weight: 700;
+	line-height: 1.05;
+}
+
+.lead {
+	margin: 0;
+	max-width: 46ch;
+	font-size: 18px;
+	color: var(--dav-color-on-surface-variant);
+}
+
+.dashboard-stats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+}
+
+.stat {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 4px;
+	min-width: 120px;
+	padding: 16px 20px;
+	border: 1px solid var(--dav-color-outline-variant);
+	border-radius: 16px;
+	background: var(--dav-color-surface-container-low);
+}
+
+.stat-value {
+	font-family: var(--dav-font-heading);
+	font-size: 32px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.stat-label {
+	font-size: 14px;
+	color: var(--dav-color-on-surface-variant);
+}
+
+/* the statistics tile is a clickable card */
+.stat.stat-link {
+	display: block;
+	padding: 0;
+	border: none;
+	background: none;
+}
+
+.stat-link-body {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 6px 4px;
+}
+
+.stat-link .stat-label {
+	font-size: 16px;
+	font-weight: 600;
+	color: inherit;
+}
+
+.stat-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	font-size: 18px;
+	color: var(--dav-color-primary);
+	background: rgb(var(--dav-color-primary-rgb), 0.1);
+}
+
+.stat-arrow {
+	margin-left: 8px;
+	color: var(--dav-color-primary);
+}
+
+.section-head {
+	margin-bottom: 24px;
+}
+
+.section-head h2 {
+	font-size: clamp(1.75rem, 3vw, 2.25rem);
+	font-weight: 700;
+}
+
+.empty {
+	color: var(--dav-color-on-surface-variant);
+}
+
+/* App cards */
+
+.dev-app-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: 24px;
+}
+
+/* linked dav-cards already lift on hover */
+.dev-app {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+/* fills the card, otherwise the spacer of dav-card pushes it down;
+   minus the margin dav-card adds above slotted content */
+.dev-app-body {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	box-sizing: border-box;
+	min-height: calc(100% - 12px);
+	padding: 8px;
+	text-align: left;
+}
+
+.dev-app-head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 4px;
+}
+
+.dev-app-icon {
+	display: block;
+	width: 48px;
+	height: 48px;
+	border-radius: 12px;
+	box-shadow: 0 0 0 1px var(--dav-color-outline-variant);
+}
+
+.dev-app-initial {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-family: var(--dav-font-heading);
+	font-size: 22px;
+	font-weight: 700;
+	color: var(--dav-color-on-primary);
+	background: var(--dav-color-primary);
+	box-shadow: none;
+}
+
+.dev-app h3 {
+	font-size: 20px;
+	font-weight: 600;
+}
+
+.dev-app-description {
+	display: -webkit-box;
+	margin: 0;
+	overflow: hidden;
+	font-size: 15px;
+	color: var(--dav-color-on-surface-variant);
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+}
+
+.dev-app-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: auto;
+	padding-top: 12px;
+	border-top: 1px solid var(--dav-color-outline-variant);
+}
+
+.dev-app-platforms {
+	display: flex;
+	gap: 12px;
+	font-size: 15px;
+	color: var(--dav-color-on-surface-variant);
+}
+
+.dev-app-manage {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--dav-color-primary);
+}
+
+@media (max-width: 600px) {
+	.dashboard {
+		padding-top: calc(64px + 24px);
+	}
+}

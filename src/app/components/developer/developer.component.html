@@ -1,128 +1,219 @@
-<section class="page">
-	@if (mode() === "dashboard") {
-		<h1>{{ locale.devPage.title }}</h1>
-		<div class="app-grid">
-			@for (app of store.page().data.dev?.Apps || []; track app.Id) {
-				<dav-card [headline]="app.Name" [href]="'/dev/' + app.Id" />
-			}
-		</div>
-		<div class="form-actions">
-			<dav-link-button url="/dev/statistics" target="_self">{{
-				locale.devPage.statistics
-			}}</dav-link-button>
-		</div>
-	}
-	@if (error()) {
-		<div role="alert">
-			<dav-message-bar type="error" color="error">{{
-				error()
-			}}</dav-message-bar>
-		</div>
-	}
-	@if (busy()) {
-		<dav-progress-ring aria-label="Loading" />
-	}
-	@if (mode() === "app" && app()) {
-		<h1>{{ app().Name }}</h1>
-		<p>{{ app().Description }}</p>
-		<div class="form-actions">
-			<dav-link-button
-				[url]="'/dev/' + appId + '/statistics'"
-				target="_self"
-				>{{ locale.appPage.statistics }}</dav-link-button
-			><dav-button (click)="openEdit()">{{
-				locale.appPage.edit
-			}}</dav-button>
-		</div>
-		<dav-toggle
-			[label]="locale.appPage.published"
-			[checked]="app().Published"
-			[disabled]="busy()"
-			(change)="requestPublish($event)"
-		/>
-		<h2>{{ locale.appPage.tables }}</h2>
-		<dav-list>
-			@for (table of app().Tables || []; track table.Id) {
-				<dav-list-item>{{ table.Name }}</dav-list-item>
-			}
-		</dav-list>
-	}
-	@if (statistics) {
-		<h1>
-			{{
-				app()
-					? locale.statisticsPage.appTitle.replace("{0}", app().Name)
-					: locale.statisticsPage.title
-			}}
-		</h1>
-		<div class="form-actions">
-			@for (count of [1, 3, 6, 12]; track count) {
-				<dav-button
-					[outline]="months() !== count"
-					[disabled]="busy()"
-					(click)="months.set(count); load()"
-					>{{ count }}
-					{{
-						count === 1
-							? locale.statisticsPage.month
-							: locale.statisticsPage.months
-					}}</dav-button
+@if (mode() === "dashboard") {
+	@let d = locale.devPage;
+	<section class="dashboard">
+		<header class="dashboard-head">
+			<div class="dashboard-intro">
+				<span class="overline">{{ d.overline }}</span>
+				<h1>{{ d.title }}</h1>
+				<p class="lead">{{ d.lead }}</p>
+			</div>
+			<div class="dashboard-stats">
+				<div class="stat">
+					<span class="stat-value">{{ devApps.length }}</span>
+					<span class="stat-label">{{ d.appsCount }}</span>
+				</div>
+				<div class="stat">
+					<span class="stat-value">{{ publishedCount }}</span>
+					<span class="stat-label">{{ d.publishedCount }}</span>
+				</div>
+				<dav-card
+					class="stat stat-link"
+					href="/dev/statistics"
+					target="_self"
 				>
-			}
+					<span class="stat-link-body">
+						<span class="stat-icon"
+							><fa-icon [icon]="faChartLine"
+						/></span>
+						<span class="stat-label">{{ d.statistics }}</span>
+						<fa-icon class="stat-arrow" [icon]="faArrowRight" />
+					</span>
+				</dav-card>
+			</div>
+		</header>
+
+		<div class="section-head">
+			<h2>{{ d.appsTitle }}</h2>
 		</div>
-		<div class="chart-grid">
-			<section>
-				<h2>{{ locale.statisticsPage.numberOfUsers }}</h2>
-				<div class="chart">
-					<canvas
-						#usersCanvas
-						role="img"
-						[attr.aria-label]="locale.statisticsPage.numberOfUsers"
-					></canvas>
-				</div>
-			</section>
-			<section>
-				<h2>{{ locale.statisticsPage.activeUsers }}</h2>
-				<div class="chart">
-					<canvas
-						#activeCanvas
-						role="img"
-						[attr.aria-label]="locale.statisticsPage.activeUsers"
-					></canvas>
-				</div>
-			</section>
-			<section>
-				<h2>{{ locale.statisticsPage.plans }}</h2>
-				<div class="chart">
-					<canvas
-						#plansCanvas
-						role="img"
-						[attr.aria-label]="locale.statisticsPage.plans"
-					></canvas>
-				</div>
-			</section>
-			<section>
-				<h2>{{ locale.statisticsPage.confirmations }}</h2>
-				<div class="chart">
-					<canvas
-						#confirmationsCanvas
-						role="img"
-						[attr.aria-label]="locale.statisticsPage.confirmations"
-					></canvas>
-				</div>
-			</section>
-		</div>
-		@if (!busy() && !snapshots().length && !error()) {
-			<p>
-				{{
-					locale.lang.startsWith("de")
-						? "Für diesen Zeitraum liegen keine Daten vor."
-						: "No data is available for this period."
-				}}
-			</p>
+
+		@if (devApps.length) {
+			<div class="dev-app-grid">
+				@for (app of devApps; track app.Id) {
+					<dav-card
+						class="dev-app"
+						[href]="'/dev/' + app.Id"
+						target="_self"
+					>
+						<div class="dev-app-body">
+							<div class="dev-app-head">
+								@if (appIcon(app.Name); as icon) {
+									<img
+										class="dev-app-icon"
+										[src]="icon"
+										alt=""
+										width="48"
+										height="48"
+									/>
+								} @else {
+									<span
+										class="dev-app-icon dev-app-initial"
+										aria-hidden="true"
+										>{{ app.Name?.[0] }}</span
+									>
+								}
+								<dav-badge size="sm" [tonal]="!app.Published">{{
+									app.Published ? d.published : d.notPublished
+								}}</dav-badge>
+							</div>
+							<h3>{{ app.Name }}</h3>
+							@if (app.Description) {
+								<p class="dev-app-description">{{ app.Description }}</p>
+							}
+							<div class="dev-app-footer">
+								<div class="dev-app-platforms">
+									@if (app.WebLink) {
+										<span [title]="d.platformWeb"
+											><fa-icon [icon]="faGlobe"
+										/></span>
+									}
+									@if (app.MicrosoftStoreLink) {
+										<span [title]="d.platformWindows"
+											><fa-icon [icon]="faDesktop"
+										/></span>
+									}
+									@if (app.GooglePlayLink) {
+										<span [title]="d.platformAndroid"
+											><fa-icon [icon]="faMobile"
+										/></span>
+									}
+								</div>
+								<span class="dev-app-manage"
+									>{{ d.manage }} <fa-icon [icon]="faArrowRight"
+								/></span>
+							</div>
+						</div>
+					</dav-card>
+				}
+			</div>
+		} @else {
+			<p class="empty">{{ d.noApps }}</p>
 		}
-	}
-</section>
+	</section>
+}
+@if (mode() !== "dashboard") {
+	<section class="page">
+		@if (error()) {
+			<div role="alert">
+				<dav-message-bar type="error" color="error">{{
+					error()
+				}}</dav-message-bar>
+			</div>
+		}
+		@if (busy()) {
+			<dav-progress-ring aria-label="Loading" />
+		}
+		@if (mode() === "app" && app()) {
+			<h1>{{ app().Name }}</h1>
+			<p>{{ app().Description }}</p>
+			<div class="form-actions">
+				<dav-link-button
+					[url]="'/dev/' + appId + '/statistics'"
+					target="_self"
+					>{{ locale.appPage.statistics }}</dav-link-button><dav-button
+					(click)="openEdit()"
+					>{{ locale.appPage.edit }}</dav-button
+				>
+			</div>
+			<dav-toggle
+				[label]="locale.appPage.published"
+				[checked]="app().Published"
+				[disabled]="busy()"
+				(change)="requestPublish($event)"
+			/>
+			<h2>{{ locale.appPage.tables }}</h2>
+			<dav-list>
+				@for (table of app().Tables || []; track table.Id) {
+					<dav-list-item>{{ table.Name }}</dav-list-item>
+				}
+			</dav-list>
+		}
+		@if (statistics) {
+			<h1>
+				{{
+					app()
+						? locale.statisticsPage.appTitle.replace("{0}", app().Name)
+						: locale.statisticsPage.title
+				}}
+			</h1>
+			<div class="form-actions">
+				@for (count of [1, 3, 6, 12]; track count) {
+					<dav-button
+						[outline]="months() !== count"
+						[disabled]="busy()"
+						(click)="months.set(count); load()"
+						>{{ count }}
+						{{
+							count === 1
+								? locale.statisticsPage.month
+								: locale.statisticsPage.months
+						}}</dav-button
+					>
+				}
+			</div>
+			<div class="chart-grid">
+				<section>
+					<h2>{{ locale.statisticsPage.numberOfUsers }}</h2>
+					<div class="chart">
+						<canvas
+							#usersCanvas
+							role="img"
+							[attr.aria-label]="locale.statisticsPage.numberOfUsers"
+						></canvas>
+					</div>
+				</section>
+				<section>
+					<h2>{{ locale.statisticsPage.activeUsers }}</h2>
+					<div class="chart">
+						<canvas
+							#activeCanvas
+							role="img"
+							[attr.aria-label]="locale.statisticsPage.activeUsers"
+						></canvas>
+					</div>
+				</section>
+				<section>
+					<h2>{{ locale.statisticsPage.plans }}</h2>
+					<div class="chart">
+						<canvas
+							#plansCanvas
+							role="img"
+							[attr.aria-label]="locale.statisticsPage.plans"
+						></canvas>
+					</div>
+				</section>
+				<section>
+					<h2>{{ locale.statisticsPage.confirmations }}</h2>
+					<div class="chart">
+						<canvas
+							#confirmationsCanvas
+							role="img"
+							[attr.aria-label]="locale.statisticsPage.confirmations"
+						></canvas>
+					</div>
+				</section>
+			</div>
+			@if (!busy() && !snapshots().length && !error()) {
+				<p>
+					{{
+						locale.lang.startsWith("de")
+							? "Für diesen Zeitraum liegen keine Daten vor."
+							: "No data is available for this period."
+					}}
+				</p>
+			}
+		}
+	</section>
+}
 <dav-dialog
 	[visible]="editing()"
 	[headline]="locale.appPage.editAppDialog.header"

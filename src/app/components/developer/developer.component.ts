@@ -9,11 +9,21 @@ import {
 	signal,
 	viewChild
 } from "@angular/core"
+import { FaIconComponent } from "@fortawesome/angular-fontawesome"
+import {
+	faArrowRight,
+	faChartLine,
+	faDesktop,
+	faGlobe,
+	faMobile
+} from "@fortawesome/pro-regular-svg-icons"
 import { errorText, fieldValue, PageStore } from "../../page-data"
+import { findDavApp } from "../../dav-apps"
 import type { Chart } from "chart.js"
 
 @Component({
 	selector: "app-developer",
+	imports: [FaIconComponent],
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 	templateUrl: "./developer.component.html",
 	styleUrl: "./developer.component.scss"
@@ -29,6 +39,11 @@ export class DeveloperComponent {
 	readonly snapshots = signal<any[]>([])
 	readonly months = signal(1)
 	readonly value = fieldValue
+	readonly faArrowRight = faArrowRight
+	readonly faChartLine = faChartLine
+	readonly faDesktop = faDesktop
+	readonly faGlobe = faGlobe
+	readonly faMobile = faMobile
 	readonly usersCanvas =
 		viewChild<ElementRef<HTMLCanvasElement>>("usersCanvas")
 	readonly activeCanvas =
@@ -54,6 +69,18 @@ export class DeveloperComponent {
 	get appId() {
 		return this.store.page().path.split("?")[0].split("/")[2]
 	}
+	/** The apps of the developer, on the dashboard */
+	get devApps(): any[] {
+		return this.store.page().data.dev?.Apps ?? []
+	}
+	get publishedCount(): number {
+		return this.devApps.filter(app => app.Published).length
+	}
+	/** Icon of a known dav app, the dashboard shows the first letter for others */
+	appIcon(name: string): string {
+		const app = findDavApp(name)
+		return app ? `/assets/images/${app.name.toLowerCase()}/icon.png` : null
+	}
 	get statistics() {
 		return this.mode().includes("statistics")
 	}
@@ -65,7 +92,8 @@ export class DeveloperComponent {
 			this.charts.forEach(chart => chart.destroy())
 		})
 		afterNextRender(() => {
-			this.load()
+			// the dashboard gets its apps with the page, it loads nothing
+			if (this.mode() !== "dashboard") this.load()
 			const redraw = () => {
 				if (this.statistics && !this.busy()) void this.drawCharts()
 			}

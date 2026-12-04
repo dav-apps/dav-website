@@ -526,7 +526,19 @@ const enDefaults = {
 	},
 	devPage: {
 		title: "Developer Dashboard",
-		statistics: "Statistics"
+		statistics: "Statistics",
+		overline: "For developers",
+		lead: "Manage your apps and see how dav is being used.",
+		appsCount: "Apps",
+		publishedCount: "Published",
+		appsTitle: "Your apps",
+		published: "Published",
+		notPublished: "Not published",
+		manage: "Manage",
+		platformWeb: "Web",
+		platformWindows: "Windows",
+		platformAndroid: "Android",
+		noApps: "You don't have any apps yet."
 	},
 	appPage: {
 		statistics: "Statistics",
@@ -1206,7 +1218,19 @@ const deDefaults = {
 	},
 	devPage: {
 		title: "Entwickler-Dashboard",
-		statistics: "Statistiken"
+		statistics: "Statistiken",
+		overline: "Für Entwickler",
+		lead: "Verwalte deine Apps und sieh dir an, wie dav genutzt wird.",
+		appsCount: "Apps",
+		publishedCount: "Veröffentlicht",
+		appsTitle: "Deine Apps",
+		published: "Veröffentlicht",
+		notPublished: "Nicht veröffentlicht",
+		manage: "Verwalten",
+		platformWeb: "Web",
+		platformWindows: "Windows",
+		platformAndroid: "Android",
+		noApps: "Du hast noch keine Apps."
 	},
 	appPage: {
 		statistics: "Statistiken",
