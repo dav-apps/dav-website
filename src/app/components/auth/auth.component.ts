@@ -199,7 +199,7 @@ export class AuthComponent implements OnInit {
 				const url = new URL(query.get("redirect") || "/", location.origin)
 				leavePage(
 					url.origin === location.origin
-						? url.pathname + url.search + location.hash
+						? url.pathname + url.search + (url.hash || location.hash)
 						: "/",
 					this.busy
 				)
