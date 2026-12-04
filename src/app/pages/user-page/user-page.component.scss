@@ -205,8 +205,31 @@ dav-setting {
 	gap: 24px;
 }
 
+/* the facts of a card in one box, divided by a line */
 .facts {
-	display: block;
+	margin: 0;
+	border: 1px solid rgb(var(--dav-color-outline-rgb), 0.15);
+	border-radius: 12px;
+	background-color: var(--dav-color-surface);
+}
+
+.fact {
+	padding: 10px 12px;
+}
+
+.fact + .fact {
+	border-top: 1px solid rgb(var(--dav-color-outline-rgb), 0.15);
+}
+
+.fact dt {
+	font-size: 16px;
+	color: var(--dav-color-on-surface);
+}
+
+.fact dd {
+	margin: 0;
+	font-size: 14px;
+	color: var(--dav-color-on-surface-variant);
 }
 
 .pricing-head {

@@ -231,24 +231,24 @@
 								<p>{{ locale.plans.currentPlanLead }}</p>
 							</div>
 						</div>
-						<dav-list class="facts">
-							<dav-list-item
-								size="sm"
-								[headline]="'dav ' + planName"
-								[subhead]="planStatus"
-							/>
+						<dl class="facts">
+							<div class="fact">
+								<dt>dav {{ planName }}</dt>
+								<dd>{{ planStatus }}</dd>
+							</div>
 							@if (data.periodEndDate && account.Plan !== "FREE") {
-								<dav-list-item
-									size="sm"
-									[headline]="data.periodEndDate"
-									[subhead]="
-										account.SubscriptionStatus === 'ENDING'
-											? locale.plans.subscriptionEnd
-											: locale.plans.nextPayment
-									"
-								/>
+								<div class="fact">
+									<dt>{{ data.periodEndDate }}</dt>
+									<dd>
+										{{
+											account.SubscriptionStatus === "ENDING"
+												? locale.plans.subscriptionEnd
+												: locale.plans.nextPayment
+										}}
+									</dd>
+								</div>
 							}
-						</dav-list>
+						</dl>
 						@if (account.Plan !== "FREE") {
 							<div class="card-actions">
 								<dav-button
@@ -279,19 +279,15 @@
 							</div>
 						</div>
 						@if (data.card) {
-							<dav-list class="facts">
-								<dav-list-item
-									size="sm"
-									[headline]="cardBrand + ' •••• ' + data.card.last4"
-									[subhead]="
-										locale.plans.cardExpires +
-										' ' +
-										data.card.exp_month +
-										'/' +
-										data.card.exp_year
-									"
-								/>
-							</dav-list>
+							<dl class="facts">
+								<div class="fact">
+									<dt>{{ cardBrand }} •••• {{ data.card.last4 }}</dt>
+									<dd>
+										{{ locale.plans.cardExpires }}
+										{{ data.card.exp_month }}/{{ data.card.exp_year }}
+									</dd>
+								</div>
+							</dl>
 							<div class="card-actions">
 								<dav-button
 									size="sm"
