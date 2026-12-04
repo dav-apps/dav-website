@@ -208,8 +208,6 @@ export class AuthComponent implements OnInit {
 					this.appUrl.set(url.href)
 					this.openApp()
 					this.busy.set(false)
-					// Only works for a tab that was opened by a script
-					window.close()
 				}
 			} else {
 				const url = new URL(query.get("redirect") || "/", location.origin)
