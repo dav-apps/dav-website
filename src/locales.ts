@@ -366,6 +366,10 @@ const enDefaults = {
 		signup: "Sign up",
 		loginAs: "Log in as {0}",
 		otherAccount: "or with another account",
+		appLoginDoneTitle: "You're logged in",
+		appLoginDoneDescription:
+			"You can close this tab now and go back to the app.",
+		openAppAgain: "Open the app again",
 		profileImageOf: "Profile image of {0}",
 		forgotPassword: "Forgot password?",
 		errors: {
@@ -1091,6 +1095,10 @@ const deDefaults = {
 		signup: "Registrieren",
 		loginAs: "Als {0} anmelden",
 		otherAccount: "oder mit einem anderen Konto",
+		appLoginDoneTitle: "Du bist angemeldet",
+		appLoginDoneDescription:
+			"Du kannst diesen Tab jetzt schließen und zur App zurückkehren.",
+		openAppAgain: "App erneut öffnen",
 		profileImageOf: "Profilbild von {0}",
 		forgotPassword: "Passwort vergessen?",
 		errors: {

@@ -1,5 +1,5 @@
 <section class="auth page">
-	@if (mode() === "login") {
+	@if (mode() === "login" && !appUrl()) {
 		<a class="auth-logo" routerLink="/" aria-label="dav – Home">
 			<img
 				src="/assets/images/dav-logo.png"
@@ -9,133 +9,146 @@
 			/>
 		</a>
 	}
-	<h1>{{ title }}</h1>
-	@if (mode() === "forgot") {
-		<p>{{ locale.description }}</p>
-	}
-	@if (mode() === "login" && step() !== "email") {
-		<div class="auth-email">
-			<span>{{ email.trim() }}</span>
-			<dav-button text size="sm" [disabled]="busy()" (click)="changeEmail()">{{
-				locale.changeEmail
+	@if (appUrl()) {
+		<div class="auth-done" role="status">
+			<span class="auth-done-icon" aria-hidden="true">
+				<fa-icon [icon]="faCheck" />
+			</span>
+			<h1>{{ locale.appLoginDoneTitle }}</h1>
+			<p>{{ locale.appLoginDoneDescription }}</p>
+			<dav-button text size="sm" (click)="openApp()">{{
+				locale.openAppAgain
 			}}</dav-button>
 		</div>
-	}
-	@if (error()) {
-		<div role="alert">
-			<dav-message-bar type="error">{{ error() }}</dav-message-bar>
-		</div>
-	}
-	@if (quickLogin) {
-		<button
-			type="button"
-			class="auth-account"
-			[disabled]="busy()"
-			[attr.aria-label]="locale.loginAs.replace('{0}', userFirstName)"
-			(click)="submit(true)"
-		>
-			@if (userProfileImage) {
-				<img
-					class="auth-account-image"
-					[src]="userProfileImage"
-					[alt]="locale.profileImageOf.replace('{0}', userFirstName)"
-					width="48"
-					height="48"
-				/>
-			} @else {
-				<span class="auth-account-image" aria-hidden="true">
-					<fa-icon [icon]="faUser" />
-				</span>
-			}
-			<span class="auth-account-text">
-				<span class="auth-account-name">{{
-					locale.loginAs.replace("{0}", userFirstName)
-				}}</span>
-				@if (userEmail) {
-					<span class="auth-account-email">{{ userEmail }}</span>
-				}
-			</span>
-			<fa-icon class="auth-account-arrow" [icon]="faChevronRight" />
-		</button>
-		<div class="auth-divider" role="separator">
-			<span>{{ locale.otherAccount }}</span>
-		</div>
-	}
-	<form (submit)="$event.preventDefault(); submit()" [attr.aria-busy]="busy()">
-		@if (mode() === "forgot" || (mode() === "login" && step() === "email")) {
-			<dav-textfield
-				[label]="locale.emailTextfieldLabel"
-				[placeholder]="locale.emailTextfieldPlaceholder"
-				type="email"
-				autocomplete="email"
-				[disabled]="busy()"
-				[value]="email"
-				(change)="email = value($event); error.set('')"
-				(enter)="submit()"
-			/>
+	} @else {
+		<h1>{{ title }}</h1>
+		@if (mode() === "forgot") {
+			<p>{{ locale.description }}</p>
 		}
-		@if (step() === "signup") {
-			<dav-textfield
-				[label]="signupLocale.firstNameTextfieldLabel"
-				[placeholder]="signupLocale.firstNameTextfieldPlaceholder"
-				autocomplete="given-name"
-				[disabled]="busy()"
-				[value]="firstName"
-				(change)="firstName = value($event); error.set('')"
-				(enter)="submit()"
-			/>
-		}
-		@if (mode() === "reset" || step() === "password" || step() === "signup") {
-			<dav-textfield
-				[label]="locale.passwordTextfieldLabel"
-				[placeholder]="
-					step() === 'signup'
-						? signupLocale.passwordTextfieldPlaceholder
-						: locale.passwordTextfieldPlaceholder
-				"
-				type="password"
-				[autocomplete]="
-					step() === 'password' ? 'current-password' : 'new-password'
-				"
-				[attr.required]="mode() === 'reset' ? '' : null"
-				[disabled]="busy()"
-				[value]="password"
-				(change)="password = value($event); error.set('')"
-				(enter)="submit()"
-			/>
-		}
-		@if (mode() === "reset" || step() === "signup") {
-			<dav-textfield
-				[label]="
-					step() === 'signup'
-						? signupLocale.passwordConfirmationTextfieldLabel
-						: locale.passwordConfirmationTextfieldLabel
-				"
-				type="password"
-				autocomplete="new-password"
-				[attr.required]="mode() === 'reset' ? '' : null"
-				[disabled]="busy()"
-				[value]="confirmation"
-				(change)="confirmation = value($event); error.set('')"
-				(enter)="submit()"
-			/>
-		}
-		<div class="form-actions" [class.auth-account-actions]="mode() === 'login'">
-			<div class="auth-submit">
-				<dav-button [disabled]="busy()" (click)="submit()">{{
-					actionLabel
+		@if (mode() === "login" && step() !== "email") {
+			<div class="auth-email">
+				<span>{{ email.trim() }}</span>
+				<dav-button text size="sm" [disabled]="busy()" (click)="changeEmail()">{{
+					locale.changeEmail
 				}}</dav-button>
-				@if (busy()) {
-					<dav-progress-ring aria-label="Loading" />
+			</div>
+		}
+		@if (error()) {
+			<div role="alert">
+				<dav-message-bar type="error">{{ error() }}</dav-message-bar>
+			</div>
+		}
+		@if (quickLogin) {
+			<button
+				type="button"
+				class="auth-account"
+				[disabled]="busy()"
+				[attr.aria-label]="locale.loginAs.replace('{0}', userFirstName)"
+				(click)="submit(true)"
+			>
+				@if (userProfileImage) {
+					<img
+						class="auth-account-image"
+						[src]="userProfileImage"
+						[alt]="locale.profileImageOf.replace('{0}', userFirstName)"
+						width="48"
+						height="48"
+					/>
+				} @else {
+					<span class="auth-account-image" aria-hidden="true">
+						<fa-icon [icon]="faUser" />
+					</span>
+				}
+				<span class="auth-account-text">
+					<span class="auth-account-name">{{
+						locale.loginAs.replace("{0}", userFirstName)
+					}}</span>
+					@if (userEmail) {
+						<span class="auth-account-email">{{ userEmail }}</span>
+					}
+				</span>
+				<fa-icon class="auth-account-arrow" [icon]="faChevronRight" />
+			</button>
+			<div class="auth-divider" role="separator">
+				<span>{{ locale.otherAccount }}</span>
+			</div>
+		}
+		<form (submit)="$event.preventDefault(); submit()" [attr.aria-busy]="busy()">
+			@if (mode() === "forgot" || (mode() === "login" && step() === "email")) {
+				<dav-textfield
+					[label]="locale.emailTextfieldLabel"
+					[placeholder]="locale.emailTextfieldPlaceholder"
+					type="email"
+					autocomplete="email"
+					[disabled]="busy()"
+					[value]="email"
+					(change)="email = value($event); error.set('')"
+					(enter)="submit()"
+				/>
+			}
+			@if (step() === "signup") {
+				<dav-textfield
+					[label]="signupLocale.firstNameTextfieldLabel"
+					[placeholder]="signupLocale.firstNameTextfieldPlaceholder"
+					autocomplete="given-name"
+					[disabled]="busy()"
+					[value]="firstName"
+					(change)="firstName = value($event); error.set('')"
+					(enter)="submit()"
+				/>
+			}
+			@if (mode() === "reset" || step() === "password" || step() === "signup") {
+				<dav-textfield
+					[label]="locale.passwordTextfieldLabel"
+					[placeholder]="
+						step() === 'signup'
+							? signupLocale.passwordTextfieldPlaceholder
+							: locale.passwordTextfieldPlaceholder
+					"
+					type="password"
+					[autocomplete]="
+						step() === 'password' ? 'current-password' : 'new-password'
+					"
+					[attr.required]="mode() === 'reset' ? '' : null"
+					[disabled]="busy()"
+					[value]="password"
+					(change)="password = value($event); error.set('')"
+					(enter)="submit()"
+				/>
+			}
+			@if (mode() === "reset" || step() === "signup") {
+				<dav-textfield
+					[label]="
+						step() === 'signup'
+							? signupLocale.passwordConfirmationTextfieldLabel
+							: locale.passwordConfirmationTextfieldLabel
+					"
+					type="password"
+					autocomplete="new-password"
+					[attr.required]="mode() === 'reset' ? '' : null"
+					[disabled]="busy()"
+					[value]="confirmation"
+					(change)="confirmation = value($event); error.set('')"
+					(enter)="submit()"
+				/>
+			}
+			<div class="form-actions" [class.auth-account-actions]="mode() === 'login'">
+				<div class="auth-submit">
+					<dav-button [disabled]="busy()" (click)="submit()">{{
+						actionLabel
+					}}</dav-button>
+					@if (busy()) {
+						<dav-progress-ring aria-label="Loading" />
+					}
+				</div>
+				@if (step() === "password") {
+					<dav-link-button
+						url="/forgot-password"
+						[target]="appLogin ? '_blank' : '_self'"
+						>{{ locale.forgotPassword }}</dav-link-button
+					>
 				}
 			</div>
-			@if (step() === "password") {
-				<dav-link-button
-					url="/forgot-password"
-					[target]="appLogin ? '_blank' : '_self'"
-					>{{ locale.forgotPassword }}</dav-link-button
-				>
-			}
-		</div>
-	</form>
+		</form>
+	}
 </section>

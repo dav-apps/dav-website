@@ -8,7 +8,7 @@ import {
 } from "@angular/core"
 import { ActivatedRoute, RouterLink } from "@angular/router"
 import { FaIconComponent } from "@fortawesome/angular-fontawesome"
-import { faChevronRight, faUser } from "@fortawesome/pro-regular-svg-icons"
+import { faCheck, faChevronRight, faUser } from "@fortawesome/pro-regular-svg-icons"
 import {
 	errorText,
 	fieldValue,
@@ -33,7 +33,10 @@ export class AuthComponent implements OnInit {
 	readonly step = signal<"email" | "password" | "signup" | null>(null)
 	readonly busy = signal(false)
 	readonly error = signal("")
+	/** The URL with the access token of an app with its own scheme, which the page stays open after */
+	readonly appUrl = signal("")
 	readonly value = fieldValue
+	readonly faCheck = faCheck
 	readonly faChevronRight = faChevronRight
 	readonly faUser = faUser
 	firstName = ""
@@ -98,6 +101,10 @@ export class AuthComponent implements OnInit {
 					: this.mode() === "forgot"
 						? this.locale.send
 						: this.locale.save
+	}
+
+	openApp() {
+		location.href = this.appUrl()
 	}
 
 	changeEmail() {
@@ -194,7 +201,16 @@ export class AuthComponent implements OnInit {
 				)
 					throw new Error("Invalid redirect URL")
 				url.searchParams.set("accessToken", result.accessToken)
-				leavePage(url.href, this.busy)
+				if (["http:", "https:"].includes(url.protocol)) {
+					leavePage(url.href, this.busy)
+				} else {
+					// The browser hands an app scheme over to the app and stays on this page
+					this.appUrl.set(url.href)
+					this.openApp()
+					this.busy.set(false)
+					// Only works for a tab that was opened by a script
+					window.close()
+				}
 			} else {
 				const url = new URL(query.get("redirect") || "/", location.origin)
 				leavePage(

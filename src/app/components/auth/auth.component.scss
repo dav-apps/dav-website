@@ -160,3 +160,33 @@
 	flex: 1;
 	border-top: 1px solid var(--dav-color-outline-variant);
 }
+
+/* shown after a login from an app with its own scheme, as the browser stays on this page */
+.auth-done {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	text-align: center;
+}
+
+.auth-done h1 {
+	margin: 8px 0 0;
+}
+
+.auth-done p {
+	margin: 0 0 8px;
+	color: var(--dav-color-on-surface-variant);
+}
+
+.auth-done-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 64px;
+	height: 64px;
+	border-radius: 50%;
+	font-size: 28px;
+	color: var(--dav-color-primary);
+	background: rgb(var(--dav-color-primary-rgb), 0.12);
+}
