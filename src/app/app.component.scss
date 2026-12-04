@@ -77,6 +77,15 @@ main {
 	display: inline-block;
 }
 
+/* only the logo, smaller */
+.site-footer.simple {
+	padding: 32px 20px 40px;
+}
+
+.site-footer.simple .footer-logo {
+	width: 120px;
+}
+
 .footer-logo {
 	display: block;
 	width: 200px;

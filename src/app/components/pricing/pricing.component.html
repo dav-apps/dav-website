@@ -1,187 +1,83 @@
-<div class="pricing-comparison">
-	<table>
-		<thead>
-			<tr>
-				<th scope="col">
-					<span class="visually-hidden">{{
-						locale.onlineStorage
+@let l = locale;
+<div class="plans">
+	@for (plan of plans; track plan.value) {
+		@let current = selectable() && currentPlan() === plan.value;
+		<dav-card
+			class="plan"
+			[class.featured]="plan.key === 'plus'"
+			[class.current]="current"
+		>
+			<div class="plan-body">
+				<div class="plan-head">
+					<h3>{{ plan.name }}</h3>
+					@if (current) {
+						<dav-badge size="sm">{{ planLocale.currentPlan }}</dav-badge>
+					} @else if (plan.key === "plus") {
+						<dav-badge size="sm" tonal>{{ l.popular }}</dav-badge>
+					}
+				</div>
+				<p class="tagline">{{ l[plan.key].tagline }}</p>
+
+				<div class="price">
+					<span class="amount">{{ l[plan.key].amount }}</span>
+					<span class="period">{{
+						plan.key === "free" ? l.forever : l.perMonth
 					}}</span>
-				</th>
-				@for (plan of plans; track plan.value; let index = $index) {
-					<th scope="col">
-						<span class="plan-name">{{ plan.name }}</span
-						><span class="plan-price">{{
-							index === 0
-								? "0 €"
-								: index === 1
-									? locale.plus.price
-									: locale.pro.price
-						}}</span>
-					</th>
-				}
-			</tr>
-		</thead>
-		<tbody>
-			<tr>
-				<th scope="row">{{ locale.onlineStorage }}</th>
-				<td>{{ locale.free.storage }}</td>
-				<td>{{ locale.plus.storage }}</td>
-				<td>{{ locale.pro.storage }}</td>
-			</tr>
-			@for (
-				feature of [locale.accessData, locale.noAds];
-				track feature
-			) {
-				<tr>
-					<th scope="row">{{ feature }}</th>
-					<td>✓</td>
-					<td>✓</td>
-					<td>✓</td>
-				</tr>
-			}
-			<tr class="feature-group">
-				<th colspan="4">Storyline</th>
-			</tr>
-			@for (
-				feature of [
-					locale.storyline.articleSummariesFeature,
-					locale.storyline.realTimeUpdatesFeature,
-					locale.storyline.feedPersonalizationFeature
-				];
-				track feature
-			) {
-				<tr>
-					<th scope="row">{{ feature }}</th>
-					<td>—</td>
-					<td>✓</td>
-					<td>✓</td>
-				</tr>
-			}
-			<tr class="feature-group">
-				<th colspan="4">PocketLib</th>
-			</tr>
-			<tr>
-				<th scope="row">{{ locale.pocketlib.freeShipping }}</th>
-				<td>—</td>
-				<td>—</td>
-				<td>✓</td>
-			</tr>
-			<tr class="feature-group">
-				<th colspan="4">UniversalSoundboard</th>
-			</tr>
-			@for (
-				feature of [
-					locale.universalsoundboard.outputDeviceFeature,
-					locale.universalsoundboard.hotkeyFeature
-				];
-				track feature
-			) {
-				<tr>
-					<th scope="row">{{ feature }}</th>
-					<td>—</td>
-					<td>✓</td>
-					<td>✓</td>
-				</tr>
-			}
-			<tr>
-				<td></td>
-				@for (plan of plans; track plan.value) {
-					<td>
-						@if (selectable()) {
-							<dav-button
-								[disabled]="currentPlan() === plan.value"
-								(click)="choose.emit(plan.value)"
-								>{{
-									currentPlan() === plan.value
-										? store.locale().userPage.plans.currentPlan
-										: store.locale().userPage.plans.edit
-								}}</dav-button
-							>
-						} @else {
-							@if (store.user()) {
-								<dav-link-button url="/user#plans" target="_self">{{
-									store.locale().userPage.plans.edit
-								}}</dav-link-button>
-							} @else {
-								<dav-button (click)="signup()">{{
-									store.locale().navbarComponent.signup
-								}}</dav-button>
-							}
+				</div>
+
+				<div class="storage">
+					<span class="storage-value">{{ l[plan.key].storage }}</span>
+					<span>{{ l.onlineStorage }}</span>
+				</div>
+
+				<div class="plan-action">
+					@if (selectable()) {
+						<dav-button
+							[tonal]="plan.key !== 'plus'"
+							[disabled]="current"
+							(click)="choose.emit(plan.value)"
+							>{{
+								current ? planLocale.currentPlan : l.choose
+							}}</dav-button
+						>
+					} @else if (store.user()) {
+						<dav-button
+							[tonal]="plan.key !== 'plus'"
+							(click)="openUserPlans()"
+							>{{ l.choose }}</dav-button
+						>
+					} @else {
+						<dav-button
+							[tonal]="plan.key !== 'plus'"
+							(click)="signup()"
+							>{{ l.getStarted }}</dav-button
+						>
+					}
+				</div>
+
+				<div class="features">
+					@for (group of groups; track $index) {
+						@if (group.app) {
+							<div class="group-head">
+								<img [src]="group.icon" alt="" width="20" height="20" />
+								<span>{{ group.app }}</span>
+							</div>
 						}
-					</td>
-				}
-			</tr>
-		</tbody>
-	</table>
-</div>
-<div class="pricing-grid pricing-mobile">
-	@for (plan of plans; track plan.name; let index = $index) {
-		<dav-card [headline]="plan.name">
-			<p class="price">
-				{{
-					index === 0
-						? "0 €"
-						: index === 1
-							? locale.plus.price
-							: locale.pro.price
-				}}
-			</p>
-			<p class="storage">
-				{{
-					index === 0
-						? locale.free.storage
-						: index === 1
-							? locale.plus.storage
-							: locale.pro.storage
-				}}
-			</p>
-			<p>{{ locale.onlineStorage }}</p>
-			<ul class="features">
-				<li>{{ locale.accessData }}</li>
-				<li>{{ locale.noAds }}</li>
-			</ul>
-			@if (index > 0) {
-				<h3>Storyline</h3>
-				<ul class="features">
-					<li>{{ locale.storyline.articleSummariesFeature }}</li>
-					<li>{{ locale.storyline.realTimeUpdatesFeature }}</li>
-					<li>{{ locale.storyline.feedPersonalizationFeature }}</li>
-				</ul>
-				<h3>UniversalSoundboard</h3>
-				<ul class="features">
-					<li>
-						{{ locale.universalsoundboard.outputDeviceFeature }}
-					</li>
-					<li>{{ locale.universalsoundboard.hotkeyFeature }}</li>
-				</ul>
-			}
-			@if (index === 2) {
-				<h3>PocketLib</h3>
-				<ul class="features">
-					<li>{{ locale.pocketlib.freeShipping }}</li>
-				</ul>
-			}
-			@if (selectable()) {
-				<dav-button
-					[disabled]="currentPlan() === plan.value"
-					(click)="choose.emit(plan.value)"
-					>{{
-						currentPlan() === plan.value
-							? store.locale().userPage.plans.currentPlan
-							: store.locale().userPage.plans.edit
-					}}</dav-button
-				>
-			} @else {
-				@if (store.user()) {
-					<dav-link-button url="/user#plans" target="_self">{{
-						store.locale().userPage.plans.edit
-					}}</dav-link-button>
-				} @else {
-					<dav-button (click)="signup()">{{
-						store.locale().navbarComponent.signup
-					}}</dav-button>
-				}
-			}
+						<ul>
+							@for (feature of group.features; track $index) {
+								@let included = feature.plans.includes(plan.key);
+								<li [class.excluded]="!included">
+									<fa-icon [icon]="included ? faCheck : faMinus" />
+									<span>{{ feature.label(l) }}</span>
+									<span class="visually-hidden">{{
+										included ? l.included : l.notIncluded
+									}}</span>
+								</li>
+							}
+						</ul>
+					}
+				</div>
+			</div>
 		</dav-card>
 	}
 </div>

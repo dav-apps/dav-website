@@ -6,12 +6,7 @@
 	[class.background-visible]="navigationBackgroundVisible()"
 >
 	<nav class="navigation" aria-label="Main navigation">
-		<a
-			routerLink="/"
-			class="brand"
-			aria-label="dav – Home"
-			>dav</a
-		>
+		<a routerLink="/" class="brand" aria-label="dav – Home">dav</a>
 		<div class="navigation-actions">
 			@if (store.user(); as user) {
 				<app-account-menu [user]="user" />
@@ -36,7 +31,7 @@
 </header>
 <main id="main" tabindex="-1"><router-outlet /></main>
 @if (showFooter()) {
-	<footer class="site-footer">
+	<footer class="site-footer" [class.simple]="!fullFooter()">
 		<a routerLink="/" aria-label="dav – Home">
 			<img
 				class="footer-logo footer-logo-light"
@@ -55,17 +50,19 @@
 				loading="lazy"
 			/>
 		</a>
-		<div class="footer-links">
-			<dav-link-button url="https://blog.dav-apps.tech" target="_blank"
-				>Blog</dav-link-button
-			>
-			<dav-link-button url="/contact" target="_self">{{
-				store.locale().footerComponent.contact
-			}}</dav-link-button>
-			<dav-link-button url="/privacy" target="_self">{{
-				store.locale().footerComponent.privacy
-			}}</dav-link-button>
-		</div>
-		<p>Copyright © {{ year }}</p>
+		@if (fullFooter()) {
+			<div class="footer-links">
+				<dav-link-button url="https://blog.dav-apps.tech" target="_blank"
+					>Blog</dav-link-button
+				>
+				<dav-link-button url="/contact" target="_self">{{
+					store.locale().footerComponent.contact
+				}}</dav-link-button>
+				<dav-link-button url="/privacy" target="_self">{{
+					store.locale().footerComponent.privacy
+				}}</dav-link-button>
+			</div>
+			<p>Copyright © {{ year }}</p>
+		}
 	</footer>
 }

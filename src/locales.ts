@@ -603,22 +603,34 @@ const enDefaults = {
 		},
 		pricing: {
 			free: {
-				storage: "2 GB"
+				storage: "2 GB",
+				amount: "0 €",
+				tagline: "Everything you need to get started"
 			},
 			plus: {
 				price: "3 € per month",
-				storage: "15 GB"
+				storage: "15 GB",
+				amount: "3 €",
+				tagline: "More storage and extra features in the apps"
 			},
 			pro: {
 				price: "10 € per month",
-				storage: "50 GB"
+				storage: "50 GB",
+				amount: "10 €",
+				tagline: "Everything dav has to offer"
 			},
+			popular: "Popular",
+			perMonth: "per month",
+			forever: "forever",
+			choose: "Choose plan",
+			getStarted: "Get started",
+			included: "included",
+			notIncluded: "not included",
 			onlineStorage: "Online storage",
 			accessData: "Access your data on any device",
 			noAds: "No ads",
 			storyline: {
 				articleSummariesFeature: "Smart Article Summaries",
-				realTimeUpdatesFeature: "Real-time Updates",
 				feedPersonalizationFeature: "Enhanced Feed-Personalization"
 			},
 			pocketlib: {
@@ -1272,22 +1284,34 @@ const deDefaults = {
 		},
 		pricing: {
 			free: {
-				storage: "2 GB"
+				storage: "2 GB",
+				amount: "0 €",
+				tagline: "Alles, was du für den Start brauchst"
 			},
 			plus: {
 				storage: "15 GB",
-				price: "3 € pro Monat"
+				price: "3 € pro Monat",
+				amount: "3 €",
+				tagline: "Mehr Speicher und Extras in den Apps"
 			},
 			pro: {
 				storage: "50 GB",
-				price: "10 € pro Monat"
+				price: "10 € pro Monat",
+				amount: "10 €",
+				tagline: "Alles, was dav zu bieten hat"
 			},
+			popular: "Beliebt",
+			perMonth: "pro Monat",
+			forever: "für immer",
+			choose: "Abo wählen",
+			getStarted: "Jetzt loslegen",
+			included: "enthalten",
+			notIncluded: "nicht enthalten",
 			onlineStorage: "Online-Speicher",
 			accessData: "Zugriff auf deine Daten von jedem Gerät",
 			noAds: "Keine Werbung",
 			storyline: {
 				articleSummariesFeature: "Prägnante Artikelzusammenfassungen",
-				realTimeUpdatesFeature: "Echtzeit-Updates",
 				feedPersonalizationFeature:
 					"Optimierte Personalisierung deines Feeds"
 			},

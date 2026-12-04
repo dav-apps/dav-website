@@ -35,6 +35,7 @@ export class AppComponent {
 		[
 			"start-page",
 			"user-start-page",
+			"user-page",
 			"pricing-page",
 			"contact-page",
 			"privacy-page",
@@ -46,6 +47,9 @@ export class AppComponent {
 			this.store.page()?.name ?? ""
 		)
 	)
+
+	/** Only the start page for logged-out visitors shows the links and the copyright */
+	readonly fullFooter = computed(() => this.store.page()?.name === "start-page")
 
 	constructor() {
 		const destroy = inject(DestroyRef)

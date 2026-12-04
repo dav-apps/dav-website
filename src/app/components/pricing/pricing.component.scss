@@ -1,59 +1,169 @@
-.pricing-grid {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 24px;
-	margin: 28px 0;
-}
-
-.pricing-comparison {
-	margin: 28px auto;
-	max-width: 1000px;
-}
-
-.pricing-comparison table {
-	width: 100%;
-	border-collapse: collapse;
-}
-
-.pricing-comparison th {
-	text-align: left;
-	font-weight: 400;
-}
-
-.pricing-comparison th,
-.pricing-comparison td {
-	padding: 14px 16px;
-	border-bottom: 1px solid var(--dav-color-outline-variant);
-}
-
-.pricing-comparison td,
-.pricing-comparison thead th {
-	text-align: center;
-}
-
-.pricing-comparison .feature-group th {
-	padding-top: 30px;
-	font-size: 24px;
-	font-weight: 300;
-}
-
-.plan-name,
-.plan-price {
+:host {
 	display: block;
 }
 
-.plan-name {
+/* Three plan cards next to each other, stacked on small screens */
+.plans {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	align-items: stretch;
+	gap: 24px;
+	margin: 32px 0;
+}
+
+@media (max-width: 900px) {
+	.plans {
+		grid-template-columns: minmax(0, 1fr);
+		max-width: 520px;
+		margin-inline: auto;
+	}
+}
+
+/* the inner card inherits the width, so it fills the column like the border */
+.plan {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border-radius: 16px;
+}
+
+/* Plus is highlighted with a primary border */
+.plan.featured {
+	border-radius: 16px;
+	box-shadow:
+		0 0 0 2px var(--dav-color-primary),
+		0 16px 36px rgb(var(--dav-color-palette-primary30-rgb), 0.14);
+}
+
+.plan.current:not(.featured) {
+	box-shadow: 0 0 0 2px var(--dav-color-outline);
+}
+
+.plan-body {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	height: 100%;
+	padding: 12px;
+	text-align: left;
+}
+
+.plan-head {
+	display: flex;
+	min-height: 32px;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.plan-head h3 {
+	margin: 0;
+	font-family: var(--dav-font-heading);
 	font-size: 26px;
-	margin-bottom: 8px;
+	font-weight: 700;
+	letter-spacing: -0.015em;
 }
 
-.plan-price {
-	font-size: 16px;
-	font-weight: 300;
+.tagline {
+	margin: -12px 0 0;
+	min-height: 2.8em;
+	font-size: 15px;
+	color: var(--dav-color-on-surface-variant);
 }
 
-.pricing-mobile {
-	display: none;
+.price {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+}
+
+.amount {
+	font-family: var(--dav-font-heading);
+	font-size: 44px;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: -0.02em;
+}
+
+.period {
+	font-size: 15px;
+	color: var(--dav-color-on-surface-variant);
+}
+
+/* storage as a highlighted fact */
+.storage {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	padding: 12px 16px;
+	border-radius: 12px;
+	font-size: 15px;
+	background: rgb(var(--dav-color-primary-rgb), 0.08);
+}
+
+.storage-value {
+	font-size: 20px;
+	font-weight: 700;
+	color: var(--dav-color-primary);
+}
+
+.plan-action dav-button {
+	display: block;
+	width: 100%;
+}
+
+.features {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding-top: 20px;
+	border-top: 1px solid var(--dav-color-outline-variant);
+}
+
+.group-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 12px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+/* the outline keeps dark app icons visible in the dark theme */
+.group-head img {
+	border-radius: 5px;
+	box-shadow: 0 0 0 1px var(--dav-color-outline-variant);
+}
+
+.features ul {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.features li {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	font-size: 15px;
+}
+
+.features li fa-icon {
+	flex-shrink: 0;
+	width: 16px;
+	color: var(--dav-color-primary);
+}
+
+.features li.excluded {
+	color: var(--dav-color-on-surface-variant);
+	opacity: 0.6;
+}
+
+.features li.excluded fa-icon {
+	color: inherit;
 }
 
 .visually-hidden {
@@ -66,54 +176,4 @@
 	clip-path: inset(50%);
 	white-space: nowrap;
 	border: 0;
-}
-
-.pricing-grid dav-card {
-	--dav-color-surface-container-rgb: var(
-		--dav-color-surface-container-low-rgb
-	);
-}
-
-.pricing-grid .price {
-	color: var(--dav-color-on-surface-variant);
-	min-height: 24px;
-}
-
-.pricing-grid .storage {
-	font-size: 2rem;
-	margin: 20px 0 0;
-}
-
-.features {
-	list-style: none;
-	padding: 0;
-}
-
-.features li {
-	position: relative;
-	padding-left: 22px;
-	margin: 12px 0;
-}
-
-.features li::before {
-	content: "✓";
-	position: absolute;
-	left: 0;
-	color: var(--dav-color-primary);
-}
-
-@media (max-width: 850px) {
-	.pricing-comparison {
-		display: none;
-	}
-
-	.pricing-mobile {
-		display: grid;
-	}
-
-	.pricing-grid {
-		grid-template-columns: 1fr;
-		max-width: 520px;
-		margin-inline: auto;
-	}
 }
