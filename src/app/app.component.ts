@@ -34,6 +34,7 @@ export class AppComponent {
 	readonly showFooter = computed(() =>
 		[
 			"start-page",
+			"user-start-page",
 			"pricing-page",
 			"contact-page",
 			"privacy-page",

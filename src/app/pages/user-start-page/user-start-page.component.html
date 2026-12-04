@@ -36,10 +36,13 @@
 	}
 
 	@if (moreApps.length) {
-		<div class="section-head">
-			<h2>{{ locale.moreAppsTitle }}</h2>
-			<p>{{ locale.moreAppsLead }}</p>
-		</div>
+		<!-- without own apps, the other apps follow the greeting directly -->
+		@if (apps.length) {
+			<div class="section-head">
+				<h2>{{ locale.moreAppsTitle }}</h2>
+				<p>{{ locale.moreAppsLead }}</p>
+			</div>
+		}
 		<div class="app-grid">
 			@for (app of moreApps; track app.key) {
 				<ng-container
