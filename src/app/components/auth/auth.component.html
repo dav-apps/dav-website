@@ -95,9 +95,11 @@
 				}
 			</div>
 			@if (step() === "password") {
-				<dav-link-button url="/forgot-password" target="_self">{{
-					locale.forgotPassword
-				}}</dav-link-button>
+				<dav-link-button
+					url="/forgot-password"
+					[target]="appLogin ? '_blank' : '_self'"
+					>{{ locale.forgotPassword }}</dav-link-button
+				>
 			}
 		</div>
 	</form>

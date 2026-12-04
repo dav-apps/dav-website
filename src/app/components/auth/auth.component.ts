@@ -7,7 +7,14 @@ import {
 	signal
 } from "@angular/core"
 import { ActivatedRoute, RouterLink } from "@angular/router"
-import { errorText, fieldValue, leavePage, PageStore } from "../../page-data"
+import {
+	errorText,
+	fieldValue,
+	getUserAgentModel,
+	getUserAgentPlatform,
+	leavePage,
+	PageStore
+} from "../../page-data"
 
 @Component({
 	selector: "app-auth",
@@ -40,6 +47,10 @@ export class AuthComponent implements OnInit {
 			: this.mode() === "forgot"
 				? l.forgotPasswordPage
 				: l.passwordResetPage
+	}
+	/** Whether the page was opened by an app to create a session for it */
+	get appLogin() {
+		return this.route.snapshot.queryParamMap.has("redirectUrl")
 	}
 	get signupLocale(): any {
 		return this.store.locale().signupPage
@@ -135,8 +146,8 @@ export class AuthComponent implements OnInit {
 				apiKey: query.get("apiKey") || undefined,
 				id: Number(query.get("userId")),
 				passwordConfirmationToken: query.get("passwordConfirmationToken"),
-				deviceName: null,
-				deviceOs: navigator.userAgent
+				deviceName: await getUserAgentModel(),
+				deviceOs: await getUserAgentPlatform()
 			})
 			if (this.mode() === "forgot") {
 				leavePage("/?message=passwordReset", this.busy)
@@ -149,14 +160,11 @@ export class AuthComponent implements OnInit {
 			const callback = query.get("redirectUrl")
 			if (callback) {
 				const url = new URL(callback)
+				// Apps may use their own schemes (e.g. ms-app:), so only block the ones that run code
 				if (
-					![
-						"https:",
-						"http:",
-						"pocketlib:",
-						"calendo:",
-						"universalsoundboard:"
-					].includes(url.protocol)
+					["javascript:", "data:", "vbscript:", "blob:"].includes(
+						url.protocol
+					)
 				)
 					throw new Error("Invalid redirect URL")
 				url.searchParams.set("accessToken", result.accessToken)

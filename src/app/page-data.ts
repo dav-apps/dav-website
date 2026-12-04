@@ -154,3 +154,31 @@ export function errorText(error: any, locale: any): string {
 			.join(" ") || locale.misc.messages.errorMessage
 	)
 }
+
+/** The device model from the User-Agent Client Hints, if the browser provides it */
+export async function getUserAgentModel(): Promise<string | null> {
+	const data = (navigator as any).userAgentData
+	if (!data) return null
+	try {
+		const { model } = await data.getHighEntropyValues(["model"])
+		return model || null
+	} catch {
+		return null
+	}
+}
+
+/** The platform with its version from the User-Agent Client Hints, e.g. "Windows 15.0.0" */
+export async function getUserAgentPlatform(): Promise<string | null> {
+	const data = (navigator as any).userAgentData
+	if (!data) return null
+	try {
+		const { platform, platformVersion } = await data.getHighEntropyValues([
+			"platform",
+			"platformVersion"
+		])
+		if (!platform) return null
+		return platformVersion ? `${platform} ${platformVersion}` : platform
+	} catch {
+		return null
+	}
+}
