@@ -315,7 +315,10 @@
 			<app-pricing
 				[selectable]="true"
 				[currentPlan]="account.Plan"
-				(choose)="pendingPlan.set($event)"
+				[ending]="account.SubscriptionStatus === 'ENDING'"
+				[busy]="busy()"
+				[loadingPlan]="choosingPlan()"
+				(choose)="choosePlan($event)"
 			/>
 		</div>
 	}
@@ -323,7 +326,7 @@
 
 <dav-dialog
 	[visible]="pendingPlan() !== null"
-	[headline]="locale.plans.edit"
+	[headline]="planDialog.header"
 	[primaryButtonText]="locale.continue"
 	[defaultButtonText]="locale.cancel"
 	[loading]="busy()"
@@ -331,15 +334,7 @@
 	(defaultButtonClick)="pendingPlan.set(null)"
 	(dismiss)="pendingPlan.set(null)"
 >
-	<p>
-		{{
-			pendingPlan() === "PRO"
-				? locale.plans.changePlanDialog.upgradeProDescription
-				: pendingPlan() === "PLUS"
-					? locale.plans.changePlanDialog.downgradePlusDescription
-					: locale.plans.cancelSubscription
-		}}
-	</p>
+	<p>{{ planDialog.description }}</p>
 </dav-dialog>
 <dav-dialog
 	[visible]="cropVisible()"

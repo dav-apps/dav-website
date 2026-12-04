@@ -37,6 +37,11 @@ export class PricingComponent {
 	/** Shows buttons to change the plan, on the user page */
 	readonly selectable = input(false)
 	readonly currentPlan = input("FREE")
+	/** The subscription ends, choosing Free again would change nothing */
+	readonly ending = input(false)
+	readonly busy = input(false)
+	/** The plan whose button shows a progress ring */
+	readonly loadingPlan = input<string>(null)
 	readonly choose = output<string>()
 	readonly faCheck = faCheck
 	readonly faMinus = faMinus

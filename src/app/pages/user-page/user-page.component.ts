@@ -47,12 +47,17 @@ export class UserPageComponent {
 	readonly error = signal("")
 	readonly success = signal("")
 	readonly pendingPlan = signal<string>(null)
+	/** Keeps the texts of the dialog while it closes */
+	private dialogPlan: string = null
+	/** The plan whose checkout is being opened, its button shows a progress ring */
+	readonly choosingPlan = signal<string>(null)
 	readonly cropVisible = signal(false)
 	readonly cropContainer =
 		viewChild<ElementRef<HTMLDivElement>>("cropContainer")
 	readonly value = fieldValue
 	readonly user = signal<any>({ ...this.store.page().data.user })
 	private cropper: Cropper
+	private destroyed = false
 	private imageUrl = ""
 	firstName = this.user().FirstName || ""
 	email = ""
@@ -109,11 +114,25 @@ export class UserPageComponent {
 	constructor() {
 		const route = inject(ActivatedRoute)
 		const destroy = inject(DestroyRef)
-		const sub = route.fragment.subscribe(fragment =>
-			this.section.set(fragment === "plans" ? "plans" : "general")
-		)
+		// The server renders the general tab as active, it does not know the
+		// hash. Lit keeps that markup while it hydrates the tab bar items, so
+		// the section follows the hash only after they have hydrated.
+		const host: HTMLElement = inject(ElementRef).nativeElement
+		afterNextRender(async () => {
+			await customElements.whenDefined("dav-tab-bar-item")
+			await Promise.all(
+				[...host.querySelectorAll<any>("dav-tab-bar-item")].map(
+					item => item.updateComplete
+				)
+			)
+			if (this.destroyed) return
+			const sub = route.fragment.subscribe(fragment =>
+				this.section.set(fragment === "plans" ? "plans" : "general")
+			)
+			destroy.onDestroy(() => sub.unsubscribe())
+		})
 		destroy.onDestroy(() => {
-			sub.unsubscribe()
+			this.destroyed = true
 			this.clearCrop()
 		})
 		// success messages are shown as a toast at the bottom of the window
@@ -203,11 +222,43 @@ export class UserPageComponent {
 			)
 		})
 	}
-	confirmPlan() {
-		const plan = this.pendingPlan()
-		if (!plan) return
+	/** Texts of the dialog that confirms the change to the pending plan */
+	get planDialog(): { header: string; description: string } {
+		const d = this.locale.plans.changePlanDialog
+		switch (this.pendingPlan() ?? this.dialogPlan) {
+			case "PRO":
+				return {
+					header: d.upgradeProHeader,
+					description: d.upgradeProDescription
+				}
+			case "PLUS":
+				return {
+					header: d.downgradePlusHeader,
+					description: d.downgradePlusDescription
+				}
+			default:
+				return {
+					header: d.downgradeFreeHeader,
+					description: d.downgradeFreeDescription.replace(
+						"{0}",
+						this.data.periodEndDate || ""
+					)
+				}
+		}
+	}
+
+	/**
+	 * Users on the free plan go straight to the Stripe checkout,
+	 * a change of an existing subscription is confirmed in a dialog first
+	 */
+	choosePlan(plan: string) {
+		if (this.user().Plan !== "FREE") {
+			this.dialogPlan = plan
+			return this.pendingPlan.set(plan)
+		}
+		this.choosingPlan.set(plan)
 		return this.action(async () => {
-			if (this.user().Plan === "FREE" && plan !== "FREE") {
+			try {
 				const result = await this.store.request(
 					"POST",
 					"/api/checkout_session",
@@ -218,12 +269,46 @@ export class UserPageComponent {
 					}
 				)
 				leavePage(result.url, this.busy)
-			} else {
-				await this.store.request("PUT", "/api/subscription", { plan })
-				leavePage("/user#plans", this.busy)
+				return "leaving"
+			} catch (error) {
+				this.choosingPlan.set(null)
+				throw error
 			}
-			return "leaving"
 		})
+	}
+
+	/**
+	 * Changes the subscription in place. Stripe reports the change to the dav
+	 * API with a webhook, so a reload could still show the old plan.
+	 */
+	async confirmPlan() {
+		const plan = this.pendingPlan()
+		if (!plan) return
+		await this.action(async () => {
+			await this.store.request("PUT", "/api/subscription", { plan })
+			if (plan === "FREE") {
+				this.user.update(user => ({
+					...user,
+					SubscriptionStatus: "ENDING"
+				}))
+				this.success.set(
+					this.locale.plans.cancelSubscriptionSuccessMessage.replace(
+						"{0}",
+						this.data.periodEndDate || ""
+					)
+				)
+			} else {
+				this.user.update(user => ({
+					...user,
+					Plan: plan,
+					SubscriptionStatus: "ACTIVE"
+				}))
+				this.success.set(this.locale.plans.changePlanSuccessMessage)
+			}
+			this.store.user.set(this.user())
+		})
+		// an error is shown on the page, behind the dialog it could not be seen
+		this.pendingPlan.set(null)
 	}
 
 	async selectImage(event: Event) {

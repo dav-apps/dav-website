@@ -107,8 +107,16 @@
 	color: var(--dav-color-primary);
 }
 
+.plan-action {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
 .plan-action dav-button {
 	display: block;
+	flex: 1;
+	min-width: 0;
 	width: 100%;
 }
 

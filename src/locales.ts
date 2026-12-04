@@ -29,7 +29,8 @@ const enDefaults = {
 		cloudText:
 			"Your data is backed up – a new device is ready to go in minutes.",
 		loginTitle: "One login for everything",
-		loginText: "No password chaos: your dav Account opens every app on the platform.",
+		loginText:
+			"No password chaos: your dav Account opens every app on the platform.",
 		plansTitle: "More with Plus & Pro",
 		plansText:
 			"With dav Pro you get all books in the PocketLib Store and every feature.",
@@ -51,7 +52,7 @@ const enDefaults = {
 		openApp: "Open",
 		tryApp: "Try it",
 		moreAppsTitle: "More apps",
-		moreAppsLead: "Your dav Account works here as well – just log in.",
+		moreAppsLead: "Your dav Account works here as well – just log in."
 	},
 	contactPage: {
 		title: "Contact",
@@ -133,12 +134,14 @@ const enDefaults = {
 		notificationsText:
 			"Turn on notifications for a publisher and never miss a new article from them.",
 		bookmarksTitle: "Bookmarks",
-		bookmarksText: "Save articles for later and read them whenever you have time.",
+		bookmarksText:
+			"Save articles for later and read them whenever you have time.",
 		syncTitle: "Synced on every device",
 		syncText:
 			"Log in with your dav Account to sync your feed and preferences across all your devices.",
 		galleryTitle: "A look inside",
-		galleryLead: "From your feed to your favourite sites – this is what Storyline looks like.",
+		galleryLead:
+			"From your feed to your favourite sites – this is what Storyline looks like.",
 		galleryPrevious: "Previous screenshot",
 		galleryNext: "Next screenshot",
 		screenshotAlts: [
@@ -177,7 +180,8 @@ const enDefaults = {
 		syncText:
 			"Log in with your dav Account to use the same soundboard on all your devices.",
 		galleryTitle: "A look inside",
-		galleryLead: "From all your sounds to your own categories – this is what UniversalSoundboard looks like.",
+		galleryLead:
+			"From all your sounds to your own categories – this is what UniversalSoundboard looks like.",
 		galleryPrevious: "Previous screenshot",
 		galleryNext: "Next screenshot",
 		screenshotAlts: [
@@ -218,7 +222,8 @@ const enDefaults = {
 		syncText:
 			"Log in with your dav Account to sync your appointments and todos across all your devices.",
 		galleryTitle: "A look inside",
-		galleryLead: "From your day to your todo list – this is what Calendo looks like.",
+		galleryLead:
+			"From your day to your todo list – this is what Calendo looks like.",
 		galleryPrevious: "Previous screenshot",
 		galleryNext: "Next screenshot",
 		screenshotAlts: [
@@ -255,7 +260,8 @@ const enDefaults = {
 		discoverText:
 			"Get recommendations of the day, browse categories and follow book series and authors in the store.",
 		galleryTitle: "A look inside",
-		galleryLead: "From your library to the store – this is what PocketLib looks like.",
+		galleryLead:
+			"From your library to the store – this is what PocketLib looks like.",
 		galleryPrevious: "Previous screenshot",
 		galleryNext: "Next screenshot",
 		screenshotAlts: [
@@ -363,7 +369,8 @@ const enDefaults = {
 		forgotPassword: "Forgot password?",
 		errors: {
 			loginFailed: "Login failed",
-			tooManyRequests: "Too many attempts. Please wait a minute and try again.",
+			tooManyRequests:
+				"Too many attempts. Please wait a minute and try again.",
 			emailMissing: "Please enter your email",
 			passwordMissing: "Please enter your password",
 			unexpectedErrorShort: "Unexpected error ({0})",
@@ -464,7 +471,8 @@ const enDefaults = {
 			statusActive: "Active, renews automatically",
 			statusEnding: "Cancelled, ends with the current period",
 			paymentMethodLead: "Used for your subscription payments.",
-			noPaymentMethod: "You have not added a payment method yet. It is added when you choose a paid plan.",
+			noPaymentMethod:
+				"You have not added a payment method yet. It is added when you choose a paid plan.",
 			choosePlanTitle: "Change your plan",
 			choosePlanLead: "Upgrade or downgrade at any time.",
 			title: "Plans",
@@ -489,7 +497,10 @@ const enDefaults = {
 					"Do you want to upgrade to dav Pro for 10 € per month?",
 				downgradePlusHeader: "Downgrade to Plus",
 				downgradePlusDescription:
-					"Do you want to downgrade to dav Plus for 3 € per month?"
+					"Do you want to downgrade to dav Plus for 3 € per month?",
+				downgradeFreeHeader: "Downgrade to Free",
+				downgradeFreeDescription:
+					"Your subscription will not be renewed. You can use all features of your plan until {0}."
 			}
 		},
 		messages: {
@@ -549,7 +560,8 @@ const enDefaults = {
 		appId: "App ID {0}",
 		publishTitle: "Publishing",
 		publishedText: "The app is published and visible to users.",
-		notPublishedText: "The app is not published yet. Publish it when it is ready.",
+		notPublishedText:
+			"The app is not published yet. Publish it when it is ready.",
 		statisticsText: "Users, active users and plans of this app.",
 		showStatistics: "Show statistics",
 		linksTitle: "Links",
@@ -614,7 +626,8 @@ const enDefaults = {
 		confirmedOf: "{0} confirmed email addresses",
 		inPeriod: "{0} in this period",
 		numberOfUsersLead: "Users by plan, stacked; the top edge is the total.",
-		activeUsersLead: "Users who were active in the last day, week, month or year.",
+		activeUsersLead:
+			"Users who were active in the last day, week, month or year.",
 		noData: "No data is available for this period."
 	},
 	navbarComponent: {
@@ -755,7 +768,7 @@ const deDefaults = {
 		openApp: "Öffnen",
 		tryApp: "Ausprobieren",
 		moreAppsTitle: "Weitere Apps",
-		moreAppsLead: "Dein dav-Konto funktioniert auch hier – einfach anmelden.",
+		moreAppsLead: "Dein dav-Konto funktioniert auch hier – einfach anmelden."
 	},
 	contactPage: {
 		title: "Kontakt",
@@ -843,7 +856,8 @@ const deDefaults = {
 		syncText:
 			"Melde dich mit deinem dav-Konto an, um deinen Feed und deine Einstellungen auf all deinen Geräten zu synchronisieren.",
 		galleryTitle: "Ein Blick hinein",
-		galleryLead: "Von deinem Feed bis zu deinen Lieblingsseiten – so sieht Storyline aus.",
+		galleryLead:
+			"Von deinem Feed bis zu deinen Lieblingsseiten – so sieht Storyline aus.",
 		galleryPrevious: "Vorheriger Screenshot",
 		galleryNext: "Nächster Screenshot",
 		screenshotAlts: [
@@ -883,7 +897,8 @@ const deDefaults = {
 		syncText:
 			"Melde dich mit deinem dav-Konto an, um dasselbe Soundboard auf all deinen Geräten zu nutzen.",
 		galleryTitle: "Ein Blick hinein",
-		galleryLead: "Von allen Sounds bis zu deinen eigenen Kategorien – so sieht UniversalSoundboard aus.",
+		galleryLead:
+			"Von allen Sounds bis zu deinen eigenen Kategorien – so sieht UniversalSoundboard aus.",
 		galleryPrevious: "Vorheriger Screenshot",
 		galleryNext: "Nächster Screenshot",
 		screenshotAlts: [
@@ -961,7 +976,8 @@ const deDefaults = {
 		discoverText:
 			"Hol dir Empfehlungen des Tages, stöbere in Kategorien und folge Buchreihen und Autoren im Store.",
 		galleryTitle: "Ein Blick hinein",
-		galleryLead: "Von deiner Bibliothek bis zum Store – so sieht PocketLib aus.",
+		galleryLead:
+			"Von deiner Bibliothek bis zum Store – so sieht PocketLib aus.",
 		galleryPrevious: "Vorheriger Screenshot",
 		galleryNext: "Nächster Screenshot",
 		screenshotAlts: [
@@ -972,7 +988,8 @@ const deDefaults = {
 			"Speichere deine Bibliothek und lies auf jedem Gerät"
 		],
 		ctaTitle: "Jetzt mit dem Lesen beginnen",
-		ctaText: "Öffne PocketLib im Browser oder installiere die App auf deinem Gerät."
+		ctaText:
+			"Öffne PocketLib im Browser oder installiere die App auf deinem Gerät."
 	},
 	pocketlibTermsPage: {
 		title: "Allgemeine Geschäftsbedingungen für Autoren",
@@ -1179,9 +1196,11 @@ const deDefaults = {
 			statusActive: "Aktiv, verlängert sich automatisch",
 			statusEnding: "Gekündigt, endet mit dem aktuellen Zeitraum",
 			paymentMethodLead: "Wird für die Zahlung deines Abos verwendet.",
-			noPaymentMethod: "Du hast noch keine Zahlungsmethode hinterlegt. Sie wird hinzugefügt, wenn du ein kostenpflichtiges Abo wählst.",
+			noPaymentMethod:
+				"Du hast noch keine Zahlungsmethode hinterlegt. Sie wird hinzugefügt, wenn du ein kostenpflichtiges Abo wählst.",
 			choosePlanTitle: "Abo wechseln",
-			choosePlanLead: "Wechsle jederzeit zu einem höheren oder niedrigeren Abo.",
+			choosePlanLead:
+				"Wechsle jederzeit zu einem höheren oder niedrigeren Abo.",
 			title: "Abos",
 			currentPlan: "Aktuelles Abo",
 			upgrade: "Upgrade",
@@ -1204,7 +1223,10 @@ const deDefaults = {
 					"Möchtest du auf dav Pro für 10 € pro Monat wechseln?",
 				downgradePlusHeader: "Wechsel auf Plus",
 				downgradePlusDescription:
-					"Möchtest du auf dav Plus für 3 € pro Monat wechseln?"
+					"Möchtest du auf dav Plus für 3 € pro Monat wechseln?",
+				downgradeFreeHeader: "Wechsel auf Free",
+				downgradeFreeDescription:
+					"Dein Abo wird nicht verlängert. Bis zum {0} kannst du alle Funktionen deines Abos weiter nutzen."
 			}
 		},
 		messages: {
@@ -1264,11 +1286,13 @@ const deDefaults = {
 		appId: "App-ID {0}",
 		publishTitle: "Veröffentlichung",
 		publishedText: "Die App ist veröffentlicht und für Nutzer sichtbar.",
-		notPublishedText: "Die App ist noch nicht veröffentlicht. Veröffentliche sie, wenn sie fertig ist.",
+		notPublishedText:
+			"Die App ist noch nicht veröffentlicht. Veröffentliche sie, wenn sie fertig ist.",
 		statisticsText: "Nutzer, aktive Nutzer und Abos dieser App.",
 		showStatistics: "Statistiken ansehen",
 		linksTitle: "Links",
-		linksText: "Hier bekommen Nutzer die App. Ändern kannst du die Links über Bearbeiten.",
+		linksText:
+			"Hier bekommen Nutzer die App. Ändern kannst du die Links über Bearbeiten.",
 		open: "Öffnen",
 		notSet: "Nicht hinterlegt",
 		tablesCount: "{0} Tabellen in der Datenbank der App.",
@@ -1329,8 +1353,10 @@ const deDefaults = {
 		shareOfUsers: "{0} aller Nutzer",
 		confirmedOf: "{0} bestätigte Email-Adressen",
 		inPeriod: "{0} im Zeitraum",
-		numberOfUsersLead: "Nutzer nach Abo, gestapelt; die obere Kante ist die Gesamtzahl.",
-		activeUsersLead: "Nutzer, die im letzten Tag, in der letzten Woche, im letzten Monat oder im letzten Jahr aktiv waren.",
+		numberOfUsersLead:
+			"Nutzer nach Abo, gestapelt; die obere Kante ist die Gesamtzahl.",
+		activeUsersLead:
+			"Nutzer, die im letzten Tag, in der letzten Woche, im letzten Monat oder im letzten Jahr aktiv waren.",
 		noData: "Für diesen Zeitraum liegen keine Daten vor."
 	},
 	navbarComponent: {

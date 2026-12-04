@@ -34,12 +34,17 @@
 					@if (selectable()) {
 						<dav-button
 							[tonal]="plan.key !== 'plus'"
-							[disabled]="current"
+							[disabled]="
+								current || busy() || (ending() && plan.value === 'FREE')
+							"
 							(click)="choose.emit(plan.value)"
 							>{{
 								current ? planLocale.currentPlan : l.choose
 							}}</dav-button
 						>
+						@if (loadingPlan() === plan.value) {
+							<dav-progress-ring aria-label="Loading" />
+						}
 					} @else if (store.user()) {
 						<dav-button
 							[tonal]="plan.key !== 'plus'"
