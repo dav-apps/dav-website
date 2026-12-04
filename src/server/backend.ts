@@ -1405,7 +1405,8 @@ export class WebsiteBackend {
 		res.setHeader("Cache-Control", "private, no-store")
 		if (res.locals.pageRequest) return res.json(page)
 		res.locals.page = page
-		next()
+		// skip the remaining routes, so /dev/:appId does not replace /dev/statistics
+		next("router")
 	}
 
 	private localRedirect(value: string) {
