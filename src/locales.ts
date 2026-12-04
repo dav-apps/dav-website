@@ -365,6 +365,7 @@ const enDefaults = {
 		login: "Log in",
 		signup: "Sign up",
 		loginAs: "Log in as {0}",
+		otherAccount: "or with another account",
 		profileImageOf: "Profile image of {0}",
 		forgotPassword: "Forgot password?",
 		errors: {
@@ -1089,6 +1090,7 @@ const deDefaults = {
 		login: "Anmelden",
 		signup: "Registrieren",
 		loginAs: "Als {0} anmelden",
+		otherAccount: "oder mit einem anderen Konto",
 		profileImageOf: "Profilbild von {0}",
 		forgotPassword: "Passwort vergessen?",
 		errors: {

@@ -7,6 +7,8 @@ import {
 	signal
 } from "@angular/core"
 import { ActivatedRoute, RouterLink } from "@angular/router"
+import { FaIconComponent } from "@fortawesome/angular-fontawesome"
+import { faChevronRight, faUser } from "@fortawesome/pro-regular-svg-icons"
 import {
 	errorText,
 	fieldValue,
@@ -18,7 +20,7 @@ import {
 
 @Component({
 	selector: "app-auth",
-	imports: [RouterLink],
+	imports: [RouterLink, FaIconComponent],
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 	templateUrl: "./auth.component.html",
 	styleUrl: "./auth.component.scss"
@@ -32,6 +34,8 @@ export class AuthComponent implements OnInit {
 	readonly busy = signal(false)
 	readonly error = signal("")
 	readonly value = fieldValue
+	readonly faChevronRight = faChevronRight
+	readonly faUser = faUser
 	firstName = ""
 	email = ""
 	password = ""
@@ -51,6 +55,28 @@ export class AuthComponent implements OnInit {
 	/** Whether the page was opened by an app to create a session for it */
 	get appLogin() {
 		return this.route.snapshot.queryParamMap.has("redirectUrl")
+	}
+	/** An app asks for a session while the user is already logged in on the website */
+	get quickLogin() {
+		return (
+			this.mode() === "login" &&
+			this.step() === "email" &&
+			this.store.user() != null &&
+			this.route.snapshot.queryParamMap.has("appId")
+		)
+	}
+	/** The user object comes either converted (FirstName) or as the raw resource (firstName) */
+	get userFirstName(): string {
+		const user = this.store.user()
+		return user?.FirstName || user?.firstName || ""
+	}
+	get userEmail(): string {
+		const user = this.store.user()
+		return user?.Email || user?.email || ""
+	}
+	get userProfileImage(): string {
+		const user = this.store.user()
+		return user?.ProfileImage || user?.profileImage?.url || ""
 	}
 	get signupLocale(): any {
 		return this.store.locale().signupPage

@@ -64,3 +64,99 @@
 	border-radius: 12px;
 	overflow-wrap: anywhere;
 }
+
+/* account that is already logged in on the website, for a login from an app with one click */
+.auth-account {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	width: 100%;
+	padding: 14px 18px 14px 14px;
+	border: 1px solid var(--dav-color-outline-variant);
+	border-radius: 16px;
+	background: var(--dav-color-surface-container-low);
+	color: var(--dav-color-on-surface);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	transition:
+		background-color 0.15s,
+		border-color 0.15s,
+		box-shadow 0.15s;
+}
+
+.auth-account:hover:not(:disabled) {
+	border-color: var(--dav-color-primary);
+	background: rgb(var(--dav-color-primary-rgb), 0.08);
+}
+
+.auth-account:focus-visible {
+	outline: 2px solid var(--dav-color-primary);
+	outline-offset: 2px;
+}
+
+.auth-account:disabled {
+	cursor: default;
+	opacity: 0.6;
+}
+
+.auth-account-image {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	object-fit: cover;
+	font-size: 20px;
+	color: var(--dav-color-primary);
+	background: rgb(var(--dav-color-primary-rgb), 0.12);
+}
+
+.auth-account-text {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.auth-account-name {
+	font-weight: 600;
+}
+
+.auth-account-email {
+	overflow: hidden;
+	font-size: 14px;
+	color: var(--dav-color-on-surface-variant);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.auth-account-arrow {
+	flex-shrink: 0;
+	color: var(--dav-color-on-surface-variant);
+	transition: transform 0.15s;
+}
+
+.auth-account:hover:not(:disabled) .auth-account-arrow {
+	color: var(--dav-color-primary);
+	transform: translateX(3px);
+}
+
+.auth-divider {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 24px 0;
+	font-size: 14px;
+	color: var(--dav-color-on-surface-variant);
+}
+
+.auth-divider::before,
+.auth-divider::after {
+	content: "";
+	flex: 1;
+	border-top: 1px solid var(--dav-color-outline-variant);
+}

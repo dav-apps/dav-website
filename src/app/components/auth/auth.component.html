@@ -26,6 +26,41 @@
 			<dav-message-bar type="error">{{ error() }}</dav-message-bar>
 		</div>
 	}
+	@if (quickLogin) {
+		<button
+			type="button"
+			class="auth-account"
+			[disabled]="busy()"
+			[attr.aria-label]="locale.loginAs.replace('{0}', userFirstName)"
+			(click)="submit(true)"
+		>
+			@if (userProfileImage) {
+				<img
+					class="auth-account-image"
+					[src]="userProfileImage"
+					[alt]="locale.profileImageOf.replace('{0}', userFirstName)"
+					width="48"
+					height="48"
+				/>
+			} @else {
+				<span class="auth-account-image" aria-hidden="true">
+					<fa-icon [icon]="faUser" />
+				</span>
+			}
+			<span class="auth-account-text">
+				<span class="auth-account-name">{{
+					locale.loginAs.replace("{0}", userFirstName)
+				}}</span>
+				@if (userEmail) {
+					<span class="auth-account-email">{{ userEmail }}</span>
+				}
+			</span>
+			<fa-icon class="auth-account-arrow" [icon]="faChevronRight" />
+		</button>
+		<div class="auth-divider" role="separator">
+			<span>{{ locale.otherAccount }}</span>
+		</div>
+	}
 	<form (submit)="$event.preventDefault(); submit()" [attr.aria-busy]="busy()">
 		@if (mode() === "forgot" || (mode() === "login" && step() === "email")) {
 			<dav-textfield
@@ -103,14 +138,4 @@
 			}
 		</div>
 	</form>
-	@if (mode() === "login" && step() === "email") {
-		@if (store.user() && route.snapshot.queryParamMap.has("appId")) {
-			<dav-button outline [disabled]="busy()" (click)="submit(true)">{{
-				locale.loginAs.replace(
-					"{0}",
-					store.user().firstName || store.user().FirstName
-				)
-			}}</dav-button>
-		}
-	}
 </section>
