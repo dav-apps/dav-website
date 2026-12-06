@@ -165,6 +165,7 @@
 			<div
 				class="form-actions"
 				[class.auth-account-actions]="mode() === 'login'"
+				[class.auth-forgot-actions]="mode() === 'forgot'"
 			>
 				<div class="auth-submit">
 					<dav-button [disabled]="busy()" (click)="submit()">{{
