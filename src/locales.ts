@@ -106,10 +106,33 @@ const enDefaults = {
 				For more information, please refer to the <a href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy of Stripe</a>.
 			`
 		},
+		section2d: {
+			header: "Sign in with Google",
+			text: `
+				You can sign in to dav with your <a href="https://google.com" target="_blank" rel="noopener noreferrer">Google</a> account.
+				For this, a script of Google is loaded on our login page and you sign in at Google.
+				Google then sends us the id of your Google account, your email address, whether Google has verified it, and your name.
+				We store the id and the email address to recognize your account at the next sign in, and use your first name for your new account.
+				Google learns that you sign in to dav. Signing in with Google is optional, you can also sign up with your email address and a password.
+				<br>For more information, please refer to the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy of Google</a>.
+			`
+		},
+		section2e: {
+			header: "Sign in with Apple",
+			text: `
+				You can sign in to dav with your <a href="https://www.apple.com" target="_blank" rel="noopener noreferrer">Apple</a> account.
+				For this, a script of Apple is loaded on our login page and you sign in at Apple.
+				Apple then sends us the id of your Apple account and your email address. If you hide your email address, we receive an address of Apple that forwards our emails to you.
+				At the first sign in, Apple also sends us your name, if you share it.
+				We store the id and the email address to recognize your account at the next sign in, and use your first name for your new account.
+				Apple learns that you sign in to dav. Signing in with Apple is optional, you can also sign up with your email address and a password.
+				<br>For more information, please refer to the <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Privacy Policy of Apple</a>.
+			`
+		},
 		endText1: `These rules apply to all our apps and websites, including web apps and our blog. If you have any questions you can always contact us at <a href="mailto:support@dav-apps.tech" >support@dav-apps.tech</a>.`,
 		endText2:
 			"We reserve the right to update this privacy policy in the future.",
-		endText3: "Last update: September 26, 2026"
+		endText3: "Last update: December 6, 2026"
 	},
 	storylinePage: {
 		title: "Storyline",
@@ -827,10 +850,33 @@ const deDefaults = {
 				<br>Für weitere Informationen verweisen wir auf die <a href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Stripe</a>.
 			`
 		},
+		section2d: {
+			header: "Anmelden mit Google",
+			text: `
+				Du kannst dich mit deinem <a href="https://google.com" target="_blank" rel="noopener noreferrer">Google</a>-Konto bei dav anmelden.
+				Dafür wird auf unserer Anmeldeseite ein Skript von Google geladen und du meldest dich bei Google an.
+				Google übermittelt uns dann die ID deines Google-Kontos, deine Email-Adresse, ob Google sie bestätigt hat, und deinen Namen.
+				Wir speichern die ID und die Email-Adresse, um dein Konto bei der nächsten Anmeldung wiederzuerkennen, und verwenden deinen Vornamen für dein neues Konto.
+				Google erfährt dabei, dass du dich bei dav anmeldest. Die Anmeldung mit Google ist freiwillig, du kannst dich auch mit deiner Email-Adresse und einem Passwort registrieren.
+				<br>Für weitere Informationen verweisen wir auf die <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Google</a>.
+			`
+		},
+		section2e: {
+			header: "Anmelden mit Apple",
+			text: `
+				Du kannst dich mit deinem <a href="https://www.apple.com/de/" target="_blank" rel="noopener noreferrer">Apple</a>-Konto bei dav anmelden.
+				Dafür wird auf unserer Anmeldeseite ein Skript von Apple geladen und du meldest dich bei Apple an.
+				Apple übermittelt uns dann die ID deines Apple-Kontos und deine Email-Adresse. Wenn du deine Email-Adresse verbirgst, erhalten wir eine Adresse von Apple, die unsere Emails an dich weiterleitet.
+				Bei der ersten Anmeldung übermittelt uns Apple außerdem deinen Namen, sofern du ihn freigibst.
+				Wir speichern die ID und die Email-Adresse, um dein Konto bei der nächsten Anmeldung wiederzuerkennen, und verwenden deinen Vornamen für dein neues Konto.
+				Apple erfährt dabei, dass du dich bei dav anmeldest. Die Anmeldung mit Apple ist freiwillig, du kannst dich auch mit deiner Email-Adresse und einem Passwort registrieren.
+				<br>Für weitere Informationen verweisen wir auf die <a href="https://www.apple.com/de/legal/privacy/" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Apple</a>.
+			`
+		},
 		endText1: `Diese Regeln gelten für all unsere Apps und Webseiten, einschließlich Web-Apps und unseren Blog. Bei Fragen kannst du uns jederzeit über <a href="mailto:support@dav-apps.tech" >support@dav-apps.tech</a> kontaktieren.`,
 		endText2:
 			"Wir behalten uns das Recht vor, diese Datenschutzerklärung in Zukunft zu aktualisieren.",
-		endText3: "Letzte Aktualisierung: 26. September 2026"
+		endText3: "Letzte Aktualisierung: 6. Dezember 2026"
 	},
 	storylinePage: {
 		title: "Storyline",
