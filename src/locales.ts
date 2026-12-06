@@ -404,6 +404,8 @@ const enDefaults = {
 		codeTextfieldPlaceholder: "6-digit code",
 		resendCode: "Send a new code",
 		codeSent: "We've sent you a new code.",
+		loginWithPassword: "Log in with your password instead",
+		loginWithCode: "Log in with the code instead",
 		errors: {
 			loginFailed: "Login failed",
 			identityLoginFailed:
@@ -1175,6 +1177,8 @@ const deDefaults = {
 		codeTextfieldPlaceholder: "6-stelliger Code",
 		resendCode: "Neuen Code senden",
 		codeSent: "Wir haben dir einen neuen Code geschickt.",
+		loginWithPassword: "Stattdessen mit Passwort anmelden",
+		loginWithCode: "Stattdessen mit Code anmelden",
 		errors: {
 			loginFailed: "Anmeldung fehlgeschlagen",
 			identityLoginFailed:

@@ -1036,21 +1036,22 @@ export class WebsiteBackend {
 				return
 			}
 
-			// Users without a password get a login code right away
-			let response = await UsersController.sendLoginCodeEmailForUser(`id`, {
-				auth: this.auth,
-				email
-			})
+			// Every user gets a login code right away, users with a password can log in with it instead
+			let response = await UsersController.sendLoginCodeEmailForUser(
+				`id hasPassword`,
+				{
+					auth: this.auth,
+					email
+				}
+			)
 
 			if (!Array.isArray(response)) {
-				res.send({ inUse: true, loginCode: true })
+				res.send({ inUse: true, hasPassword: response.hasPassword })
 			} else if (response.includes("LOGIN_CODE_RECENTLY_SENT")) {
-				// The code of the last minute is still valid
-				res.send({ inUse: true, loginCode: true })
-			} else if (response.includes("USER_HAS_PASSWORD")) {
-				res.send({ inUse: true, loginCode: false })
+				// The code of the last minute is still valid, but the password is unknown, so the option is offered
+				res.send({ inUse: true, hasPassword: true })
 			} else if (response.includes("USER_DOES_NOT_EXIST")) {
-				res.send({ inUse: false, loginCode: false })
+				res.send({ inUse: false, hasPassword: false })
 			} else {
 				res.status(500).send({ errors: response })
 			}

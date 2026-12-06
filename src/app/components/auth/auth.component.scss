@@ -165,6 +165,12 @@
 	border-top: 1px solid var(--dav-color-outline-variant);
 }
 
+/* switches between the login with the code and the login with the password */
+.auth-alternative {
+	display: flex;
+	justify-content: center;
+}
+
 /* holds the button of Google, its height is reserved before the script has rendered it */
 .auth-identity-provider {
 	display: flex;

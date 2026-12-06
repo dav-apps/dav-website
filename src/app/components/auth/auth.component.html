@@ -195,6 +195,28 @@
 		</form>
 		@if (
 			mode() === "login" &&
+			hasPassword() &&
+			(step() === "code" || step() === "password")
+		) {
+			<div class="auth-divider" role="separator">
+				<span>{{ locale.or }}</span>
+			</div>
+			<div class="auth-alternative">
+				<dav-button
+					text
+					size="sm"
+					[disabled]="busy()"
+					(click)="switchLoginMethod()"
+					>{{
+						step() === "code"
+							? locale.loginWithPassword
+							: locale.loginWithCode
+					}}</dav-button
+				>
+			</div>
+		}
+		@if (
+			mode() === "login" &&
 			step() === "email" &&
 			googleClientId &&
 			!googleUnavailable()

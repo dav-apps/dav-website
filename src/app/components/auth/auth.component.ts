@@ -40,6 +40,8 @@ export class AuthComponent implements OnInit {
 	/** login mode: ask for the email first, then show the password, the login code or the signup form */
 	readonly step = signal<"email" | "password" | "code" | "signup" | null>(null)
 	readonly busy = signal(false)
+	/** Whether the user can log in with the password instead of the login code */
+	readonly hasPassword = signal(false)
 	readonly error = signal("")
 	/** Shown after a new login code was sent */
 	readonly info = signal("")
@@ -155,19 +157,27 @@ export class AuthComponent implements OnInit {
 		this.busy.set(true)
 		this.error.set("")
 		try {
-			// Sends a login code right away to a user without a password
+			// Sends a login code right away to every existing user
 			const result = await this.store.request<{
 				inUse: boolean
-				loginCode: boolean
+				hasPassword: boolean
 			}>("POST", "/api/check_email", { email: this.email.trim() })
-			this.step.set(
-				!result.inUse ? "signup" : result.loginCode ? "code" : "password"
-			)
+			this.hasPassword.set(result.inUse && result.hasPassword)
+			this.step.set(result.inUse ? "code" : "signup")
 		} catch (error) {
 			this.error.set(errorText(error, l))
 		} finally {
 			this.busy.set(false)
 		}
+	}
+
+	/** Switches between the login with the code and the login with the password */
+	switchLoginMethod() {
+		this.password = ""
+		this.code = ""
+		this.error.set("")
+		this.info.set("")
+		this.step.set(this.step() === "code" ? "password" : "code")
 	}
 
 	/** Sends a new login code to the email */
