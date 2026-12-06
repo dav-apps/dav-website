@@ -111,8 +111,9 @@ const enDefaults = {
 			text: `
 				You can sign in to dav with your <a href="https://google.com" target="_blank" rel="noopener noreferrer">Google</a> account.
 				For this, a script of Google is loaded on our login page and you sign in at Google.
-				Google then sends us the id of your Google account, your email address, whether Google has verified it, and your name.
-				We store the id and the email address to recognize your account at the next sign in, and use your first name for your new account.
+				Google then sends us the id of your Google account, your email address, whether Google has verified it, your name, and the address of your profile picture.
+				We store the id and the email address to recognize your account at the next sign in.
+				If we create a new account for you, we use your first name and copy your profile picture from Google to our servers as the profile image of your account. You can change it at any time.
 				Google learns that you sign in to dav. Signing in with Google is optional, you can also sign up with your email address and a password.
 				<br>For more information, please refer to the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy of Google</a>.
 			`
@@ -860,8 +861,9 @@ const deDefaults = {
 			text: `
 				Du kannst dich mit deinem <a href="https://google.com" target="_blank" rel="noopener noreferrer">Google</a>-Konto bei dav anmelden.
 				Dafür wird auf unserer Anmeldeseite ein Skript von Google geladen und du meldest dich bei Google an.
-				Google übermittelt uns dann die ID deines Google-Kontos, deine Email-Adresse, ob Google sie bestätigt hat, und deinen Namen.
-				Wir speichern die ID und die Email-Adresse, um dein Konto bei der nächsten Anmeldung wiederzuerkennen, und verwenden deinen Vornamen für dein neues Konto.
+				Google übermittelt uns dann die ID deines Google-Kontos, deine Email-Adresse, ob Google sie bestätigt hat, deinen Namen und die Adresse deines Profilbilds.
+				Wir speichern die ID und die Email-Adresse, um dein Konto bei der nächsten Anmeldung wiederzuerkennen.
+				Wenn wir für dich ein neues Konto anlegen, verwenden wir deinen Vornamen und kopieren dein Profilbild von Google als Profilbild deines Kontos auf unsere Server. Du kannst es jederzeit ändern.
 				Google erfährt dabei, dass du dich bei dav anmeldest. Die Anmeldung mit Google ist freiwillig, du kannst dich auch mit deiner Email-Adresse und einem Passwort registrieren.
 				<br>Für weitere Informationen verweisen wir auf die <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Google</a>.
 			`
