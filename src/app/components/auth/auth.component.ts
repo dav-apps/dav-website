@@ -1,14 +1,21 @@
 import {
+	afterRenderEffect,
 	Component,
 	CUSTOM_ELEMENTS_SCHEMA,
+	ElementRef,
 	inject,
 	OnInit,
 	input,
-	signal
+	signal,
+	viewChild
 } from "@angular/core"
 import { ActivatedRoute, RouterLink } from "@angular/router"
 import { FaIconComponent } from "@fortawesome/angular-fontawesome"
-import { faCheck, faChevronRight, faUser } from "@fortawesome/pro-regular-svg-icons"
+import {
+	faCheck,
+	faChevronRight,
+	faUser
+} from "@fortawesome/pro-regular-svg-icons"
 import {
 	errorText,
 	fieldValue,
@@ -17,6 +24,7 @@ import {
 	leavePage,
 	PageStore
 } from "../../page-data"
+import { renderGoogleButton } from "../../google-sign-in"
 
 @Component({
 	selector: "app-auth",
@@ -39,10 +47,26 @@ export class AuthComponent implements OnInit {
 	readonly faCheck = faCheck
 	readonly faChevronRight = faChevronRight
 	readonly faUser = faUser
+	readonly googleButton = viewChild<ElementRef<HTMLElement>>("googleButton")
+	/** Hides the login with Google, if its script could not be loaded */
+	readonly googleUnavailable = signal(false)
 	firstName = ""
 	email = ""
 	password = ""
 	confirmation = ""
+	constructor() {
+		afterRenderEffect(() => {
+			const element = this.googleButton()?.nativeElement
+			if (element == null || element.hasChildNodes()) return
+
+			renderGoogleButton(element, {
+				clientId: this.googleClientId,
+				lang: this.store.locale().lang,
+				onCredential: idToken => this.loginWithIdentityProvider(idToken)
+			}).catch(() => this.googleUnavailable.set(true))
+		})
+	}
+
 	ngOnInit() {
 		if (this.mode() === "login") this.step.set("email")
 	}
@@ -80,6 +104,10 @@ export class AuthComponent implements OnInit {
 	get userProfileImage(): string {
 		const user = this.store.user()
 		return user?.ProfileImage || user?.profileImage?.url || ""
+	}
+	/** The OAuth client id of the login with Google, missing if it is not configured */
+	get googleClientId(): string | null {
+		return this.store.page()?.data.googleClientId || null
 	}
 	get signupLocale(): any {
 		return this.store.locale().signupPage
@@ -190,38 +218,70 @@ export class AuthComponent implements OnInit {
 				leavePage("/?message=changePassword", this.busy)
 				return
 			}
-			const callback = query.get("redirectUrl")
-			if (callback) {
-				const url = new URL(callback)
-				// Apps may use their own schemes (e.g. ms-app:), so only block the ones that run code
-				if (
-					["javascript:", "data:", "vbscript:", "blob:"].includes(
-						url.protocol
-					)
-				)
-					throw new Error("Invalid redirect URL")
-				url.searchParams.set("accessToken", result.accessToken)
-				if (["http:", "https:"].includes(url.protocol)) {
-					leavePage(url.href, this.busy)
-				} else {
-					// The browser hands an app scheme over to the app and stays on this page
-					this.appUrl.set(url.href)
-					this.openApp()
-					this.busy.set(false)
-				}
-			} else {
-				const url = new URL(query.get("redirect") || "/", location.origin)
-				leavePage(
-					url.origin === location.origin
-						? url.pathname + url.search + (url.hash || location.hash)
-						: "/",
-					this.busy
-				)
-			}
-			// every successful request leaves the page, so busy stays true
+			this.finishLogin(result.accessToken)
 		} catch (error) {
 			this.error.set(errorText(error, l))
 			this.busy.set(false)
 		}
+	}
+
+	/** Logs in with the id token of Google */
+	async loginWithIdentityProvider(idToken: string) {
+		if (this.busy()) return
+		const query = this.route.snapshot.queryParamMap
+		this.busy.set(true)
+		this.error.set("")
+		try {
+			const result = await this.store.request(
+				"POST",
+				"/api/login_with_identity_provider",
+				{
+					provider: "GOOGLE",
+					idToken,
+					appId: Number(query.get("appId")) || 4,
+					apiKey: query.get("apiKey") || undefined,
+					deviceName: await getUserAgentModel(),
+					deviceOs: await getUserAgentPlatform()
+				}
+			)
+			this.finishLogin(result.accessToken)
+		} catch (error) {
+			this.error.set(errorText(error, this.store.locale()))
+			this.busy.set(false)
+		}
+	}
+
+	/** Hands the access token to the app that asked for it, or opens the website */
+	private finishLogin(accessToken: string) {
+		const query = this.route.snapshot.queryParamMap
+		const callback = query.get("redirectUrl")
+		if (callback) {
+			const url = new URL(callback)
+			// Apps may use their own schemes (e.g. ms-app:), so only block the ones that run code
+			if (
+				["javascript:", "data:", "vbscript:", "blob:"].includes(
+					url.protocol
+				)
+			)
+				throw new Error("Invalid redirect URL")
+			url.searchParams.set("accessToken", accessToken)
+			if (["http:", "https:"].includes(url.protocol)) {
+				leavePage(url.href, this.busy)
+			} else {
+				// The browser hands an app scheme over to the app and stays on this page
+				this.appUrl.set(url.href)
+				this.openApp()
+				this.busy.set(false)
+			}
+		} else {
+			const url = new URL(query.get("redirect") || "/", location.origin)
+			leavePage(
+				url.origin === location.origin
+					? url.pathname + url.search + (url.hash || location.hash)
+					: "/",
+				this.busy
+			)
+		}
+		// every successful request leaves the page, so busy stays true
 	}
 }

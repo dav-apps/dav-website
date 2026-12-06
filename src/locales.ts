@@ -389,6 +389,7 @@ const enDefaults = {
 		signup: "Sign up",
 		loginAs: "Log in as {0}",
 		otherAccount: "or with another account",
+		or: "or",
 		appLoginDoneTitle: "You're logged in",
 		appLoginDoneDescription:
 			"You can close this tab now and go back to the app.",
@@ -397,6 +398,10 @@ const enDefaults = {
 		forgotPassword: "Forgot password?",
 		errors: {
 			loginFailed: "Login failed",
+			identityLoginFailed:
+				"The login with Google failed. Please try it again.",
+			identityEmailNotVerified:
+				"The email address of your Google account is not verified. Please verify it at Google first.",
 			tooManyRequests:
 				"Too many attempts. Please wait a minute and try again.",
 			emailMissing: "Please enter your email",
@@ -1141,6 +1146,7 @@ const deDefaults = {
 		signup: "Registrieren",
 		loginAs: "Als {0} anmelden",
 		otherAccount: "oder mit einem anderen Konto",
+		or: "oder",
 		appLoginDoneTitle: "Du bist angemeldet",
 		appLoginDoneDescription:
 			"Du kannst diesen Tab jetzt schließen und zur App zurückkehren.",
@@ -1149,6 +1155,10 @@ const deDefaults = {
 		forgotPassword: "Passwort vergessen?",
 		errors: {
 			loginFailed: "Anmeldung fehlgeschlagen",
+			identityLoginFailed:
+				"Die Anmeldung mit Google ist fehlgeschlagen. Bitte versuche es nochmal.",
+			identityEmailNotVerified:
+				"Die Email-Adresse deines Google-Kontos ist nicht bestätigt. Bitte bestätige sie zuerst bei Google.",
 			tooManyRequests:
 				"Zu viele Versuche. Bitte warte eine Minute und versuche es dann erneut.",
 			emailMissing: "Bitte gib deine Email-Adresse ein",

@@ -96,6 +96,7 @@ export class WebsiteBackend {
 			}
 			const anonymous = [
 				"/api/login",
+				"/api/login_with_identity_provider",
 				"/api/signup",
 				"/api/check_email",
 				"/api/send_password_reset_email",
@@ -216,7 +217,8 @@ export class WebsiteBackend {
 				sessionExpiredDialogLocale: locale.misc.expiredSessionDialog,
 				user: userResponse.user,
 				csrfToken,
-				websiteLogin
+				websiteLogin,
+				googleClientId: process.env.GOOGLE_CLIENT_ID || null
 			})
 		})
 
@@ -492,13 +494,19 @@ export class WebsiteBackend {
 				this.setAccessTokenCookie(res, userResponse.accessToken)
 			}
 
-			this.renderPage(req, res, next, "universalsoundboard-page/universalsoundboard-page", {
-				lang: locale.lang,
-				locale: locale.universalsoundboardPage,
-				navbarLocale: locale.navbarComponent,
-				footerLocale: locale.footerComponent,
-				user: userResponse.user
-			})
+			this.renderPage(
+				req,
+				res,
+				next,
+				"universalsoundboard-page/universalsoundboard-page",
+				{
+					lang: locale.lang,
+					locale: locale.universalsoundboardPage,
+					navbarLocale: locale.navbarComponent,
+					footerLocale: locale.footerComponent,
+					user: userResponse.user
+				}
+			)
 		})
 
 		router.get("/pocketlib", async (req, res, next) => {
@@ -901,6 +909,66 @@ export class WebsiteBackend {
 				res.send(response)
 			}
 		})
+
+		router.post(
+			"/api/login_with_identity_provider",
+			async (req, res, next) => {
+				if (
+					!this.checkReferer(req, res) ||
+					!this.checkCsrfToken(
+						req.headers["x-csrf-token"] as string,
+						CsrfTokenContext.LoginPage
+					)
+				) {
+					res.status(403).end()
+					return
+				}
+
+				let provider = req.body.provider
+				let idToken = req.body.idToken
+
+				if (
+					!["GOOGLE", "APPLE"].includes(provider) ||
+					typeof idToken != "string" ||
+					idToken.length == 0
+				) {
+					res.status(400).send({ errors: ["ID_TOKEN_INVALID"] })
+					return
+				}
+
+				// Do the API request
+				let response =
+					await SessionsController.createSessionWithIdentityProvider(
+						`
+					accessToken
+					websiteAccessToken
+				`,
+						{
+							auth: this.auth,
+							provider,
+							idToken,
+							nonce: req.body.nonce || undefined,
+							firstName: req.body.firstName || undefined,
+							appId: Number(req.body.appId),
+							apiKey: req.body.apiKey || process.env.DAV_API_KEY,
+							deviceName: req.body.deviceName,
+							deviceOs: req.body.deviceOs
+						}
+					)
+
+				if (Array.isArray(response)) {
+					res.status(500).send({ errors: response })
+				} else {
+					if (response.websiteAccessToken) {
+						this.setAccessTokenCookie(res, response.websiteAccessToken)
+					} else {
+						this.setAccessTokenCookie(res, response.accessToken)
+					}
+
+					res.send(response)
+				}
+			}
+		)
 
 		router.post(
 			"/api/create_session_from_access_token",

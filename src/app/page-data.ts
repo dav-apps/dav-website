@@ -145,7 +145,12 @@ export function errorText(error: any, locale: any): string {
 		PASSWORD_TOO_SHORT: locale.signupPage.errors.passwordTooShort,
 		PASSWORD_TOO_LONG: locale.signupPage.errors.passwordTooLong,
 		EMAIL_INVALID: locale.signupPage.errors.emailInvalid,
-		EMAIL_ALREADY_IN_USE: locale.signupPage.errors.emailTaken
+		EMAIL_ALREADY_IN_USE: locale.signupPage.errors.emailTaken,
+		ID_TOKEN_INVALID: locale.loginPage.errors.identityLoginFailed,
+		IDENTITY_PROVIDER_NOT_AVAILABLE:
+			locale.loginPage.errors.identityLoginFailed,
+		IDENTITY_EMAIL_NOT_VERIFIED:
+			locale.loginPage.errors.identityEmailNotVerified
 	}
 	return (
 		codes

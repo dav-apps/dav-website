@@ -28,9 +28,13 @@
 		@if (mode() === "login" && step() !== "email") {
 			<div class="auth-email">
 				<span>{{ email.trim() }}</span>
-				<dav-button text size="sm" [disabled]="busy()" (click)="changeEmail()">{{
-					locale.changeEmail
-				}}</dav-button>
+				<dav-button
+					text
+					size="sm"
+					[disabled]="busy()"
+					(click)="changeEmail()"
+					>{{ locale.changeEmail }}</dav-button
+				>
 			</div>
 		}
 		@if (error()) {
@@ -73,8 +77,13 @@
 				<span>{{ locale.otherAccount }}</span>
 			</div>
 		}
-		<form (submit)="$event.preventDefault(); submit()" [attr.aria-busy]="busy()">
-			@if (mode() === "forgot" || (mode() === "login" && step() === "email")) {
+		<form
+			(submit)="$event.preventDefault(); submit()"
+			[attr.aria-busy]="busy()"
+		>
+			@if (
+				mode() === "forgot" || (mode() === "login" && step() === "email")
+			) {
 				<dav-textfield
 					[label]="locale.emailTextfieldLabel"
 					[placeholder]="locale.emailTextfieldPlaceholder"
@@ -97,7 +106,9 @@
 					(enter)="submit()"
 				/>
 			}
-			@if (mode() === "reset" || step() === "password" || step() === "signup") {
+			@if (
+				mode() === "reset" || step() === "password" || step() === "signup"
+			) {
 				<dav-textfield
 					[label]="locale.passwordTextfieldLabel"
 					[placeholder]="
@@ -132,7 +143,10 @@
 					(enter)="submit()"
 				/>
 			}
-			<div class="form-actions" [class.auth-account-actions]="mode() === 'login'">
+			<div
+				class="form-actions"
+				[class.auth-account-actions]="mode() === 'login'"
+			>
 				<div class="auth-submit">
 					<dav-button [disabled]="busy()" (click)="submit()">{{
 						actionLabel
@@ -150,5 +164,16 @@
 				}
 			</div>
 		</form>
+		@if (
+			mode() === "login" &&
+			step() === "email" &&
+			googleClientId &&
+			!googleUnavailable()
+		) {
+			<div class="auth-divider" role="separator">
+				<span>{{ locale.or }}</span>
+			</div>
+			<div #googleButton class="auth-identity-provider"></div>
+		}
 	}
 </section>
