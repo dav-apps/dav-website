@@ -132,8 +132,10 @@ export function fieldValue(event: Event): string {
 export function errorText(error: any, locale: any): string {
 	if (error.status === 401 || error.status === 403)
 		return locale.misc.expiredSessionDialog.description
-	if (error.status === 429) return locale.loginPage.errors.tooManyRequests
 	const codes = error.error?.errors
+	if (codes?.includes("LOGIN_CODE_RECENTLY_SENT"))
+		return locale.loginPage.errors.codeRecentlySent
+	if (error.status === 429) return locale.loginPage.errors.tooManyRequests
 	if (
 		codes?.includes("PASSWORD_INCORRECT") ||
 		codes?.includes("USER_DOES_NOT_EXIST")
@@ -150,7 +152,9 @@ export function errorText(error: any, locale: any): string {
 		IDENTITY_PROVIDER_NOT_AVAILABLE:
 			locale.loginPage.errors.identityLoginFailed,
 		IDENTITY_EMAIL_NOT_VERIFIED:
-			locale.loginPage.errors.identityEmailNotVerified
+			locale.loginPage.errors.identityEmailNotVerified,
+		LOGIN_CODE_INCORRECT: locale.loginPage.errors.codeIncorrect,
+		LOGIN_CODE_EXPIRED: locale.loginPage.errors.codeExpired
 	}
 	return (
 		codes

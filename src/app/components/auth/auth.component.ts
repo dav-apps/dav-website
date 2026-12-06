@@ -37,10 +37,12 @@ export class AuthComponent implements OnInit {
 	readonly store = inject(PageStore)
 	readonly route = inject(ActivatedRoute)
 	readonly mode = input<"login" | "forgot" | "reset">("login")
-	/** login mode: ask for the email first, then show the password or the signup form */
-	readonly step = signal<"email" | "password" | "signup" | null>(null)
+	/** login mode: ask for the email first, then show the password, the login code or the signup form */
+	readonly step = signal<"email" | "password" | "code" | "signup" | null>(null)
 	readonly busy = signal(false)
 	readonly error = signal("")
+	/** Shown after a new login code was sent */
+	readonly info = signal("")
 	/** The URL with the access token of an app with its own scheme, which the page stays open after */
 	readonly appUrl = signal("")
 	readonly value = fieldValue
@@ -53,6 +55,7 @@ export class AuthComponent implements OnInit {
 	firstName = ""
 	email = ""
 	password = ""
+	code = ""
 	confirmation = ""
 	constructor() {
 		afterRenderEffect(() => {
@@ -115,14 +118,16 @@ export class AuthComponent implements OnInit {
 	get title() {
 		return this.step() === "password"
 			? this.locale.passwordTitle
-			: this.step() === "signup"
-				? this.locale.signupTitle
-				: this.locale.title
+			: this.step() === "code"
+				? this.locale.codeTitle
+				: this.step() === "signup"
+					? this.locale.signupTitle
+					: this.locale.title
 	}
 	get actionLabel() {
 		return this.step() === "email"
 			? this.locale.continue
-			: this.step() === "password"
+			: this.step() === "password" || this.step() === "code"
 				? this.locale.login
 				: this.step() === "signup"
 					? this.signupLocale.signup
@@ -137,8 +142,10 @@ export class AuthComponent implements OnInit {
 
 	changeEmail() {
 		this.password = ""
+		this.code = ""
 		this.confirmation = ""
 		this.error.set("")
+		this.info.set("")
 		this.step.set("email")
 	}
 
@@ -148,12 +155,33 @@ export class AuthComponent implements OnInit {
 		this.busy.set(true)
 		this.error.set("")
 		try {
-			const result = await this.store.request<{ inUse: boolean }>(
-				"POST",
-				"/api/check_email",
-				{ email: this.email.trim() }
+			// Sends a login code right away to a user without a password
+			const result = await this.store.request<{
+				inUse: boolean
+				loginCode: boolean
+			}>("POST", "/api/check_email", { email: this.email.trim() })
+			this.step.set(
+				!result.inUse ? "signup" : result.loginCode ? "code" : "password"
 			)
-			this.step.set(result.inUse ? "password" : "signup")
+		} catch (error) {
+			this.error.set(errorText(error, l))
+		} finally {
+			this.busy.set(false)
+		}
+	}
+
+	/** Sends a new login code to the email */
+	async resendCode() {
+		if (this.busy()) return
+		const l = this.store.locale()
+		this.busy.set(true)
+		this.error.set("")
+		this.info.set("")
+		try {
+			await this.store.request("POST", "/api/send_login_code", {
+				email: this.email.trim()
+			})
+			this.info.set(this.locale.codeSent)
 		} catch (error) {
 			this.error.set(errorText(error, l))
 		} finally {
@@ -174,9 +202,11 @@ export class AuthComponent implements OnInit {
 			)
 				return this.error.set(l.signupPage.errors.emailInvalid)
 			if (step === "email") return this.checkEmail()
+			if (step === "code" && !this.code.trim())
+				return this.error.set(l.loginPage.errors.codeMissing)
 			if (step === "signup" && !this.firstName.trim())
 				return this.error.set(l.signupPage.errors.firstNameMissing)
-			if (this.mode() !== "forgot" && !this.password)
+			if (this.mode() !== "forgot" && step !== "code" && !this.password)
 				return this.error.set(l.signupPage.errors.passwordMissing)
 			if (
 				(step === "signup" || this.mode() === "reset") &&
@@ -188,6 +218,7 @@ export class AuthComponent implements OnInit {
 		}
 		this.busy.set(true)
 		this.error.set("")
+		this.info.set("")
 		const query = this.route.snapshot.queryParamMap
 		const endpoint = existing
 			? "create_session_from_access_token"
@@ -197,12 +228,15 @@ export class AuthComponent implements OnInit {
 					? "set_password"
 					: step === "signup"
 						? "signup"
-						: "login"
+						: step === "code"
+							? "login_with_code"
+							: "login"
 		try {
 			const result = await this.store.request("POST", "/api/" + endpoint, {
 				firstName: this.firstName.trim(),
 				email: this.email.trim(),
 				password: this.password,
+				code: this.code.trim(),
 				appId: Number(query.get("appId")) || 4,
 				apiKey: query.get("apiKey") || undefined,
 				id: Number(query.get("userId")),

@@ -397,6 +397,13 @@ const enDefaults = {
 		openAppAgain: "Open the app again",
 		profileImageOf: "Profile image of {0}",
 		forgotPassword: "Forgot password?",
+		codeTitle: "Enter your code",
+		codeDescription:
+			"We've sent a login code to your email address. It's valid for 10 minutes.",
+		codeTextfieldLabel: "Code",
+		codeTextfieldPlaceholder: "6-digit code",
+		resendCode: "Send a new code",
+		codeSent: "We've sent you a new code.",
 		errors: {
 			loginFailed: "Login failed",
 			identityLoginFailed:
@@ -407,6 +414,12 @@ const enDefaults = {
 				"Too many attempts. Please wait a minute and try again.",
 			emailMissing: "Please enter your email",
 			passwordMissing: "Please enter your password",
+			codeMissing: "Please enter the code from the email",
+			codeIncorrect: "The code is incorrect.",
+			codeExpired:
+				"The code has expired or was entered wrong too often. Please request a new code.",
+			codeRecentlySent:
+				"We've just sent you a code. Please wait a minute before requesting a new one.",
 			unexpectedErrorShort: "Unexpected error ({0})",
 			unexpectedErrorLong:
 				"An unexpected error occured. Please try it again later."
@@ -1155,6 +1168,13 @@ const deDefaults = {
 		openAppAgain: "App erneut öffnen",
 		profileImageOf: "Profilbild von {0}",
 		forgotPassword: "Passwort vergessen?",
+		codeTitle: "Gib deinen Code ein",
+		codeDescription:
+			"Wir haben dir einen Anmeldecode an deine Email-Adresse geschickt. Er ist 10 Minuten gültig.",
+		codeTextfieldLabel: "Code",
+		codeTextfieldPlaceholder: "6-stelliger Code",
+		resendCode: "Neuen Code senden",
+		codeSent: "Wir haben dir einen neuen Code geschickt.",
 		errors: {
 			loginFailed: "Anmeldung fehlgeschlagen",
 			identityLoginFailed:
@@ -1165,6 +1185,12 @@ const deDefaults = {
 				"Zu viele Versuche. Bitte warte eine Minute und versuche es dann erneut.",
 			emailMissing: "Bitte gib deine Email-Adresse ein",
 			passwordMissing: "Bitte gib dein Passwort ein",
+			codeMissing: "Bitte gib den Code aus der Email ein",
+			codeIncorrect: "Der Code ist falsch.",
+			codeExpired:
+				"Der Code ist abgelaufen oder wurde zu oft falsch eingegeben. Bitte fordere einen neuen Code an.",
+			codeRecentlySent:
+				"Wir haben dir gerade einen Code geschickt. Bitte warte eine Minute, bevor du einen neuen anforderst.",
 			unexpectedErrorShort: "Unerwarteter Fehler ({0})",
 			unexpectedErrorLong:
 				"Ein unerwarteter Fehler ist aufgetreten. Bitte versuche es später nochmal."

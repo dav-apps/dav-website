@@ -97,6 +97,8 @@ export class WebsiteBackend {
 			const anonymous = [
 				"/api/login",
 				"/api/login_with_identity_provider",
+				"/api/login_with_code",
+				"/api/send_login_code",
 				"/api/signup",
 				"/api/check_email",
 				"/api/send_password_reset_email",
@@ -1034,15 +1036,97 @@ export class WebsiteBackend {
 				return
 			}
 
-			let response = await UsersController.isEmailInUse({
+			// Users without a password get a login code right away
+			let response = await UsersController.sendLoginCodeEmailForUser(`id`, {
 				auth: this.auth,
 				email
 			})
 
+			if (!Array.isArray(response)) {
+				res.send({ inUse: true, loginCode: true })
+			} else if (response.includes("LOGIN_CODE_RECENTLY_SENT")) {
+				// The code of the last minute is still valid
+				res.send({ inUse: true, loginCode: true })
+			} else if (response.includes("USER_HAS_PASSWORD")) {
+				res.send({ inUse: true, loginCode: false })
+			} else if (response.includes("USER_DOES_NOT_EXIST")) {
+				res.send({ inUse: false, loginCode: false })
+			} else {
+				res.status(500).send({ errors: response })
+			}
+		})
+
+		router.post("/api/send_login_code", async (req, res, next) => {
+			if (
+				!this.checkReferer(req, res) ||
+				!this.checkCsrfToken(
+					req.headers["x-csrf-token"] as string,
+					CsrfTokenContext.LoginPage
+				)
+			) {
+				res.status(403).end()
+				return
+			}
+
+			if (!this.allowEmailCheck(req.ip ?? "")) {
+				res.status(429).send({ errors: ["TOO_MANY_REQUESTS"] })
+				return
+			}
+
+			let response = await UsersController.sendLoginCodeEmailForUser(`id`, {
+				auth: this.auth,
+				email:
+					typeof req.body.email == "string" ? req.body.email.trim() : ""
+			})
+
+			if (Array.isArray(response)) {
+				res.status(
+					response.includes("LOGIN_CODE_RECENTLY_SENT") ? 429 : 500
+				).send({ errors: response })
+			} else {
+				res.send({})
+			}
+		})
+
+		router.post("/api/login_with_code", async (req, res, next) => {
+			if (
+				!this.checkReferer(req, res) ||
+				!this.checkCsrfToken(
+					req.headers["x-csrf-token"] as string,
+					CsrfTokenContext.LoginPage
+				)
+			) {
+				res.status(403).end()
+				return
+			}
+
+			// Do the API request
+			let response = await SessionsController.createSessionWithLoginCode(
+				`
+					accessToken
+					websiteAccessToken
+				`,
+				{
+					auth: this.auth,
+					email: typeof req.body.email == "string" ? req.body.email : "",
+					code: typeof req.body.code == "string" ? req.body.code : "",
+					appId: Number(req.body.appId),
+					apiKey: req.body.apiKey || process.env.DAV_API_KEY,
+					deviceName: req.body.deviceName,
+					deviceOs: req.body.deviceOs
+				}
+			)
+
 			if (Array.isArray(response)) {
 				res.status(500).send({ errors: response })
 			} else {
-				res.send({ inUse: response })
+				if (response.websiteAccessToken) {
+					this.setAccessTokenCookie(res, response.websiteAccessToken)
+				} else {
+					this.setAccessTokenCookie(res, response.accessToken)
+				}
+
+				res.send(response)
 			}
 		})
 

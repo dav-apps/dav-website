@@ -42,6 +42,14 @@
 				<dav-message-bar type="error">{{ error() }}</dav-message-bar>
 			</div>
 		}
+		@if (info()) {
+			<div role="status">
+				<dav-message-bar type="success">{{ info() }}</dav-message-bar>
+			</div>
+		}
+		@if (step() === "code") {
+			<p>{{ locale.codeDescription }}</p>
+		}
 		@if (quickLogin) {
 			<button
 				type="button"
@@ -127,6 +135,17 @@
 					(enter)="submit()"
 				/>
 			}
+			@if (step() === "code") {
+				<dav-textfield
+					[label]="locale.codeTextfieldLabel"
+					[placeholder]="locale.codeTextfieldPlaceholder"
+					autocomplete="one-time-code"
+					[disabled]="busy()"
+					[value]="code"
+					(change)="code = value($event); error.set('')"
+					(enter)="submit()"
+				/>
+			}
 			@if (mode() === "reset" || step() === "signup") {
 				<dav-textfield
 					[label]="
@@ -155,6 +174,15 @@
 						<dav-progress-ring aria-label="Loading" />
 					}
 				</div>
+				@if (step() === "code") {
+					<dav-button
+						text
+						size="sm"
+						[disabled]="busy()"
+						(click)="resendCode()"
+						>{{ locale.resendCode }}</dav-button
+					>
+				}
 				@if (step() === "password") {
 					<dav-link-button
 						url="/forgot-password"
