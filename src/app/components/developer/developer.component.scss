@@ -383,9 +383,9 @@
 	color: var(--dav-color-on-surface-variant);
 }
 
-/* charts: the two time series take the full width, the two shares share a row */
+/* charts: the two time series take the full width, the three shares share a row */
 .statistics .chart-grid {
-	grid-template-columns: repeat(2, minmax(0, 1fr));
+	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 24px;
 }
 

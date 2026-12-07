@@ -40,6 +40,7 @@ interface LegendItem {
 const planKeys = ["freePlan", "plusPlan", "proPlan"]
 const planNames = ["Free", "Plus", "Pro"]
 const activeKeys = ["daily", "weekly", "monthly", "yearly"]
+const loginMethodKeys = ["emailLogin", "googleLogin", "appleLogin"]
 
 @Component({
 	selector: "app-developer",
@@ -80,6 +81,8 @@ export class DeveloperComponent {
 	readonly confirmationsCanvas = viewChild<ElementRef<HTMLCanvasElement>>(
 		"confirmationsCanvas"
 	)
+	readonly loginMethodsCanvas =
+		viewChild<ElementRef<HTMLCanvasElement>>("loginMethodsCanvas")
 	private charts: Chart[] = []
 	private destroyed = false
 	edit: Record<string, string> = {}
@@ -311,6 +314,18 @@ export class DeveloperComponent {
 		])
 	}
 
+	/** Each user counts once: only with the email, or with the provider linked first */
+	get loginMethodLegend(): LegendItem[] {
+		const last = this.snapshots().at(-1) ?? {}
+		const t = this.locale.statisticsPage
+		return this.legendItems(
+			loginMethodKeys.map(key => ({
+				label: t[key],
+				value: last[key] ?? 0
+			}))
+		)
+	}
+
 	format(value: number): string {
 		return (value ?? 0).toLocaleString(this.locale.lang)
 	}
@@ -485,5 +500,6 @@ export class DeveloperComponent {
 			)
 		donut(this.plansCanvas(), this.planLegend)
 		donut(this.confirmationsCanvas(), this.confirmationLegend)
+		donut(this.loginMethodsCanvas(), this.loginMethodLegend)
 	}
 }

@@ -437,6 +437,27 @@
 					</div>
 				</div>
 			</dav-card>
+			<dav-card class="chart-card">
+				<div class="chart-body">
+					<h2>{{ t.loginMethods }}</h2>
+					<p class="chart-lead">{{ t.loginMethodsLead }}</p>
+					<div class="donut-row">
+						<div class="chart donut">
+							<canvas
+								#loginMethodsCanvas
+								role="img"
+								[attr.aria-label]="t.loginMethods"
+							></canvas>
+						</div>
+						<ng-container
+							*ngTemplateOutlet="
+								legend;
+								context: { $implicit: loginMethodLegend, share: true }
+							"
+						/>
+					</div>
+				</div>
+			</dav-card>
 		</div>
 	</section>
 }

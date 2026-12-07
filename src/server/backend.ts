@@ -1768,6 +1768,9 @@ export class WebsiteBackend {
 					proPlan
 					emailConfirmed
 					emailUnconfirmed
+					emailLogin
+					googleLogin
+					appleLogin
 				}
 			`,
 			{
@@ -1888,6 +1891,9 @@ export class WebsiteBackend {
 					proPlan
 					emailConfirmed
 					emailUnconfirmed
+					emailLogin
+					googleLogin
+					appleLogin
 				}
 			`,
 			{
