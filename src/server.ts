@@ -15,7 +15,9 @@ const allowed = (process.env["BASE_URL"] || "http://localhost:3000")
 	.split(",")
 	.map(url => new URL(url.trim()).hostname)
 const engine = new AngularNodeAppEngine({
-	allowedHosts: [...new Set([...allowed, "localhost", "127.0.0.1", "[::1]"])]
+	allowedHosts: [
+		...new Set([...allowed, "staging.dav-apps.tech", "localhost", "127.0.0.1", "[::1]"])
+	]
 })
 const app = express()
 app.disable("x-powered-by")
