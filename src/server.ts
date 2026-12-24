@@ -21,6 +21,13 @@ const engine = new AngularNodeAppEngine({
 })
 const app = express()
 app.disable("x-powered-by")
+
+// Keep health checks independent of the backend and Angular rendering.
+app.get("/health", (_req, res) => {
+	res.set("Cache-Control", "no-store")
+	res.status(200).json({ status: "ok" })
+})
+
 app.use(
 	express.static(browserFolder, {
 		maxAge: "1y",
